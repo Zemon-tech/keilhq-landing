@@ -59,17 +59,6 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: "KeilHQ",
     icons: {
       icon: [
-        // ICO fallback, served from app/favicon.ico, works in all browsers
-        {
-          url: "/favicon.ico",
-          sizes: "48x48",
-          type: "image/x-icon",
-        },
-        // SVG mark for modern browsers, light/dark variants follow the theme
-        {
-          url: "/keilhq.svg",
-          type: "image/svg+xml",
-        },
         {
           url: "/keilhq.svg",
           media: "(prefers-color-scheme: light)",
@@ -81,7 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
           type: "image/svg+xml",
         },
       ],
-      shortcut: "/favicon.ico",
+      // app/favicon.ico remains served at /favicon.ico for search listings.
       // Apple touch icon comes from app/apple-icon.tsx (mark on Warm Ink).
     },
     openGraph: {

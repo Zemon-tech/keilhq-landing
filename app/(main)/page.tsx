@@ -130,9 +130,9 @@ export default async function Home() {
     about: { "@id": "https://keilhq.in/#software" },
     primaryImageOfPage: {
       "@type": "ImageObject",
-      url: "https://keilhq.in/brand/keilhq-rise.png",
-      width: 1600,
-      height: 1000,
+      url: "https://keilhq.in/api/og",
+      width: 1200,
+      height: 630,
     },
     speakable: {
       "@type": "SpeakableSpecification",

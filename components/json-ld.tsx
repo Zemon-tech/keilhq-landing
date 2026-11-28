@@ -31,7 +31,7 @@ export function JsonLd() {
       width: 48,
       height: 48,
     },
-    image: `${BASE_URL}/brand/keilhq-rise.png`,
+    image: `${BASE_URL}/api/og`,
     description:
       "KeilHQ is an AI-native work platform combining task management, real-time chat, block-based docs, calendar sync, meeting transcription, CRM, finance, and multi-agent AI, all in one workspace.",
     slogan: "Human Clarity",
