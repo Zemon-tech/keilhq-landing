@@ -22,7 +22,7 @@ export const SITE_SETTINGS = {
 export const HOMEPAGE = {
   heroTitle: "Everything your team needs to work. Together.",
   heroSubtitle:
-    "Docs, projects, CRM, chat, meetings and more — all connected, with AI that works across your workspace.",
+    "Docs, projects, CRM, chat, meetings and more, all connected with AI that works across your workspace.",
   heroLightImage: "/mockups/home-hero-light.png",
   heroDarkImage: "/mockups/home-hero-dark.png",
   heroCtaLabel: "Start free",
@@ -32,6 +32,7 @@ export const HOMEPAGE = {
   announcementEnabled: false,
   announcementText: "",
   announcementLink: "",
+  companyLogosHeading: "POWERING THE COMPANIES BUILDING THE FUTURE",
   featureSections: [
     {
       id: "smart-dashboard",
