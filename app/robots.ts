@@ -25,32 +25,32 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "GoogleOther", allow: "/", disallow: disallowedPaths },
 
       // ── OpenAI ────────────────────────────────────────────────────────
-      // GPTBot — ChatGPT training and Browse
+      // GPTBot, ChatGPT training and Browse
       { userAgent: "GPTBot", allow: "/", disallow: disallowedPaths },
-      // OAI-SearchBot — ChatGPT live web search (separate from GPTBot)
+      // OAI-SearchBot, ChatGPT live web search (separate from GPTBot)
       { userAgent: "OAI-SearchBot", allow: "/", disallow: disallowedPaths },
-      // ChatGPT-User — when ChatGPT itself browses during a conversation
+      // ChatGPT-User, when ChatGPT itself browses during a conversation
       { userAgent: "ChatGPT-User", allow: "/", disallow: disallowedPaths },
 
       // ── Anthropic ─────────────────────────────────────────────────────
-      // ClaudeBot — Claude's web search
+      // ClaudeBot, Claude's web search
       { userAgent: "ClaudeBot", allow: "/", disallow: disallowedPaths },
-      // anthropic-ai — Anthropic training crawler
+      // anthropic-ai, Anthropic training crawler
       { userAgent: "anthropic-ai", allow: "/", disallow: disallowedPaths },
 
       // ── Perplexity ────────────────────────────────────────────────────
       { userAgent: "PerplexityBot", allow: "/", disallow: disallowedPaths },
 
       // ── Microsoft / Bing ──────────────────────────────────────────────
-      // Bingbot — Bing Search + Copilot answers
+      // Bingbot, Bing Search + Copilot answers
       { userAgent: "Bingbot", allow: "/", disallow: disallowedPaths },
 
       // ── Meta ──────────────────────────────────────────────────────────
-      // FacebookBot — Meta AI search and social crawling
+      // FacebookBot, Meta AI search and social crawling
       { userAgent: "FacebookBot", allow: "/", disallow: disallowedPaths },
 
       // ── Apple ─────────────────────────────────────────────────────────
-      // Applebot — Siri, Spotlight, Apple Intelligence
+      // Applebot, Siri, Spotlight, Apple Intelligence
       { userAgent: "Applebot", allow: "/", disallow: disallowedPaths },
       { userAgent: "Applebot-Extended", allow: "/", disallow: disallowedPaths },
 
@@ -58,18 +58,18 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "cohere-ai", allow: "/", disallow: disallowedPaths },
 
       // ── Amazon ────────────────────────────────────────────────────────
-      // Amazonbot — Alexa AI and Amazon search features
+      // Amazonbot, Alexa AI and Amazon search features
       { userAgent: "Amazonbot", allow: "/", disallow: disallowedPaths },
 
       // ── DuckDuckGo ────────────────────────────────────────────────────
-      // DuckAssistBot — DuckDuckGo AI answers
+      // DuckAssistBot, DuckDuckGo AI answers
       { userAgent: "DuckAssistBot", allow: "/", disallow: disallowedPaths },
 
       // ── You.com ───────────────────────────────────────────────────────
       { userAgent: "YouBot", allow: "/", disallow: disallowedPaths },
 
       // ── Common Crawl ──────────────────────────────────────────────────
-      // CCBot — powers many AI training datasets
+      // CCBot, powers many AI training datasets
       { userAgent: "CCBot", allow: "/", disallow: disallowedPaths },
 
       // ── Diffbot ───────────────────────────────────────────────────────

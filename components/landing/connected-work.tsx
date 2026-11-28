@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 const EASE_BREATHE: [number, number, number, number] = [0.33, 0, 0.2, 1];
 
-/* Brand colours — locked palette */
+/* Brand colours, locked palette */
 const INDIGO    = "#31425E"; // knowledge · meetings · documents
 const MARIGOLD  = "#C68A34"; // discovery · decision
 const FOREST    = "#1D3429"; // growth · project
@@ -58,7 +58,7 @@ interface Geometry {
   anchors: { x: number; y: number }[];
 }
 
-/* Placeholder portrait photos — same set as company-context for consistency */
+/* Placeholder portrait photos, same set as company-context for consistency */
 const AVATARS = [
   "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face&auto=format&q=80", // P
   "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face&auto=format&q=80", // A
@@ -89,7 +89,7 @@ function Tether() {
   return <span aria-hidden="true" className="mx-auto block h-4 w-px bg-border/60" />;
 }
 
-/* Self-contained animated waveform — owns its own inView so it works
+/* Self-contained animated waveform, owns its own inView so it works
    inside the module-level NODES array without needing component state */
 function AnimatedWaveform() {
   const ref   = useRef<HTMLDivElement>(null);
@@ -492,7 +492,7 @@ export function ConnectedWorkSection() {
       aria-labelledby="connected-work-heading"
       className="flex w-full scroll-mt-24 flex-col items-center bg-background py-20 select-text sm:py-28 lg:py-32"
     >
-      <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-14 px-6 sm:px-8 lg:gap-20 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-14 px-6 sm:px-8 lg:gap-20 lg:px-12">
         {/* ── Header ── */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col items-start gap-5 lg:col-span-6">
@@ -528,7 +528,7 @@ export function ConnectedWorkSection() {
                 const hl = active !== null && (i === active || i + 1 === active);
                 return (
                   <g key={i}>
-                    {/* Thin bezier — limestone default, copper when active */}
+                    {/* Thin bezier - limestone default, copper when active */}
                     <motion.path
                       d={s.d}
                       fill="none"
@@ -540,7 +540,7 @@ export function ConnectedWorkSection() {
                       animate={{ pathLength: shown ? 1 : 0, opacity: shown ? (active === null || hl ? 1 : 0.35) : 0 }}
                       transition={{ duration: lineDuration, delay: lineDelay(i), ease: EASE_OUT }}
                     />
-                    {/* Copper overlay — only visible when segment is active */}
+                    {/* Copper overlay, only visible when segment is active */}
                     <path
                       d={s.d}
                       fill="none"
@@ -570,7 +570,7 @@ export function ConnectedWorkSection() {
                       cx={s.mid.x} cy={s.mid.y} r={1.5}
                       className={cn("transition-colors duration-300", hl ? "fill-copper" : "fill-limestone")}
                     />
-                    {/* End dot — replaces chevron arrow */}
+                    {/* End dot, replaces chevron arrow */}
                     <motion.circle
                       cx={s.end.x} cy={s.end.y} r={2.75}
                       className={cn("transition-colors duration-300", hl ? "fill-copper" : "fill-limestone")}
@@ -586,7 +586,7 @@ export function ConnectedWorkSection() {
                   <circle key={`anchor-${i}`} cx={p.x} cy={p.y} r={2.5} className="fill-limestone" />
                 ))}
 
-              {/* Traveling data dots — copper pulses flowing along each connection */}
+              {/* Traveling data dots, copper pulses flowing along each connection */}
               {!reduce && shown && geo.segments.map((s, i) => (
                 <circle key={`travel-${i}`} r={2} fill="var(--color-copper)" opacity={0}>
                   <animateMotion path={s.d} dur="2.5s" begin={`${i * 0.6}s`} repeatCount="indefinite" />
@@ -597,7 +597,7 @@ export function ConnectedWorkSection() {
             </svg>
           )}
 
-          {/* Relationship labels — hidden until the adjacent node is hovered */}
+          {/* Relationship labels, hidden until the adjacent node is hovered */}
           {geo?.segments.map((s, i) => {
             const hl = active !== null && (i === active || i + 1 === active);
             return (
@@ -651,7 +651,7 @@ export function ConnectedWorkSection() {
                   )}
                 </div>
 
-                {/* Primary object — no float, clean static card */}
+                {/* Primary object, no float, clean static card */}
                 <div className="transition-opacity duration-300" style={{ opacity: nodeOpacity(i) }}>
                   <button
                     ref={(el) => { cardRefs.current[i] = el; }}

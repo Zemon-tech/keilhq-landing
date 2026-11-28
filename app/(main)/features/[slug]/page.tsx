@@ -4,11 +4,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getManualFeature, getManualFeatures, FEATURE_FALLBACK_IMAGES as FALLBACK_IMAGES } from "@/lib/features";
 import { FeatureLayout } from "@/components/landing/feature-layout";
+import { BusinessMathTable } from "@/components/landing/business-math-table";
 import { WAITLIST_URL } from "@/lib/waitlist";
 
 /* ── Fallback hero titles ── */
 const FALLBACK_TITLES: Record<string, string> = {
-  "smart-dashboard":      "Know exactly what to work on right now",
+  "smart-dashboard":      "Start your day with total clarity.",
   "task-management":      "Tasks that enforce their own dependencies",
   "docs-notes":           "Collaborative docs wired to your project",
   "team-chat":            "Real-time chat inside your workspace",
@@ -21,15 +22,15 @@ const FALLBACK_TITLES: Record<string, string> = {
 
 /* ── Descriptive SEO titles (template: "%s | KeilHQ") ── */
 const SEO_TITLES: Record<string, string> = {
-  "smart-dashboard":  "Smart Dashboard — Know What to Work On",
-  "task-management":  "Task Management — Clarity Engine for Teams",
-  "docs-notes":       "Docs & Notes — Block-Based Collaboration",
-  "team-chat":        "Team Chat — Real-Time Workspace Messaging",
-  "meeting-recorder": "Meeting Recorder — AI Transcription & Notes",
-  "integrations":     "Integrations — Every Tool in Sync",
-  "workspace":        "Workspace — Role-Based Access & Permissions",
-  "crm":              "CRM — Relational Deal Intelligence",
-  "finance":          "Finance & Bookkeeping — Full Financial Control",
+  "smart-dashboard":  "Smart Dashboard, Start Your Day with Total Clarity",
+  "task-management":  "Task Management, Clarity Engine for Teams",
+  "docs-notes":       "Docs & Notes, Block-Based Collaboration",
+  "team-chat":        "Team Chat, Real-Time Workspace Messaging",
+  "meeting-recorder": "Meeting Recorder, AI Transcription & Notes",
+  "integrations":     "Integrations, Every Tool in Sync",
+  "workspace":        "Workspace, Role-Based Access & Permissions",
+  "crm":              "CRM, Relational Deal Intelligence",
+  "finance":          "Finance & Bookkeeping, Full Financial Control",
 };
 
 /* ── Feature index map (for bottom nav in FeatureLayout) ── */
@@ -135,12 +136,12 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
             itemListElement: [
               { "@type": "ListItem", position: 1, name: "Home", item: "https://keilhq.in" },
               { "@type": "ListItem", position: 2, name: "Features", item: "https://keilhq.in/features" },
-              { "@type": "ListItem", position: 3, name: SEO_TITLES[slug]?.split(" —")[0] || slug, item: `https://keilhq.in/features/${slug}` },
+              { "@type": "ListItem", position: 3, name: SEO_TITLES[slug]?.split(" -")[0] || slug, item: `https://keilhq.in/features/${slug}` },
             ],
           }),
         }}
       />
-      {/* WebPage schema — establishes this feature page as a distinct entity
+      {/* WebPage schema, establishes this feature page as a distinct entity
           linked to the main SoftwareApplication, improving feature-keyword
           associations for both Google and AI answer engines */}
       <script
@@ -166,7 +167,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
           }),
         }}
       />
-      {/* CollectionPage ItemList — signals the full features collection to Google
+      {/* CollectionPage ItemList, signals the full features collection to Google
           from every feature page, enabling sitelinks and collection rich results */}
       <script
         type="application/ld+json"
@@ -185,13 +186,13 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
               name: "KeilHQ Feature Pages",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Smart Dashboard", url: "https://keilhq.in/features/smart-dashboard" },
-                { "@type": "ListItem", position: 2, name: "Task Management — Clarity Engine", url: "https://keilhq.in/features/task-management" },
-                { "@type": "ListItem", position: 3, name: "Docs & Notes — Motion Editor", url: "https://keilhq.in/features/docs-notes" },
+                { "@type": "ListItem", position: 2, name: "Task Management - Clarity Engine", url: "https://keilhq.in/features/task-management" },
+                { "@type": "ListItem", position: 3, name: "Docs & Notes - Motion Editor", url: "https://keilhq.in/features/docs-notes" },
                 { "@type": "ListItem", position: 4, name: "Team Chat", url: "https://keilhq.in/features/team-chat" },
-                { "@type": "ListItem", position: 5, name: "Meeting Recorder — AI Transcription", url: "https://keilhq.in/features/meeting-recorder" },
+                { "@type": "ListItem", position: 5, name: "Meeting Recorder - AI Transcription", url: "https://keilhq.in/features/meeting-recorder" },
                 { "@type": "ListItem", position: 6, name: "Integrations", url: "https://keilhq.in/features/integrations" },
                 { "@type": "ListItem", position: 7, name: "Workspace & Permissions", url: "https://keilhq.in/features/workspace" },
-                { "@type": "ListItem", position: 8, name: "CRM — Relational Deal Intelligence", url: "https://keilhq.in/features/crm" },
+                { "@type": "ListItem", position: 8, name: "CRM - Relational Deal Intelligence", url: "https://keilhq.in/features/crm" },
                 { "@type": "ListItem", position: 9, name: "Finance & Bookkeeping", url: "https://keilhq.in/features/finance" },
               ],
             },
@@ -199,23 +200,27 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         }}
       />
       <FeatureLayout
-      eyebrowIndex={(feature as any).eyebrowIndex || ""}
-      eyebrowText={(feature as any).eyebrowText || ""}
-      title={heroTitle}
-      subHeroTitle={(feature as any).subHeroTitle || ""}
-      subHeroDesc={(feature as any).subHeroDesc || ""}
-      subHeroLink={WAITLIST_URL}
-      subHeroLinkText={(feature as any).subHeroLinkText || undefined}
-      mockup={mockup}
-      capabilitiesTitle={(feature as any).capabilitiesTitle || ""}
-      capabilitiesDesc={(feature as any).capabilitiesDesc || ""}
-      capabilitiesGrid={capabilitiesGrid}
-      checklistTitle={(feature as any).checklistTitle || ""}
-      checklistDesc={(feature as any).checklistDesc || ""}
-      checklistItems={checklistItems}
-      currentIndex={FEATURE_INDEX[slug] ?? 0}
-      sections={(feature as any).sections || undefined}
-      />
+        eyebrowIndex={(feature as any).eyebrowIndex || ""}
+        eyebrowText={(feature as any).eyebrowText || ""}
+        title={heroTitle}
+        subHeroTitle={(feature as any).subHeroTitle || ""}
+        subHeroDesc={(feature as any).subHeroDesc || ""}
+        subHeroLink={WAITLIST_URL}
+        subHeroLinkText={(feature as any).subHeroLinkText || undefined}
+        secondaryCtaText={(feature as any).secondaryCtaText || undefined}
+        secondaryCtaLink={(feature as any).secondaryCtaLink || undefined}
+        mockup={mockup}
+        capabilitiesTitle={(feature as any).capabilitiesTitle || ""}
+        capabilitiesDesc={(feature as any).capabilitiesDesc || ""}
+        capabilitiesGrid={capabilitiesGrid}
+        checklistTitle={(feature as any).checklistTitle || ""}
+        checklistDesc={(feature as any).checklistDesc || ""}
+        checklistItems={checklistItems}
+        currentIndex={FEATURE_INDEX[slug] ?? 0}
+        sections={(feature as any).sections || undefined}
+      >
+        {slug === "smart-dashboard" && <BusinessMathTable />}
+      </FeatureLayout>
     </>
   );
 }

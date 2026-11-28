@@ -5,7 +5,7 @@ import React from "react";
 const TESTIMONIALS = [
   {
     quote:
-      "A client mentioned something from an intake call six months earlier. We didn't have to scramble or remember it — KeilHQ's meeting intelligence and CRM surfaced the exact note. That wins renewals.",
+      "A client mentioned something from an intake call six months earlier. We didn't have to scramble or remember it, KeilHQ's meeting intelligence and CRM surfaced the exact note. That wins renewals.",
     authorName: "Sagar Sahu",
     authorRole: "Program Manager, AIC GGSIPU",
     authorAvatar:
@@ -69,7 +69,7 @@ export function LovedBy({ data }: { data?: any } = {}) {
             ) : (
               <p className="text-[16px] sm:text-[17px] font-normal text-muted-foreground leading-[1.6] max-w-[42ch]">
                 Early teams use KeilHQ to keep docs, projects, customers and
-                meetings in one connected place — so nothing important slips
+                meetings in one connected place, so nothing important slips
                 through the gaps between tools.
               </p>
             )}

@@ -93,7 +93,7 @@ export function BrandAssetDownload() {
         <div className="group relative rounded-xl bg-[#FFFFFF] p-12 sm:p-20 flex items-center justify-center min-h-[260px] sm:min-h-[340px] overflow-hidden transition-all shadow-xs">
           <img
             src="/keilhq.svg"
-            alt="KeilHQ Logo — Ink Version"
+            alt="KeilHQ Logo - Ink Version"
             className="h-10 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           />
 
@@ -136,7 +136,7 @@ export function BrandAssetDownload() {
         <div className="group relative rounded-xl bg-[#0C0D0E] p-12 sm:p-20 flex items-center justify-center min-h-[260px] sm:min-h-[340px] overflow-hidden transition-all shadow-xs">
           <img
             src="/keilhq-white.svg"
-            alt="KeilHQ Logo — Inverted Version"
+            alt="KeilHQ Logo - Inverted Version"
             className="h-10 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
           />
 

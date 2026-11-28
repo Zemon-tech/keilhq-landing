@@ -3,14 +3,14 @@
   "eyebrowIndex": "3.0",
   "eyebrowText": "Motion Docs",
   "subHeroTitle": "A place for every document your team actually needs.",
-  "subHeroDesc": "Motion is your team's shared writing space — connected to your tasks, synced with Notion, and backed by an AI that can write, summarize, and organize documents for you.",
+  "subHeroDesc": "Motion is your team's shared writing space, connected to your tasks, synced with Notion, and backed by an AI that can write, summarize, and organize documents for you.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Motion Docs",
   "lightImage": "/mockups/motion/motion-page-light.png",
   "darkImage": "/mockups/motion/motion-page-dark.png",
   "sections": [
     {
-      "title": "Write, organize, and find anything — without switching tools",
+      "title": "Write, organize, and find anything - without switching tools",
       "desc": "Motion gives you a full document editor with folders, subpages, and a clean hierarchy. Everything your team writes lives in one place, organized the way your business actually works.",
       "lightImage": "/mockups/motion/motion-folder-light.png",
       "darkImage": "/mockups/motion/motion-folder-dark.png",
@@ -25,13 +25,13 @@
         {
           "index": "3.1",
           "title": "Rich document editor",
-          "desc": "Write with headings, bullet lists, tables, quotes, and code — a full editing experience without the bloat.",
+          "desc": "Write with headings, bullet lists, tables, quotes, and code, a full editing experience without the bloat.",
           "iconName": "Heading1"
         },
         {
           "index": "3.2",
           "title": "Auto-save, always",
-          "desc": "Every word you type saves automatically. Close the tab, lose the connection — your work is never lost.",
+          "desc": "Every word you type saves automatically. Close the tab, lose the connection, your work is never lost.",
           "iconName": "Save"
         },
         {
@@ -49,14 +49,14 @@
         {
           "index": "3.5",
           "title": "Import and export",
-          "desc": "Bring in existing documents and export anything as Markdown, HTML, or PDF — ready to share with anyone.",
+          "desc": "Bring in existing documents and export anything as Markdown, HTML, or PDF, ready to share with anyone.",
           "iconName": "FileOutput"
         }
       ]
     },
     {
       "title": "Your whole team can write and review together",
-      "desc": "Multiple people can work on the same document at the same time, leave comments, and control who can see or edit anything — just like the tools you're used to, but built into your workspace.",
+      "desc": "Multiple people can work on the same document at the same time, leave comments, and control who can see or edit anything, just like the tools you're used to, but built into your workspace.",
       "isImageRight": true,
       "lightImage": "/mockups/motion/motion-share-light.png",
       "darkImage": "/mockups/motion/motion-share-dark.png",
@@ -76,7 +76,7 @@
         {
           "index": "3.7",
           "title": "Access control",
-          "desc": "Keep sensitive documents private, share with specific people, or open them to the whole team — your choice.",
+          "desc": "Keep sensitive documents private, share with specific people, or open them to the whole team, your choice.",
           "iconName": "Lock"
         },
         {
@@ -88,14 +88,14 @@
         {
           "index": "3.9",
           "title": "Two-way Notion sync",
-          "desc": "Already using Notion? Connect it and your documents sync both ways automatically — no manual copying.",
+          "desc": "Already using Notion? Connect it and your documents sync both ways automatically, no manual copying.",
           "iconName": "RefreshCw"
         }
       ]
     },
     {
       "title": "AI that writes and organizes documents for you",
-      "desc": "Highlight any section and ask AI to rewrite, summarize, or translate it. Or tell your AI assistant to create an entire page from scratch — and it will.",
+      "desc": "Highlight any section and ask AI to rewrite, summarize, or translate it. Or tell your AI assistant to create an entire page from scratch, and it will.",
       "isImageLeft": true,
       "lightImage": "/mockups/motion/motion-AIchat-light.png",
       "darkImage": "/mockups/motion/motion-AIchat-dark.png",
@@ -108,7 +108,7 @@
         {
           "index": "3.10",
           "title": "AI writing partner",
-          "desc": "Select any text and ask AI to improve it, shorten it, translate it, or change the tone — right in the document.",
+          "desc": "Select any text and ask AI to improve it, shorten it, translate it, or change the tone, right in the document.",
           "iconName": "Sparkles"
         },
         {
@@ -120,7 +120,7 @@
         {
           "index": "3.12",
           "title": "AI page creation and cleanup",
-          "desc": "Tell your AI assistant to create a new page, update an existing one, or remove outdated content — it handles the admin.",
+          "desc": "Tell your AI assistant to create a new page, update an existing one, or remove outdated content, it handles the admin.",
           "iconName": "Zap"
         }
       ]
@@ -130,13 +130,13 @@
   "capabilitiesDesc": "Motion connects your documents directly to active tasks, team permissions, and your existing tools.",
   "capabilitiesGrid": [],
   "checklistTitle": "Documents that actually stay useful",
-  "checklistDesc": "Motion keeps your team's knowledge organized, up to date, and connected to the work — not buried in a folder nobody opens.",
+  "checklistDesc": "Motion keeps your team's knowledge organized, up to date, and connected to the work, not buried in a folder nobody opens.",
   "checklistItems": [
-    "All your team's documents in one place — organized with folders, subpages, and a structure that matches how your business actually works.",
+    "All your team's documents in one place, organized with folders, subpages, and a structure that matches how your business actually works.",
     "Multiple people can edit the same document at the same time. No version conflicts, no confusion over who has the latest copy.",
     "Control who can see or edit anything. Keep sensitive docs private, share with a select few, or open them to the whole team.",
-    "AI can rewrite, summarize, or translate any section of a document on demand — saving hours on review and editing.",
+    "AI can rewrite, summarize, or translate any section of a document on demand, saving hours on review and editing.",
     "Already using Notion? Connect it once and your documents stay in sync automatically, both ways.",
-    "Meeting summaries can be saved directly as Motion pages with one click — so decisions never get lost in someone's notes app."
+    "Meeting summaries can be saved directly as Motion pages with one click, so decisions never get lost in someone's notes app."
   ]
 }

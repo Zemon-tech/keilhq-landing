@@ -32,7 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL("https://keilhq.in"),
     title: {
-      default: "KeilHQ — AI Work Platform for Modern Teams",
+      default: "KeilHQ - AI Work Platform for Modern Teams",
       template: "%s | KeilHQ",
     },
     description,
@@ -59,13 +59,13 @@ export async function generateMetadata(): Promise<Metadata> {
     publisher: "KeilHQ",
     icons: {
       icon: [
-        // ICO fallback — served from app/favicon.ico, works in all browsers
+        // ICO fallback, served from app/favicon.ico, works in all browsers
         {
           url: "/favicon.ico",
           sizes: "48x48",
           type: "image/x-icon",
         },
-        // SVG mark for modern browsers — light/dark variants follow the theme
+        // SVG mark for modern browsers, light/dark variants follow the theme
         {
           url: "/keilhq.svg",
           type: "image/svg+xml",
@@ -89,20 +89,20 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "en_US",
       url: "https://keilhq.in",
       siteName: "KeilHQ",
-      title: "KeilHQ — AI Work Platform for Modern Teams",
+      title: "KeilHQ - AI Work Platform for Modern Teams",
       description,
       images: [
         {
           url: "/brand/keilhq-rise.png",
           width: 1600,
           height: 1000,
-          alt: "KeilHQ — AI Work Platform for Modern Teams",
+          alt: "KeilHQ - AI Work Platform for Modern Teams",
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: "KeilHQ — AI Work Platform for Modern Teams",
+      title: "KeilHQ - AI Work Platform for Modern Teams",
       description,
       images: ["/brand/keilhq-rise.png"],
     },

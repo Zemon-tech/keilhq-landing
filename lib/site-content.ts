@@ -9,9 +9,9 @@ export const SITE_SETTINGS = {
   siteName: "KeilHQ",
   tagline: "Everything your team needs to work. Together.",
   logo: "/keilhq.svg",
-  defaultSeoTitle: "KeilHQ — Your team's work, all in one place",
+  defaultSeoTitle: "KeilHQ, Your team's work, all in one place",
   defaultSeoDescription:
-    "Docs, projects, CRM, chat, meetings and finance — all connected in one workspace, with AI that works across your team's work.",
+    "Docs, projects, CRM, chat, meetings and finance, all connected in one workspace, with AI that works across your team's work.",
   twitterUrl: "https://x.com",
   linkedinUrl: "https://www.linkedin.com/company/keil-hq/",
   githubUrl: "https://github.com",
@@ -39,7 +39,7 @@ export const HOMEPAGE = {
       badgeText: "Ask → Find → Do",
       title: "Ask anything about your work. Get the verified source.",
       description:
-        "KeilHQ connects your tasks, docs, meeting notes, customer records and chat. Ask a question and get an answer grounded in your team's actual work — with a link to exactly where it came from.",
+        "KeilHQ connects your tasks, docs, meeting notes, customer records and chat. Ask a question and get an answer grounded in your team's actual work, with a link to exactly where it came from.",
       lightImage: "/mockups/home-dash-light.png",
       darkImage: "/mockups/home-dash-dark.png",
       alt: "KeilHQ dashboard answering a question with linked sources",
@@ -59,7 +59,7 @@ export const HOMEPAGE = {
       badgeText: "Customer → Conversation → Delivery",
       title: "A customer's whole story, in one place.",
       description:
-        "Deals, conversations, meetings, projects and tasks for every customer live together. Move a deal forward and the related work follows — so customer context never gets lost between teams.",
+        "Deals, conversations, meetings, projects and tasks for every customer live together. Move a deal forward and the related work follows, so customer context never gets lost between teams.",
       lightImage: "/mockups/home-crm-light.png",
       darkImage: "/mockups/home-crm-dark.png",
       alt: "KeilHQ relational CRM linking a customer to projects and tasks",
@@ -89,7 +89,7 @@ export const HOMEPAGE = {
       badgeText: "Work → Invoice → Reconcile",
       title: "Finance connected to the work you deliver.",
       description:
-        "Turn delivered project milestones into invoices, keep ledgers in order and reconcile bank statements — all linked to the projects and customers the money relates to.",
+        "Turn delivered project milestones into invoices, keep ledgers in order and reconcile bank statements, all linked to the projects and customers the money relates to.",
       lightImage: "/mockups/home-finance-light.png",
       darkImage: "/mockups/home-finance-dark.png",
       alt: "KeilHQ finance connecting invoices to delivered project work",

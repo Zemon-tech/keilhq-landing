@@ -42,7 +42,7 @@ function CopyEmailButton({ email }: { email: string }) {
     try {
       await navigator.clipboard.writeText(email);
     } catch {
-      // Clipboard API unavailable (permissions / non-secure context) — fallback.
+      // Clipboard API unavailable (permissions / non-secure context), fallback.
       const ta = document.createElement("textarea");
       ta.value = email;
       ta.style.position = "fixed";
@@ -120,7 +120,7 @@ const resources = [
 
 /* ─── Category cards ────────────────────────────────────────────────────────
    Monochrome icon chips per the brand system. Oxidized Copper is reserved
-   for AI — so only the Supervisor AI category carries the copper chip. */
+   for AI, so only the Supervisor AI category carries the copper chip. */
 const categories = [
   {
     title: "Get started",
@@ -247,7 +247,7 @@ export function SupportClient() {
             Search answers, browse guides by feature, or talk to a human on our team.
           </p>
 
-          {/* Search — carved app input */}
+          {/* Search, carved app input */}
           <div className="w-full max-w-[640px]">
             <div className="flex items-center gap-2 w-full pl-4 pr-2 py-2 rounded-lg bg-card border border-border/70 shadow-sm focus-within:border-foreground/30 transition-colors">
               <Search className="size-4 text-muted-foreground shrink-0" aria-hidden="true" />
@@ -395,7 +395,7 @@ export function SupportClient() {
         </div>
       </section>
 
-      {/* ── CTA — pricing-style closing band ── */}
+      {/* ── CTA, pricing-style closing band ── */}
       <section className="w-full py-28 lg:py-36 px-6 sm:px-8 lg:px-12 text-center">
         <div className="max-w-3xl mx-auto flex flex-col items-center gap-5">
           <h2 className="font-display text-[clamp(2rem,4.5vw,3.25rem)] font-medium tracking-tight leading-[1.1] text-foreground text-balance">
@@ -409,7 +409,7 @@ export function SupportClient() {
             >
               {SUPPORT_EMAIL}
             </a>{" "}
-            <CopyEmailButton email={SUPPORT_EMAIL} /> — we reply within one business
+            <CopyEmailButton email={SUPPORT_EMAIL} />, we reply within one business
             day.
           </p>
 
@@ -448,7 +448,7 @@ export function SupportClient() {
             </a>
           </div>
           <p className="text-[12px] text-muted-foreground font-sans">
-            “Email us” needs a default mail app — otherwise use “Open in Gmail” or copy
+            “Email us” needs a default mail app - otherwise use “Open in Gmail” or copy
             the address above.
           </p>
         </div>

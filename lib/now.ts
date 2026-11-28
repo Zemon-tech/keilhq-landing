@@ -1,5 +1,5 @@
 // ─── Unified "Now" feed ──────────────────────────────────────────────────────
-// Single source for the /now page. Every entry comes from Keystatic —
+// Single source for the /now page. Every entry comes from Keystatic -
 // Blog + Changelog + Press collections. Nothing here is hardcoded or faked:
 // add content in /keystatic and it appears in the feed after regeneration.
 import { cache } from "react";
@@ -113,7 +113,7 @@ export const getNowFeed = cache(async (): Promise<NowItem[]> => {
 
   // Display precedence per entry: explicit CMS headline first, then the
   // link's fetched title/thumbnail, then CMS thumbnail/excerpt fallbacks.
-  // Entries without any URL are skipped — an empty href breaks anchors.
+  // Entries without any URL are skipped, an empty href breaks anchors.
   const pressItems: NowItem[] = (press as any[])
     .filter((item) => typeof item.entry?.url === "string" && item.entry.url.length > 0)
     .map((item) => {

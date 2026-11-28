@@ -1,15 +1,15 @@
-import { Play } from "lucide-react";
 import type { NowItem } from "@/lib/now";
 import { NowCover } from "./now-cover";
 import { PlatformIcon } from "./platform-icon";
 
 /**
- * Press card — one skeleton for every platform (LinkedIn, X, YouTube,
+ * Press card, one skeleton for every platform (LinkedIn, X, YouTube,
  * News, Podcast). Only the eyebrow glyph changes:
- * [platform icon] Source · date (JetBrains Mono) above the title,
- * carved play badge on video covers. No excerpt — matches the reference.
+ * [platform icon] Source · date (JetBrains Mono) above the title.
+ * Direct thumbnail presentation without play overlay; normal posts fit
+ * cleanly within thumbnail dimensions without cropping or excessive zoom.
  */
-export function NowPressCard({ item }: { item: NowItem }) {
+export function NowPressCard({ item, priority }: { item: NowItem; priority?: boolean }) {
   const body = (
     <>
       {item.image ? (
@@ -18,20 +18,8 @@ export function NowPressCard({ item }: { item: NowItem }) {
           alt={item.title}
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 25vw, 25vw"
           objectPosition="object-center"
-        >
-          {item.isVideo && item.href && (
-            <span
-              className={`absolute left-3 top-3 flex size-9 items-center justify-center rounded-md border shadow-sm ${
-                item.featured
-                  ? "border-transparent bg-[var(--color-marigold)] text-[#171514]"
-                  : "border-border bg-foreground text-background"
-              }`}
-            >
-              <Play className="size-4" fill="currentColor" aria-hidden="true" />
-              <span className="sr-only">Play video</span>
-            </span>
-          )}
-        </NowCover>
+          priority={priority}
+        />
       ) : (
         <div
           aria-hidden="true"

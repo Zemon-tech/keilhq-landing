@@ -7,7 +7,7 @@ import { isAdminAuthorized } from '@/lib/admin-auth';
  *
  * Writes content/press/<slug>/index.json directly so editors don't
  * retype fetched data. Only works where the server can write to the
- * repo filesystem (local dev) — in production (GitHub storage mode)
+ * repo filesystem (local dev), in production (GitHub storage mode)
  * it responds 501 and the editor uses the copy-into-Keystatic flow.
  * Same basic-auth gate as the admin pages; URLs restricted to http(s)
  * with loopback/private hosts refused.
@@ -101,7 +101,7 @@ export async function POST(request: Request) {
   }
   if (!slug) {
     return NextResponse.json(
-      { error: 'Could not derive an entry name — provide a slug like "acme-launch-post".' },
+      { error: 'Could not derive an entry name - provide a slug like "acme-launch-post".' },
       { status: 422 }
     );
   }
@@ -132,7 +132,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          'Cannot write entries in this environment (read-only filesystem). Copy the fields into Keystatic instead — the fetched values are shown above.',
+          'Cannot write entries in this environment (read-only filesystem). Copy the fields into Keystatic instead, the fetched values are shown above.',
       },
       { status: 501 }
     );

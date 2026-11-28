@@ -22,7 +22,7 @@ export function BrandTypographySpecimen() {
         </h2>
       </div>
 
-      {/* Primary Brand Typeface — DM Sans */}
+      {/* Primary Brand Typeface, DM Sans */}
       <div className="space-y-10 border-t border-border/80 pt-8">
         {/* 3-Column Header Meta Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 text-sm font-sans">
@@ -57,7 +57,7 @@ export function BrandTypographySpecimen() {
         </div>
       </div>
 
-      {/* Secondary Typeface — Inter */}
+      {/* Secondary Typeface, Inter */}
       <div className="space-y-10 border-t border-border/80 pt-8">
         {/* 3-Column Header Meta Row */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 text-sm font-sans">
@@ -68,7 +68,7 @@ export function BrandTypographySpecimen() {
             Our secondary typeface is Inter, designed for dense functional interface legibility.
           </div>
           <div className="md:col-span-4 text-muted-foreground leading-relaxed">
-            It adds a neutral, precise touch that contrasts nicely with the geometric character of DM Sans — bringing balance and quiet clarity to our product UI.
+            It adds a neutral, precise touch that contrasts nicely with the geometric character of DM Sans, bringing balance and quiet clarity to our product UI.
           </div>
         </div>
 

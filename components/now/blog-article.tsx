@@ -57,7 +57,7 @@ const ChatMockup1 = () => {
 
         <div className="self-start max-w-[85%] bg-secondary text-secondary-foreground rounded-lg px-3 py-2 text-[13px] border border-border flex flex-col gap-1 shadow-xs">
           <span className="font-semibold text-foreground text-[11px] uppercase tracking-wider block font-display">KeilHQ</span>
-          <span>Got it — I pulled everything up for you.</span>
+          <span>Got it, I pulled everything up for you.</span>
         </div>
       </div>
     </div>

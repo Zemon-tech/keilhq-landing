@@ -36,7 +36,7 @@ export function Features({ data }: FeaturesProps) {
   const prefersReducedMotion = useReducedMotion();
 
   // Scroll-linked progress across the pinned track. Motion's useScroll uses
-  // the browser's ScrollTimeline where available — hardware-accelerated and
+  // the browser's ScrollTimeline where available, hardware-accelerated and
   // smooth under load, so no manual scroll listener / rAF throttle needed.
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -113,7 +113,7 @@ export function Features({ data }: FeaturesProps) {
           {data.map((s) => (
             <li key={s.id}>
               <Link href={featureHrefById[s.id] ?? `/features/${s.id}`}>
-                {s.title} — {s.description}
+                {s.title} - {s.description}
               </Link>
             </li>
           ))}

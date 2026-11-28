@@ -64,6 +64,8 @@ export function CompanyLogos({
                 <img
                   src={company.imageSrc}
                   alt={company.name}
+                  loading="lazy"
+                  decoding="async"
                   className="h-7 sm:h-8 w-auto max-w-[140px] object-contain grayscale opacity-65 group-hover:grayscale-0 group-hover:opacity-100 transition-[filter,opacity] duration-200"
                 />
               ) : company.svg ? (

@@ -83,7 +83,7 @@ export default function PressUnfurlTool() {
         setPlatform(guessPlatform(data.url));
       }
     } catch {
-      setError("Network error — try again.");
+      setError("Network error, try again.");
     } finally {
       setLoading(false);
     }
@@ -114,7 +114,7 @@ export default function PressUnfurlTool() {
         setSavedUrl(data.editUrl);
       }
     } catch {
-      setSaveError("Network error — try again.");
+      setSaveError("Network error, try again.");
     } finally {
       setSaving(false);
     }
@@ -131,7 +131,7 @@ export default function PressUnfurlTool() {
             Link to entry
           </h1>
           <p className="text-[15px] leading-relaxed text-muted-foreground max-w-[60ch]">
-            Paste a post URL. We fetch its title, description, and thumbnail —
+            Paste a post URL. We fetch its title, description, and thumbnail -
             review each field below, then save straight into Press as a draft.
             Open it in Keystatic to publish.
           </p>
@@ -269,7 +269,7 @@ export default function PressUnfurlTool() {
                 href={savedUrl}
                 className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:underline w-fit"
               >
-                Draft saved — review it in Keystatic
+                Draft saved, review it in Keystatic
                 <ExternalLink className="size-3.5" aria-hidden="true" />
               </Link>
             ) : (

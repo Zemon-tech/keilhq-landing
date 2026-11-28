@@ -8,7 +8,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { WAITLIST_URL } from "@/lib/waitlist";
-import { trackStartFreeClick, trackCtaClick } from "@/lib/analytics";
+import { trackStartFreeClick } from "@/lib/analytics";
+import { FinalCta } from "@/components/landing/final-cta";
 
 /* ─── Detailed KeilHQ vs Alternatives Comparison Data ─────────────────────── */
 interface ComparisonRow {
@@ -168,79 +169,11 @@ const comparisonSections: ComparisonSection[] = [
   },
 ];
 
-/* ─── Gotchas Data ────────────────────────────────────────────────────────── */
-interface CompetitorGotcha {
-  platform: string;
-  badge: string;
-  price: string;
-  logo: string;
-  gotcha: string;
-  verdict: string;
-  isKeil: boolean;
-}
-
-const competitorGotchas: CompetitorGotcha[] = [
-  {
-    platform: "KeilHQ",
-    badge: "Transparent Core",
-    price: "1-mo free trial · Personal: ₹500 1st mo → ₹1,800/mo · Teams (5): ₹1,500 1st mo → ₹5,000/mo",
-    logo: "/keilhq.svg",
-    gotcha: "Zero seat penalty mandates. 1-month free trial on all plans. First month at ₹500 (Personal) and ₹1,500 (Teams of 5), followed by regular ₹1,800/mo (Personal) and ₹5,000/mo (Teams of 5). Add extra seats to Teams at ₹1,000 / seat / mo up to 20 seats, followed by custom pricing for 20+.",
-    verdict: "₹500 1st mo → ₹1,800/mo (Personal) · ₹1,000/extra seat up to 20 (Teams)",
-    isKeil: true,
-  },
-  {
-    platform: "ClickUp",
-    badge: "Mandatory Workspace AI Tax",
-    price: "$7 – $12 base + AI add-on",
-    logo: "https://cdn.brandfetch.io/idU6lzwMYA/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    gotcha: "ClickUp Brain adds +$9 to +$28/user/mo and charges every single seat in your workspace, regardless of who uses it.",
-    verdict: "~$21 – $40 / user / mo",
-    isKeil: false,
-  },
-  {
-    platform: "Monday.com",
-    badge: "Seat Minimum Penalty",
-    price: "$9 – $19 base + CRM SKU",
-    logo: "https://cdn.brandfetch.io/idHFUcTb1F/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    gotcha: "Mandatory 3-seat minimum on all paid plans. Plus, CRM is billed as a separate product (+$12 to +$28/user/mo).",
-    verdict: "~$24 – $47 / user / mo",
-    isKeil: false,
-  },
-  {
-    platform: "Zoho One",
-    badge: "All-Employee Mandate",
-    price: "$37 (All) / $90 (Flex)",
-    logo: "https://cdn.brandfetch.io/idssig0_jY/theme/dark/logo.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    gotcha: "$37/mo forces licenses for everyone on payroll (even non-users). Otherwise flexible pricing jumps to $90/user/mo.",
-    verdict: "$37 – $90 / user / mo + setup",
-    isKeil: false,
-  },
-  {
-    platform: "Notion",
-    badge: "Plan Lock-in",
-    price: "$10 – $20 base + credits",
-    logo: "https://cdn.brandfetch.io/idPYUoikV7/theme/dark/symbol.svg?c=1dxbfHSJFAPEGdCLU4o5B",
-    gotcha: "Full AI is locked behind the $20/user/mo Business plan plus metered credits. Lacks native chat and meeting bots.",
-    verdict: "~$20 – $30 / user / mo (+ Slack + Fireflies)",
-    isKeil: false,
-  },
-  {
-    platform: "Slack",
-    badge: "Add-on Tool Tax",
-    price: "$8.75 / user / mo",
-    logo: "https://cdn.brandfetch.io/id2VtlXemy/w/400/h/400/theme/dark/icon.png?c=1dxbfHSJFAPEGdCLU4o5B",
-    gotcha: "Essential for team chat in fragmented stacks, but adds $8.75/user/mo on top of separate task managers and docs tools.",
-    verdict: "~$8.75 / user / mo (+ Jira + Notion)",
-    isKeil: false,
-  },
-];
-
 /* ─── FAQs ────────────────────────────────────────────────────────────────── */
 const faqs = [
   {
     q: "Does the free trial require a credit card?",
-    a: "No. The 1-month free trial is completely free — no credit card needed. You only enter payment details if you choose to continue after your 30-day trial.",
+    a: "No. The 1-month free trial is completely free, no credit card needed. You only enter payment details if you choose to continue after your 30-day trial.",
   },
   {
     q: "How does the 1-month free trial and introductory pricing work?",
@@ -252,7 +185,7 @@ const faqs = [
   },
   {
     q: "Can I switch between monthly and annual billing at any time?",
-    a: "Yes. You can switch cycles at any point — billing adjustments are prorated automatically. Personal is ₹1,800/mo on monthly or ₹1,620/mo on annual. Teams (5 seats) is ₹5,000/mo monthly or ₹4,500/mo annual. Additional seats on Teams are ₹1,000/seat/mo (or ₹900/seat/mo annual) up to 20 seats.",
+    a: "Yes. You can switch cycles at any point, billing adjustments are prorated automatically. Personal is ₹1,800/mo on monthly or ₹1,620/mo on annual. Teams (5 seats) is ₹5,000/mo monthly or ₹4,500/mo annual. Additional seats on Teams are ₹1,000/seat/mo (or ₹900/seat/mo annual) up to 20 seats.",
   },
   {
     q: "What happens to my data if I don't upgrade after the trial?",
@@ -318,8 +251,8 @@ export function PricingClient() {
     <main className="min-h-screen bg-background text-foreground selection:bg-[var(--color-copper)]/20 select-text">
 
       {/* ── 1. HEADER HERO ── */}
-      <section className="w-full pt-32 pb-16 lg:pt-40 lg:pb-20 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[1200px] mx-auto flex flex-col items-center text-center">
+      <section className="w-full pt-32 pb-16 lg:pt-40 lg:pb-20">
+        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 flex flex-col items-center text-center">
 
           <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-foreground text-balance">
             Product plans
@@ -331,7 +264,7 @@ export function PricingClient() {
 
           {/* Billing cycle toggle */}
           <div className="mt-8 flex items-center gap-3 text-xs font-medium font-sans">
-            {/* Monthly label — left side = OFF */}
+            {/* Monthly label, left side = OFF */}
             <span className={!isAnnual ? "text-foreground font-semibold" : "text-muted-foreground"}>
               Monthly
             </span>
@@ -350,12 +283,12 @@ export function PricingClient() {
               />
             </button>
 
-            {/* Annual label — right side = ON */}
+            {/* Annual label, right side = ON */}
             <span className={isAnnual ? "text-foreground font-semibold" : "text-muted-foreground"}>
               Annual
             </span>
 
-            {/* Savings pill — only visible when annual is active */}
+            {/* Savings pill, only visible when annual is active */}
             <span
               className={`inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold font-display transition-all duration-200 ${isAnnual
                 ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 opacity-100"
@@ -370,10 +303,10 @@ export function PricingClient() {
       </section>
 
       {/* ── 2. 4-COLUMN FLAT LINEAR PRICING GRID ── */}
-      <section className="w-full pb-24 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[1200px] mx-auto">
+      <section className="w-full pb-24">
+        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12">
 
-          {/* Grid without heavy boxes — flat Linear border dividers */}
+          {/* Grid without heavy boxes, flat Linear border dividers */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-border/60">
 
             {/* Plan 1: Free Trial */}
@@ -439,7 +372,7 @@ export function PricingClient() {
                 </div>
 
                 <div className="flex flex-col gap-1.5 font-display">
-                  {/* Regular price — hero number */}
+                  {/* Regular price, hero number */}
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-3xl font-semibold text-foreground">{personal.regular}</span>
                     <span className="text-xs text-muted-foreground font-sans">{personal.sub}</span>
@@ -496,7 +429,7 @@ export function PricingClient() {
                 </div>
 
                 <div className="flex flex-col gap-1.5 font-display">
-                  {/* Regular price — hero number */}
+                  {/* Regular price, hero number */}
                   <div className="flex items-baseline gap-1.5">
                     <span className="text-3xl font-semibold text-foreground">{teams.regular}</span>
                     <span className="text-xs text-muted-foreground font-sans">{teams.sub}</span>
@@ -585,8 +518,8 @@ export function PricingClient() {
       </section>
 
       {/* ── 3. DETAILED ALTERNATIVE COMPARISON MATRIX (LINEAR STYLE) ── */}
-      <section className="w-full pb-32 pt-20 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[1200px] mx-auto text-left flex flex-col gap-10">
+      <section className="w-full pb-32 pt-20">
+        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 text-left flex flex-col gap-10">
 
           {/* Section Header */}
           <div className="flex flex-col gap-3">
@@ -728,88 +661,9 @@ export function PricingClient() {
         </div>
       </section>
 
-      {/* ── 4. REAL PRICING & GOTCHA BREAKDOWN ── */}
-      <section className="w-full py-24 border-border/40 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[1200px] mx-auto text-left">
-
-          <div className="flex flex-col gap-2 mb-12">
-            <span className="text-xs uppercase tracking-widest text-muted-foreground font-semibold font-display">
-              Pricing Transparency
-            </span>
-            <h2 className="font-display text-[clamp(2rem,3.5vw,2.75rem)] font-medium leading-tight text-foreground tracking-tight">
-              Real pricing &amp; hidden costs
-            </h2>
-            <p className="text-[15px] text-muted-foreground font-sans">
-              Base prices rarely tell the full story. Here is what suites cost after mandatory seat minimums, AI surcharges, and missing CRM/Chat tools are added.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans">
-            {competitorGotchas.map((item) => (
-              <div
-                key={item.platform}
-                className={`p-6 flex flex-col justify-between gap-6 ${item.isKeil
-                  ? "border-[var(--color-copper)]/70 bg-secondary/30"
-                  : "border-border/60 bg-background"
-                  }`}
-              >
-                <div className="flex flex-col gap-3">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2.5">
-                      {item.logo && !item.isKeil && (
-                        <img
-                          src={item.logo}
-                          alt={item.platform}
-                          className={item.platform === "Zoho One" ? "h-4 w-auto object-contain shrink-0" : "size-4.5 object-contain shrink-0"}
-                          loading="lazy"
-                        />
-                      )}
-                      {item.logo && item.isKeil && (
-                        <>
-                          <img
-                            src="/keilhq.svg"
-                            alt={item.platform}
-                            className="size-4.5 object-contain shrink-0 dark:hidden"
-                            loading="lazy"
-                          />
-                          <img
-                            src="/keilhq-white.svg"
-                            alt={item.platform}
-                            className="size-4.5 object-contain shrink-0 hidden dark:block"
-                            loading="lazy"
-                          />
-                        </>
-                      )}
-                      <span className="font-display text-base font-semibold text-foreground">{item.platform}</span>
-                    </div>
-                    <span className={`text-[10px] uppercase font-semibold px-2 py-0.5 rounded-sm tracking-wider font-display ${item.isKeil ? "bg-[var(--color-copper)]/15 text-[var(--color-copper)]" : "bg-muted text-muted-foreground"
-                      }`}>
-                      {item.badge}
-                    </span>
-                  </div>
-                  <span className="text-xs font-mono text-muted-foreground">{item.price}</span>
-                  <p className="text-[13px] text-muted-foreground leading-relaxed pt-2 border-t border-border/40">
-                    {item.gotcha}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-border/40 flex flex-col gap-0.5">
-                  <span className={`text-[13px] font-semibold font-display ${item.isKeil ? "text-[var(--color-copper)]" : "text-foreground"
-                    }`}>
-                    {item.verdict}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-
-        </div>
-      </section>
-
-
-      {/* ── 7. COMMON QUESTIONS (FAQ) — Seamless without top separator ── */}
-      <section className="w-full py-24 px-6 sm:px-8 lg:px-12">
-        <div className="max-w-[1200px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left">
+      {/* ── 7. COMMON QUESTIONS (FAQ), Seamless without top separator ── */}
+      <section className="w-full py-24">
+        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left">
 
           <div className="lg:col-span-5 flex flex-col gap-4">
             <h2 className="font-display text-[clamp(2rem,3.5vw,2.75rem)] font-medium leading-tight text-foreground tracking-tight">
@@ -817,12 +671,8 @@ export function PricingClient() {
             </h2>
             <p className="text-[15px] text-muted-foreground leading-relaxed font-sans">
               Everything you need to know about billing, security, and trial parameters. Need more answers?{" "}
-              <Link href="/support" className="text-foreground underline underline-offset-4 hover:text-muted-foreground transition-colors">
-                Visit support
-              </Link>{" "}
-              or{" "}
               <a href="mailto:hello@keilhq.in" className="text-foreground underline underline-offset-4 hover:text-muted-foreground transition-colors">
-                talk to sales
+                Talk to sales
               </a>.
             </p>
           </div>
@@ -836,45 +686,14 @@ export function PricingClient() {
         </div>
       </section>
 
-      {/* ── 8. AI NATIVE OPERATING SYSTEM FOR WORK (CTA BANNER) ── */}
-      <section className="w-full py-28 lg:py-36 px-6 sm:px-8 lg:px-12 text-center">
-        <div className="max-w-3xl mx-auto flex flex-col items-center gap-6">
-          <h2 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-medium tracking-tight leading-[1.08] text-foreground text-balance">
-            AI Native Operating System for Work
-          </h2>
-
-          <div className="flex items-center gap-3 mt-2 font-display">
-            <Link
-              href={WAITLIST_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
-                trackStartFreeClick({
-                  location: "pricing_bottom_banner",
-                  label: "Get started",
-                  href: WAITLIST_URL,
-                })
-              }
-              className="px-5 py-2.5 rounded-full bg-primary hover:bg-primary/90 text-primary-foreground text-xs font-semibold transition-transform duration-150 active:scale-[0.97] shadow-xs"
-            >
-              Get started
-            </Link>
-            <a
-              href="mailto:hello@keilhq.in"
-              onClick={() =>
-                trackCtaClick({
-                  location: "pricing_bottom_banner",
-                  label: "Talk to sales",
-                  href: "mailto:hello@keilhq.in",
-                })
-              }
-              className="px-5 py-2.5 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border/60 text-xs font-semibold transition-transform duration-150 active:scale-[0.97]"
-            >
-              Talk to sales
-            </a>
-          </div>
-        </div>
-      </section>
+      {/* ── 8. AI NATIVE OPERATING SYSTEM FOR WORK (HOME-LIKE CTA) ── */}
+      <FinalCta
+        finalCtaTitle="AI Native Operating System for Work"
+        finalCtaButtonLabel="Get started"
+        finalCtaButtonLink={WAITLIST_URL}
+        finalCtaSecondaryButtonLabel="Talk to sales"
+        finalCtaSecondaryButtonLink="mailto:hello@keilhq.in"
+      />
 
     </main>
   );

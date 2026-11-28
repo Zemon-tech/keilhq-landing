@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/avatar";
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   Company Context — "The deeper idea"
+   Company Context, "The deeper idea"
    ───────────────────────────────────────────────────────────────────────────── */
 
 const EASE_BREATHE: [number, number, number, number] = [0.33, 0, 0.2, 1];
@@ -97,7 +97,7 @@ function LogoBadge({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-/* Entrance-only card wrapper — no floating, just staggered fade+rise */
+/* Entrance-only card wrapper, no floating, just staggered fade+rise */
 function EntryCard({
   style, entryDelay, inView, children, className,
 }: {
@@ -177,8 +177,8 @@ export function CompanyContext() {
             </motion.h2>
             <motion.div {...fade(0.14)} className="flex flex-col gap-7 text-[15px] sm:text-[16px] text-muted-foreground leading-[1.6]">
               <p>Your company&rsquo;s information is spread across conversations, documents, projects, meetings, customers and tools.</p>
-              <p>The meaning lives in how those things relate &mdash; who decided what, which project it belongs to, which customer it affects.</p>
-              <p>KeilHQ keeps those relationships intact, so your team &mdash; and your AI &mdash; can work with the full picture instead of scattered fragments.</p>
+              <p>The meaning lives in how those things relate ,  who decided what, which project it belongs to, which customer it affects.</p>
+              <p>KeilHQ keeps those relationships intact, so your team ,  and your AI ,  can work with the full picture instead of scattered fragments.</p>
             </motion.div>
           </div>
 
@@ -211,7 +211,7 @@ export function CompanyContext() {
                     />
                   ))}
 
-                  {/* Traveling data dots — copper pulses flowing along each connection */}
+                  {/* Traveling data dots, copper pulses flowing along each connection */}
                   {!reduce && inView && CONNECTIONS.map((d, i) => (
                     <circle key={`travel-${i}`} r={2} fill="var(--color-copper)" opacity={0}>
                       {/* Move along the path */}
@@ -262,7 +262,7 @@ export function CompanyContext() {
                   </div>
                 </EntryCard>
 
-                {/* ── CONTEXT hub (entrance only — no pulse) ── */}
+                {/* ── CONTEXT hub (entrance only, no pulse) ── */}
                 <motion.div
                   className="absolute flex flex-col items-center justify-center gap-2 rounded-xl bg-foreground shadow-lg"
                   style={{ left: 204, top: 130, width: 110, height: 96 }}
@@ -275,7 +275,7 @@ export function CompanyContext() {
                   <span className="text-[11px] font-semibold text-background">Context</span>
                 </motion.div>
 
-                {/* ── PROJECTS — animated fill bars ── */}
+                {/* ── PROJECTS, animated fill bars ── */}
                 <EntryCard style={{ left: 368, top: 5, width: 154 }} entryDelay={0.46} inView={inView} className={card}>
                   <CardHead Icon={Folder} bg={FOREST} title="Projects" sub="Where it belongs" />
                   <div className="mt-2.5 flex flex-col gap-1.5">

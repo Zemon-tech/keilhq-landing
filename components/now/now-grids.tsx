@@ -1,54 +1,122 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import type { ReactNode } from "react";
 import type { NowItem, NowTab } from "@/lib/now";
-import { NowBlogCard } from "./now-blog-card";
-import { NowChangelogCard } from "./now-changelog-card";
-import { NowPressCard } from "./now-press-card";
 import { NowCover } from "./now-cover";
-
-function CardForItem({ item, latestChangelog }: { item: NowItem; latestChangelog?: string }) {
-  if (item.kind === "changelog") {
-    return <NowChangelogCard item={item} isLatest={item.slug === latestChangelog} />;
-  }
-  if (item.kind === "press") {
-    return <NowPressCard item={item} />;
-  }
-  return <NowBlogCard item={item} />;
-}
+import { PlatformIcon } from "./platform-icon";
 
 /**
- * Divider grid: hairline column dividers that stay correct on wrapped rows.
- * `divide-x` can't do this — it draws on every cell but the first, so a
- * 5-item grid gets a stray divider on row two. nth-child keeps dividers
- * (and edge padding) aligned to actual row starts/ends on lg.
+ * Unified editorial card used across every Now grid (blog, changelog, press,
+ * social, video) so all cards share the same 16:10 cover -> category -> title
+ * -> 2-line excerpt cadence.
  */
-function DividerGrid({ children }: { children: ReactNode }) {
-  return (
-    <div className="grid grid-cols-1 gap-y-14 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3 lg:gap-x-0 lg:gap-y-20">
-      {children}
-    </div>
-  );
-}
+function NowEditorialCard({ item, isLatest }: { item: NowItem; isLatest?: boolean }) {
+  const categoryLabel =
+    item.kind === "changelog"
+      ? item.badge || "Changelog"
+      : item.kind === "press"
+      ? item.author || item.channel
+      : item.channel || "Blog";
 
-function DividerCell({ children }: { children: ReactNode }) {
+  const content = (
+    <>
+      {item.image ? (
+        <NowCover
+          src={item.image}
+          alt={item.title}
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          objectPosition={item.kind === "press" ? "object-center" : "object-top"}
+        />
+      ) : (
+        <div
+          aria-hidden="true"
+          className="flex aspect-[16/10] w-full flex-col justify-between rounded-md border border-border/70 bg-card p-5 transition-[border-color] duration-200 ease-out group-hover:border-foreground/25"
+        >
+          <div className="flex items-center justify-between">
+            <span className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+              {item.badge || item.channel}
+            </span>
+            {item.kind === "press" && (
+              <PlatformIcon platform={item.platform} className="size-4 text-muted-foreground/60" />
+            )}
+          </div>
+          <span className="font-display text-lg font-semibold leading-snug tracking-tight text-foreground/80 line-clamp-2">
+            {item.title}
+          </span>
+        </div>
+      )}
+
+      <div className="flex flex-1 flex-col pt-4 text-left">
+        <p className="flex items-center gap-1.5 text-[12.5px] font-medium text-muted-foreground">
+          {item.kind === "changelog" && isLatest && (
+            <span
+              aria-hidden="true"
+              className="size-1.5 shrink-0 rounded-full bg-[var(--color-marigold)]"
+            />
+          )}
+          {item.kind === "press" && (
+            <PlatformIcon platform={item.platform} className="size-3.5 shrink-0" />
+          )}
+          <span className="truncate">{categoryLabel}</span>
+          {item.date && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span className="shrink-0">{item.date}</span>
+            </>
+          )}
+        </p>
+
+        <h3 className="mt-1.5 font-display text-[17px] sm:text-[18px] font-semibold leading-[1.3] tracking-tight text-foreground transition-colors duration-200 group-hover:text-muted-foreground line-clamp-2">
+          {item.title}
+        </h3>
+
+        {item.excerpt && (
+          <p className="mt-2 text-[13.5px] leading-[1.55] text-muted-foreground line-clamp-2">
+            {item.excerpt}
+          </p>
+        )}
+      </div>
+    </>
+  );
+
+  if (!item.href) {
+    return <article className="flex h-full flex-col text-left">{content}</article>;
+  }
+
+  if (item.external) {
+    return (
+      <a
+        href={item.href}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group flex h-full flex-col text-left transition-transform duration-150 ease-out active:scale-[0.99]"
+      >
+        {content}
+      </a>
+    );
+  }
+
   return (
-    <div className="h-full lg:border-l lg:border-border lg:px-10 lg:[&:nth-child(3n+1)]:border-l-0 lg:[&:nth-child(3n+1)]:pl-0 lg:[&:nth-child(3n)]:pr-0">
-      {children}
-    </div>
+    <Link
+      href={item.href}
+      className="group flex h-full flex-col text-left transition-transform duration-150 ease-out active:scale-[0.99]"
+    >
+      {content}
+    </Link>
   );
 }
 
 function EditorialGrid({ items }: { items: NowItem[] }) {
   const latestChangelog = items.find((item) => item.kind === "changelog")?.slug;
   return (
-    <DividerGrid>
+    <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
-        <DividerCell key={`${item.kind}-${item.slug}`}>
-          <CardForItem item={item} latestChangelog={latestChangelog} />
-        </DividerCell>
+        <NowEditorialCard
+          key={`${item.kind}-${item.slug}`}
+          item={item}
+          isLatest={item.kind === "changelog" && item.slug === latestChangelog}
+        />
       ))}
-    </DividerGrid>
+    </div>
   );
 }
 
@@ -73,8 +141,8 @@ function ViewAll({ label, onViewAll }: { label: string; onViewAll: () => void })
 }
 
 /**
- * Changelog strip: horizontal dot timeline — connected hairline, Marigold
- * on the newest release, mono uppercase dates. Mirrors the reference.
+ * Changelog strip: horizontal dot timeline, connected hairline, Marigold
+ * on the newest release, mono uppercase dates.
  */
 function ChangelogStrip({ items }: { items: NowItem[] }) {
   return (
@@ -122,20 +190,8 @@ function ChangelogStrip({ items }: { items: NowItem[] }) {
   );
 }
 
-function PressStrip({ items }: { items: NowItem[] }) {
-  return (
-    <DividerGrid>
-      {items.map((item) => (
-        <DividerCell key={`${item.kind}-${item.slug}`}>
-          <NowPressCard item={item} />
-        </DividerCell>
-      ))}
-    </DividerGrid>
-  );
-}
-
 /**
- * The All view: each section is fully independent — no cross-section
+ * The All view: each section is fully independent, no cross-section
  * deduplication. Latest shows 2 from each kind. Changelog, Press, and
  * Recent each pull from their own full sorted lists.
  */
@@ -146,24 +202,14 @@ export function AllSections({
   items: NowItem[];
   onViewAll: (tab: NowTab) => void;
 }) {
-  // Latest: newest 2 from each kind, re-sorted newest-first.
   const latest = [
     ...items.filter((i) => i.kind === "changelog").slice(0, 2),
     ...items.filter((i) => i.kind === "blog").slice(0, 2),
     ...items.filter((i) => i.kind === "press").slice(0, 2),
   ].sort((a, b) => b.timestamp - a.timestamp);
 
-  // Changelog strip: always the 4 most recent changelogs.
-  const changelogItems = items
-    .filter((i) => i.kind === "changelog")
-    .slice(0, 4);
-
-  // Press: always the 6 most recent press items.
-  const pressItems = items
-    .filter((i) => i.kind === "press")
-    .slice(0, 6);
-
-  // Recent: 12 most recent across all kinds.
+  const changelogItems = items.filter((i) => i.kind === "changelog").slice(0, 4);
+  const pressItems = items.filter((i) => i.kind === "press").slice(0, 6);
   const recent = items.slice(0, 12);
 
   return (
@@ -184,7 +230,7 @@ export function AllSections({
         <section aria-label="Press">
           <SectionHeader title="Press" />
           <div className="mt-10">
-            <PressStrip items={pressItems} />
+            <EditorialGrid items={pressItems} />
           </div>
           <ViewAll label="View all" onViewAll={() => onViewAll("Press")} />
         </section>
@@ -204,7 +250,7 @@ export function AllSections({
 
 /**
  * Changelog tab: date rail on the left, release cover + title + summary
- * on the right. Every row carries its mockup, like the earlier Changelog page.
+ * on the right.
  */
 function ChangelogTimeline({ items }: { items: NowItem[] }) {
   return (
@@ -230,7 +276,7 @@ function ChangelogTimeline({ items }: { items: NowItem[] }) {
               </p>
             )}
           </div>
-          <div className="md:col-span-9 max-w-2xl">
+          <div className="md:col-span-9">
             <Link
               href={item.href ?? "/now"}
               className="group flex flex-col text-left transition-transform duration-150 ease-out active:scale-[0.99]"
@@ -262,6 +308,5 @@ export type NowGridVariant = "editorial" | "timeline" | "press";
 
 export function NowGrid({ items, variant }: { items: NowItem[]; variant: NowGridVariant }) {
   if (variant === "timeline") return <ChangelogTimeline items={items} />;
-  if (variant === "press") return <PressStrip items={items} />;
   return <EditorialGrid items={items} />;
 }

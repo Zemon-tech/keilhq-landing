@@ -13,7 +13,7 @@ interface NowTabsProps {
 
 /**
  * Now header: arrival-calm title, quiet text tabs, carved search pill.
- * No eyebrow kicker, no accent color — hierarchy from weight and size.
+ * No eyebrow kicker, no accent color, hierarchy from weight and size.
  */
 export function NowTabs({ activeTab, onTabChange, query, onQueryChange }: NowTabsProps) {
   return (

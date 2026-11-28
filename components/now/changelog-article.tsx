@@ -7,7 +7,7 @@ import { DocumentRenderer } from "@keystatic/core/renderer";
 
 /**
  * Changelog detail: sticky mono date rail on the left, release content
- * on the right. Marigold dot marks the entry — one accent per surface.
+ * on the right. Marigold dot marks the entry, one accent per surface.
  */
 export async function ChangelogArticle({ slug }: { slug: string }) {
   const changelogs = (await getChangelogs()) as any[];

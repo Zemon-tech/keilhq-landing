@@ -2,7 +2,7 @@ import { Newspaper, Podcast } from "lucide-react";
 
 /**
  * Monochrome platform glyphs for press cards. Brand marks stay
- * currentColor — no multi-color logo soup, no accent per platform.
+ * currentColor, no multi-color logo soup, no accent per platform.
  */
 export function PlatformIcon({
   platform,

@@ -17,7 +17,7 @@ export function BrandColorPalette() {
 
   return (
     <div className="space-y-24">
-      {/* Palette 1 — Core Brand Materials */}
+      {/* Palette 1, Core Brand Materials */}
       <div className="space-y-12">
         {/* Header Meta Row matching Perplexity design guide screenshot */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 text-sm font-sans border-t border-border/80 pt-8">
@@ -29,11 +29,11 @@ export function BrandColorPalette() {
           </div>
         </div>
 
-        {/* Clean Natural Image 1 — NO border */}
+        {/* Clean Natural Image 1, NO border */}
         <div className="w-full overflow-hidden">
           <Image
             src="/brand/color-palete-1.png"
-            alt="KeilHQ Material Palette — Foundation Colors"
+            alt="KeilHQ Material Palette - Foundation Colors"
             width={1600}
             height={900}
             className="w-full h-auto object-contain"
@@ -41,7 +41,7 @@ export function BrandColorPalette() {
           />
         </div>
 
-        {/* Quiet Editorial Material List — No noisy AI swatches */}
+        {/* Quiet Editorial Material List, No noisy AI swatches */}
         <div className="max-w-[850px] mx-auto space-y-6 text-sm sm:text-base text-muted-foreground font-sans leading-relaxed pt-2">
           <div className="space-y-3">
             <h4 className="text-base font-semibold text-foreground font-display">
@@ -117,7 +117,7 @@ export function BrandColorPalette() {
         </div>
       </div>
 
-      {/* Palette 2 — AI & Contextual Accents */}
+      {/* Palette 2, AI & Contextual Accents */}
       <div className="space-y-12">
         {/* Header Meta Row matching Perplexity design guide screenshot */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-6 text-sm font-sans border-t border-border/80 pt-8">
@@ -129,11 +129,11 @@ export function BrandColorPalette() {
           </div>
         </div>
 
-        {/* Clean Natural Image 2 — NO border */}
+        {/* Clean Natural Image 2, NO border */}
         <div className="w-full overflow-hidden">
           <Image
             src="/brand/color-palete-2.png"
-            alt="KeilHQ Material Palette — AI & Accents"
+            alt="KeilHQ Material Palette - AI & Accents"
             width={1600}
             height={900}
             className="w-full h-auto object-contain"
@@ -149,7 +149,7 @@ export function BrandColorPalette() {
             <ul className="space-y-3">
               <li className="flex items-start justify-between gap-4 border-b border-border/50 pb-2.5">
                 <div>
-                  <strong className="text-emerald-700 dark:text-emerald-400 font-medium">Oxidized Copper (#2B6F6A) — AI Only:</strong> Aged bronze / river water. Reserved exclusively for AI suggestions, thinking states, and generated content. Copper oxidizes slowly and becomes more valuable with age.
+                  <strong className="text-emerald-700 dark:text-emerald-400 font-medium">Oxidized Copper (#2B6F6A), AI Only:</strong> Aged bronze / river water. Reserved exclusively for AI suggestions, thinking states, and generated content. Copper oxidizes slowly and becomes more valuable with age.
                 </div>
                 <button
                   onClick={() => handleCopy("#2B6F6A", "Oxidized Copper")}
@@ -188,7 +188,7 @@ export function BrandColorPalette() {
 
               <li className="flex items-start justify-between gap-4 border-b border-border/50 pb-2.5">
                 <div>
-                  <strong className="text-foreground font-medium">Harvest Marigold (#C68A34):</strong> Fresh cut flowers. Discovery, optimism, and new idea milestones — used sparingly.
+                  <strong className="text-foreground font-medium">Harvest Marigold (#C68A34):</strong> Fresh cut flowers. Discovery, optimism, and new idea milestones, used sparingly.
                 </div>
                 <button
                   onClick={() => handleCopy("#C68A34", "Harvest Marigold")}

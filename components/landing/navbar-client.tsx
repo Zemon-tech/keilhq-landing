@@ -86,7 +86,6 @@ const RESOURCES_DISCOVER = [
 const RESOURCES_COMPANY = [
   { label: "About KeilHQ", href: "/about" },
   { label: "Brand & Assets", href: "/brand" },
-  { label: "Help & Support", href: "/support" },
 ] as const;
 
 export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
@@ -167,19 +166,17 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 bg-background transition-colors duration-200 ${
-          isScrolled ? "border-b border-border/60" : "border-b border-transparent"
-        }`}
+        className="fixed top-0 left-0 right-0 z-50 bg-background"
         onMouseLeave={handleMouseLeaveMenu}
       >
-        <div className="relative max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+        <div className="relative max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
           {/* Desktop 3-Column Header: Left Nav | Centered Logo | Right Actions */}
           <nav
             aria-label="Primary navigation"
             className="hidden md:grid grid-cols-[1fr_auto_1fr] items-center h-16"
           >
             {/* Left Navigation Links */}
-            <div className="flex items-center gap-1 justify-self-start">
+            <div className="flex items-center gap-1 justify-self-start -ml-3">
               <button
                 type="button"
                 onMouseEnter={() => handleMouseEnterMenu("product")}
@@ -343,7 +340,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 transformOrigin: "top left",
                 transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
               }}
-              className="hidden md:block absolute left-5 sm:left-8 lg:left-10 top-[calc(100%-2px)] w-[min(780px,calc(100vw-4rem))] rounded-xl border border-border bg-background shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-[0.97] duration-150"
+              className="hidden md:block absolute left-6 sm:left-8 lg:left-12 top-[calc(100%-2px)] w-[min(780px,calc(100vw-4rem))] rounded-xl border border-border bg-background shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-[0.97] duration-150"
             >
               {activeMenu === "product" && (
                 <div className="p-7 pb-5">
@@ -565,9 +562,9 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 <div className="py-6 border-t border-border/40 text-center">
                   <p className="text-xs text-muted-foreground font-sans">
                     Questions about KeilHQ?{" "}
-                    <Link href="/support" onClick={closeMenu} className="text-foreground underline font-medium">
-                      Contact support
-                    </Link>
+                    <a href="mailto:hello@keilhq.in" onClick={closeMenu} className="text-foreground underline font-medium">
+                      Contact us
+                    </a>
                   </p>
                 </div>
               </div>
@@ -690,7 +687,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                   Get started
                 </h3>
                 <p className="text-xs text-muted-foreground">
-                  Welcome back — log in to your pilot workspace.
+                  Welcome back, log in to your pilot workspace.
                 </p>
               </div>
 

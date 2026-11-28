@@ -2,7 +2,7 @@
   "title": "task-management",
   "eyebrowIndex": "2.0",
   "eyebrowText": "Task Management",
-  "subHeroTitle": "Plan, assign, and track work — without the chaos.",
+  "subHeroTitle": "Plan, assign, and track work, without the chaos.",
   "subHeroDesc": "KeilHQ keeps every task clear and every team member accountable. Work moves forward because nothing can be marked done until its blockers are resolved.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Task Management",
@@ -11,7 +11,7 @@
   "sections": [
     {
       "title": "See your work from any angle",
-      "desc": "Switch between a calendar, a list, a board, or a progress tracker — whatever helps you think. All views stay in sync so you never lose context switching between them.",
+      "desc": "Switch between a calendar, a list, a board, or a progress tracker, whatever helps you think. All views stay in sync so you never lose context switching between them.",
       "lightImage": "/mockups/project-tasks-events/tasks-kanbanview-light.png",
       "darkImage": "/mockups/project-tasks-events/tasks-kanbanview-dark.png",
       "tags": [
@@ -30,7 +30,7 @@
         {
           "index": "2.2",
           "title": "List view",
-          "desc": "A clean, filterable list of everything on your plate — organized by day, week, month, or however you need it.",
+          "desc": "A clean, filterable list of everything on your plate, organized by day, week, month, or however you need it.",
           "iconName": "List"
         },
         {
@@ -42,14 +42,14 @@
         {
           "index": "2.4",
           "title": "Track view",
-          "desc": "A live progress view showing what's moving, what's stalled, and what changed — without needing to ask for a status update.",
+          "desc": "A live progress view showing what's moving, what's stalled, and what changed, without needing to ask for a status update.",
           "iconName": "TrendingUp"
         }
       ]
     },
     {
       "title": "Full task details without leaving your flow",
-      "desc": "Click any task and get the full picture in a side drawer — who owns it, what's blocking it, when it's due — without losing your place in the board.",
+      "desc": "Click any task and get the full picture in a side drawer, who owns it, what's blocking it, when it's due, without losing your place in the board.",
       "isImageLeft": true,
       "lightImage": "/mockups/project-tasks-events/tasks-sidebar-overview-light.png",
       "darkImage": "/mockups/project-tasks-events/tasks-sidebar-overview-dark.png",
@@ -61,7 +61,7 @@
         {
           "index": "2.5",
           "title": "Task details sidebar",
-          "desc": "Review the full task — owner, due date, priority, status — in a slide-over panel that keeps your board in view.",
+          "desc": "Review the full task, owner, due date, priority, status, in a slide-over panel that keeps your board in view.",
           "iconName": "Sidebar"
         },
         {
@@ -74,7 +74,7 @@
     },
     {
       "title": "The full story behind every task",
-      "desc": "Every task has a dedicated page with full context — updates from the team, a log of every change ever made, and a clear view of what it depends on.",
+      "desc": "Every task has a dedicated page with full context, updates from the team, a log of every change ever made, and a clear view of what it depends on.",
       "isImageRight": true,
       "lightImage": "/mockups/project-tasks-events/tasks-activity-light.png",
       "darkImage": "/mockups/project-tasks-events/tasks-activity-dark.png",
@@ -88,7 +88,7 @@
         {
           "index": "2.7",
           "title": "Team activity log",
-          "desc": "Everyone working on a task can leave updates, notes, and progress comments in one place — no more scattered Slack threads.",
+          "desc": "Everyone working on a task can leave updates, notes, and progress comments in one place, no more scattered Slack threads.",
           "iconName": "MessageSquare"
         },
         {
@@ -106,7 +106,7 @@
         {
           "index": "2.10",
           "title": "Full change history",
-          "desc": "Every edit — status change, reassignment, due date shift — is recorded automatically. Always know what changed and when.",
+          "desc": "Every edit, status change, reassignment, due date shift, is recorded automatically. Always know what changed and when.",
           "iconName": "History"
         }
       ]
@@ -126,7 +126,7 @@
         {
           "index": "2.11",
           "title": "Two-way Google Calendar sync",
-          "desc": "Tasks with due dates show up in Google Calendar automatically. Changes on either side stay in sync — no manual updating.",
+          "desc": "Tasks with due dates show up in Google Calendar automatically. Changes on either side stay in sync, no manual updating.",
           "iconName": "RefreshCw"
         },
         {
@@ -138,7 +138,7 @@
         {
           "index": "2.13",
           "title": "One-click Google Meet links",
-          "desc": "Schedule a team sync from a task and the Meet link gets generated automatically — no need to open Google Calendar separately.",
+          "desc": "Schedule a team sync from a task and the Meet link gets generated automatically, no need to open Google Calendar separately.",
           "iconName": "Video"
         }
       ]
@@ -148,12 +148,12 @@
   "capabilitiesDesc": "KeilHQ unifies task tracking, strict dependency logic, native integrations, and granular audit history in one high-performance workspace.",
   "capabilitiesGrid": [],
   "checklistTitle": "Work that stays organized, even when things get busy",
-  "checklistDesc": "KeilHQ keeps every task clear and every team member accountable — without the overhead of manual status meetings.",
+  "checklistDesc": "KeilHQ keeps every task clear and every team member accountable, without the overhead of manual status meetings.",
   "checklistItems": [
-    "See exactly what's in progress, what's blocked, and what's next — across any view that works for your team.",
+    "See exactly what's in progress, what's blocked, and what's next, across any view that works for your team.",
     "Nothing gets marked done until its blockers are resolved. Work moves forward in the right order, every time.",
     "Tasks automatically appear on your Google Calendar. No double-entry, no missed deadlines.",
-    "Every change to a task — who changed it, when, and what — is recorded automatically. Full accountability, zero effort.",
+    "Every change to a task, who changed it, when, and what, is recorded automatically. Full accountability, zero effort.",
     "Let AI find open slots in your calendar and schedule unscheduled work for you.",
     "Recurring work like weekly standups or monthly reviews can be automated so you never have to set them up twice."
   ]

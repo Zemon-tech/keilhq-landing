@@ -10,7 +10,7 @@ import { FinalCta } from "@/components/landing/final-cta";
 import { getNowFeed } from "@/lib/now";
 import { HOMEPAGE } from "@/lib/site-content";
 
-const PAGE_TITLE = "KeilHQ — Your team's work, all in one place";
+const PAGE_TITLE = "KeilHQ - Your team's work, all in one place";
 const PAGE_DESCRIPTION =
   "KeilHQ brings docs, projects, CRM, chat, meetings and finance into one connected workspace, with AI that works across your team's work.";
 
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
         url: "/brand/keilhq-rise.png",
         width: 1600,
         height: 1000,
-        alt: "KeilHQ — your team's work, all in one place",
+        alt: "KeilHQ - your team's work, all in one place",
       },
     ],
     locale: "en_US",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
 };
 
-// ─── Mockup image wrapper — consistent shadow + rounding ─────────────────────
+// ─── Mockup image wrapper, consistent shadow + rounding ─────────────────────
 const MockupImage = ({ lightSrc, darkSrc, alt }: { lightSrc: string; darkSrc: string; alt: string }) => (
   <>
     {lightSrc === darkSrc ? (
@@ -99,7 +99,7 @@ export default async function Home() {
     ),
   }));
 
-  // Homepage blog section: latest blogs and press only — changelogs have
+  // Homepage blog section: latest blogs and press only, changelogs have
   // their own dedicated section on the Now page and shouldn't appear here.
   const displayBlogPosts = nowFeed
     .filter((item: any) => item.kind === "blog" || item.kind === "press")
@@ -116,7 +116,7 @@ export default async function Home() {
     }));
 
   /* ── WebPage + Speakable JSON-LD ─────────────────────────────────────────
-     Speakable tells Google which CSS selectors hold key spoken content —
+     Speakable tells Google which CSS selectors hold key spoken content -
      used by Google Assistant, voice search, and AI Overview answers.
      Docs: https://developers.google.com/search/docs/appearance/structured-data/speakable */
   const webPageSchema = {
@@ -136,7 +136,7 @@ export default async function Home() {
     },
     speakable: {
       "@type": "SpeakableSpecification",
-      // Target the hero heading and hero subtitle — the most important
+      // Target the hero heading and hero subtitle - the most important
       // content for voice and AI Overview answer extraction
       cssSelector: ["h1", "[data-speakable='hero']"],
     },

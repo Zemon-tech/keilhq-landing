@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 
 
-const PAGE_TITLE = "About KeilHQ — Mission, Team & Vision";
+const PAGE_TITLE = "About KeilHQ - Mission, Team & Vision";
 const PAGE_DESCRIPTION =
-  "We are building the work management platform for the next era of product development — giving teams and AI agents the human clarity to ship great products together.";
+  "We are building the work management platform for the next era of product development, giving teams and AI agents the human clarity to ship great products together.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
         url: "/brand/keilhq-rise.png",
         width: 1600,
         height: 1000,
-        alt: "KeilHQ — Mission, Team & Vision",
+        alt: "KeilHQ - Mission, Team & Vision",
       },
     ],
     locale: "en_US",
@@ -46,14 +46,14 @@ const breadcrumbSchema = {
   ],
 };
 
-/* ── AboutPage WebPage schema — establishes this URL as an AboutPage entity ── */
+/* ── AboutPage WebPage schema, establishes this URL as an AboutPage entity ── */
 const aboutPageSchema = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
   "@id": `${BASE_URL}/about`,
-  name: "About KeilHQ — Mission, Team & Vision",
+  name: "About KeilHQ - Mission, Team & Vision",
   description:
-    "We are building the work management platform for the next era of product development — giving teams and AI agents the human clarity to ship great products together.",
+    "We are building the work management platform for the next era of product development, giving teams and AI agents the human clarity to ship great products together.",
   url: `${BASE_URL}/about`,
   isPartOf: { "@id": `${BASE_URL}/#website` },
   about: { "@id": `${BASE_URL}/#organization` },

@@ -1,6 +1,6 @@
 import { getNowFeed } from "@/lib/now";
 
-// Always serve fresh content — never use the static build cache for the feed.
+// Always serve fresh content, never use the static build cache for the feed.
 export const dynamic = "force-dynamic";
 
 const BASE_URL = "https://keilhq.in";
@@ -25,7 +25,7 @@ function absoluteImage(src: string | undefined): string {
 export async function GET() {
   const items = await getNowFeed();
 
-  // All three channels — blogs, changelog, and press (external links included)
+  // All three channels, blogs, changelog, and press (external links included)
   const feedItems = items.slice(0, 50);
 
   const lastBuildDate =
@@ -74,7 +74,7 @@ export async function GET() {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>KeilHQ — Now</title>
+    <title>KeilHQ - Now</title>
     <link>${BASE_URL}/now</link>
     <atom:link href="${FEED_URL}" rel="self" type="application/rss+xml" />
     <description>Changelog, product launches, blog posts, and press from KeilHQ.</description>

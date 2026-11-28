@@ -31,7 +31,7 @@ function BreadcrumbJsonLd({ slug, title }: { slug: string; title: string }) {
    Docs: https://developers.google.com/search/docs/appearance/structured-data/article */
 function BlogPostingJsonLd({ slug, post }: { slug: string; post: Record<string, any> }) {
   const canonicalUrl = `${BASE_URL}/now/${slug}`;
-  // Absolutize the cover image — required for structured data
+  // Absolutize the cover image, required for structured data
   const image = post.coverImage
     ? post.coverImage.startsWith("http")
       ? post.coverImage
@@ -160,7 +160,7 @@ export async function generateMetadata({
         url: canonicalUrl,
         siteName: "KeilHQ",
         type: "article",
-        // Article-specific OG properties — needed for proper article rich previews
+        // Article-specific OG properties, needed for proper article rich previews
         ...(publishedDate && {
           publishedTime: new Date(publishedDate).toISOString(),
           modifiedTime: new Date(publishedDate).toISOString(),

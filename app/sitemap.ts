@@ -7,7 +7,7 @@ import { HOMEPAGE } from "@/lib/site-content";
 /* ─── Sitemap ───────────────────────────────────────────────────────────────
    Runs on every build, so CMS content (blog, changelog) is picked up
    automatically. Image entries feed Google Image indexing for brand
-   searches — only first-party KeilHQ imagery is listed. */
+   searches, only first-party KeilHQ imagery is listed. */
 
 const baseUrl = "https://keilhq.in";
 const abs = (path: string) => `${baseUrl}${path}`;
@@ -38,10 +38,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: { route: string; priority: number; freq: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never"; images?: string[] }[] = [
     { route: "",            priority: 1.0, freq: "daily",   images: homeImages },
     { route: "/pricing",    priority: 0.9, freq: "weekly" },
-    { route: "/features",   priority: 0.9, freq: "weekly" },   // features index — key landing page
+    { route: "/features",   priority: 0.9, freq: "weekly" },   // features index, key landing page
     { route: "/about",      priority: 0.8, freq: "monthly" },
     { route: "/now",        priority: 0.8, freq: "daily" },
-    { route: "/support",    priority: 0.8, freq: "weekly" },
     { route: "/brand",      priority: 0.6, freq: "monthly",  images: brandImages },
     { route: "/llms.txt",   priority: 0.7, freq: "daily" },
     { route: "/privacy",    priority: 0.4, freq: "yearly" },
@@ -56,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(images?.length ? { images } : {}),
   }));
 
-  // ── Feature pages (manual content — updates on every build) ──
+  // ── Feature pages (manual content, updates on every build) ──
   const features = getManualFeatures();
   const featureEntries: MetadataRoute.Sitemap = features.map(({ slug }) => {
     const feature = getManualFeature(slug) as any;
@@ -65,7 +64,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       url: `${baseUrl}/features/${slug}`,
       lastModified: new Date(),
       changeFrequency: "weekly" as const,
-      priority: 0.85,   // core product pages — higher than generic static pages
+      priority: 0.85,   // core product pages, higher than generic static pages
       images: localImages([
         feature?.lightImage || fallback?.light,
         feature?.darkImage || fallback?.dark,
@@ -73,7 +72,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // ── Blog posts (Keystatic — regenerates on build) ──
+  // ── Blog posts (Keystatic, regenerates on build) ──
   const blogPosts = await getBlogPosts();
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/now/${post.slug}`,
@@ -85,7 +84,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : {}),
   }));
 
-  // ── Changelog entries (Keystatic — regenerates on build) ──
+  // ── Changelog entries (Keystatic, regenerates on build) ──
   const changelogs = await getChangelogs();
   const changelogEntries: MetadataRoute.Sitemap = changelogs.map((entry: any) => ({
     url: `${baseUrl}/now/${entry.slug}`,

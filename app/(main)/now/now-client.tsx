@@ -4,6 +4,8 @@ import { useMemo, useRef, useState } from "react";
 import { type NowItem, type NowTab } from "@/lib/now";
 import { NowTabs } from "@/components/now/now-tabs";
 import { AllSections, NowGrid } from "@/components/now/now-grids";
+import { FinalCta } from "@/components/landing/final-cta";
+import { HOMEPAGE } from "@/lib/site-content";
 
 function matchesQuery(item: NowItem, q: string): boolean {
   return (
@@ -35,8 +37,8 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
 
   return (
     <main className="flex-1 flex flex-col">
-      <section className="w-full pt-28 md:pt-36 pb-8 px-5 sm:px-8 lg:px-12">
-        <div ref={topRef} className="max-w-[1400px] mx-auto w-full scroll-mt-24">
+      <section className="w-full pt-28 md:pt-36 pb-8">
+        <div ref={topRef} className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 scroll-mt-24">
           <NowTabs
             activeTab={activeTab}
             onTabChange={(tab) => {
@@ -49,8 +51,8 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
         </div>
       </section>
 
-      <section className="w-full pb-28 px-5 sm:px-8 lg:px-12">
-        <div className="max-w-[1400px] mx-auto w-full">
+      <section className="w-full pb-28">
+        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12">
           {tabItems.length > 0 ? (
             searching || activeTab !== "All" ? (
               <NowGrid
@@ -65,7 +67,7 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
           ) : (
             <div className="py-24 px-6 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-lg bg-card/50">
               <p className="font-display text-xl font-medium text-foreground">
-                A quiet shelf — nothing here yet.
+                A quiet shelf, nothing here yet.
               </p>
               <p className="mt-2 text-sm text-muted-foreground max-w-[45ch]">
                 Try a different section or search. New entries arrive here first.
@@ -83,6 +85,16 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
           )}
         </div>
       </section>
+
+      <FinalCta
+        finalCtaTitle={HOMEPAGE?.finalCtaTitle || undefined}
+        finalCtaDescription={HOMEPAGE?.finalCtaDescription || undefined}
+        finalCtaButtonLabel={HOMEPAGE?.finalCtaButtonLabel || undefined}
+        finalCtaButtonLink={HOMEPAGE?.finalCtaButtonLink || undefined}
+        finalCtaSecondaryButtonLabel={HOMEPAGE?.finalCtaSecondaryButtonLabel || undefined}
+        finalCtaSecondaryButtonLink={HOMEPAGE?.finalCtaSecondaryButtonLink || undefined}
+        finalCtaTrustText={HOMEPAGE?.finalCtaTrustText || undefined}
+      />
     </main>
   );
 }

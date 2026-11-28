@@ -2,10 +2,10 @@
    Injected into <head> on every page via app/(main)/layout.tsx.
 
    Schemas included:
-   1. Organization        — entity disambiguation + Knowledge Panel signals
-   2. WebSite             — brand name, SearchAction, Speakable
-   3. SiteNavigationElement — explicit nav structure → Google sitelinks signal
-   4. SoftwareApplication — rich results eligibility for app queries
+   1. Organization, entity disambiguation + Knowledge Panel signals
+   2. WebSite - brand name, SearchAction, Speakable
+   3. SiteNavigationElement, explicit nav structure → Google sitelinks signal
+   4. SoftwareApplication, rich results eligibility for app queries
 
    Docs:
    https://developers.google.com/search/docs/appearance/structured-data/organization
@@ -33,11 +33,11 @@ export function JsonLd() {
     },
     image: `${BASE_URL}/brand/keilhq-rise.png`,
     description:
-      "KeilHQ is an AI-native work platform combining task management, real-time chat, block-based docs, calendar sync, meeting transcription, CRM, finance, and multi-agent AI — all in one workspace.",
+      "KeilHQ is an AI-native work platform combining task management, real-time chat, block-based docs, calendar sync, meeting transcription, CRM, finance, and multi-agent AI, all in one workspace.",
     slogan: "Human Clarity",
     foundingDate: "2025",
     // areaServed and knowsAbout signal topical authority for Google Knowledge
-    // Panel and AI answer engines — per AIO/AEO best practices
+    // Panel and AI answer engines, per AIO/AEO best practices
     areaServed: "Worldwide",
     knowsAbout: [
       "AI-native project management",
@@ -69,7 +69,7 @@ export function JsonLd() {
     ],
   };
 
-  /* ── 2. WebSite — SearchAction + Speakable ───────────────────────────── */
+  /* ── 2. WebSite, SearchAction + Speakable ───────────────────────────── */
   const websiteSchema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -81,7 +81,7 @@ export function JsonLd() {
       "KeilHQ brings docs, projects, CRM, chat, meetings and finance into one connected workspace, with AI that works across your team's work.",
     publisher: { "@id": `${BASE_URL}/#organization` },
     inLanguage: "en-US",
-    // Sitelinks searchbox — renders a search input under the brand listing
+    // Sitelinks searchbox, renders a search input under the brand listing
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -90,14 +90,14 @@ export function JsonLd() {
       },
       "query-input": "required name=search_term_string",
     },
-    // Speakable on site level — points AI Overviews / voice search to hero content
+    // Speakable on site level, points AI Overviews / voice search to hero content
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "[data-speakable='hero']"],
     },
   };
 
-  /* ── 3. SiteNavigationElement — explicit nav signal for Google sitelinks */
+  /* ── 3. SiteNavigationElement, explicit nav signal for Google sitelinks */
   const siteNavigationSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -109,7 +109,7 @@ export function JsonLd() {
         position: 1,
         name: "Features",
         description:
-          "Tasks, docs, chat, meetings, CRM, and finance — every KeilHQ feature in one place.",
+          "Tasks, docs, chat, meetings, CRM, and finance, every KeilHQ feature in one place.",
         url: `${BASE_URL}/features`,
       },
       {
@@ -125,31 +125,23 @@ export function JsonLd() {
         position: 3,
         name: "About",
         description:
-          "How KeilHQ is building the next era of work management — our mission, team, and values.",
+          "How KeilHQ is building the next era of work management, our mission, team, and values.",
         url: `${BASE_URL}/about`,
       },
       {
         "@type": "SiteNavigationElement",
         position: 4,
-        name: "Now — Changelog & Blog",
+        name: "Now - Changelog & Blog",
         description:
-          "Product updates, changelog, team stories, and press — everything happening at KeilHQ.",
+          "Product updates, changelog, team stories, and press, everything happening at KeilHQ.",
         url: `${BASE_URL}/now`,
       },
       {
         "@type": "SiteNavigationElement",
         position: 5,
-        name: "Support & FAQ",
-        description:
-          "Help center, FAQs, and guides for every KeilHQ feature. Contact hello@keilhq.in.",
-        url: `${BASE_URL}/support`,
-      },
-      {
-        "@type": "SiteNavigationElement",
-        position: 6,
         name: "Task Management",
         description:
-          "Clarity Engine — database-enforced task tracking with objectives and success criteria.",
+          "Clarity Engine, database-enforced task tracking with objectives and success criteria.",
         url: `${BASE_URL}/features/task-management`,
       },
       {

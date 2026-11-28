@@ -4,7 +4,7 @@ import { NowCover } from "./now-cover";
 
 /**
  * Changelog card. The release version is the eyebrow in JetBrains Mono;
- * Harvest Marigold marks the newest release only — one accent per surface.
+ * Harvest Marigold marks the newest release only, one accent per surface.
  */
 export function NowChangelogCard({ item, isLatest }: { item: NowItem; isLatest?: boolean }) {
   return (

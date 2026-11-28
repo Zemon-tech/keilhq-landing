@@ -3,7 +3,7 @@
   "eyebrowIndex": "5.0",
   "eyebrowText": "Meeting Intelligence",
   "subHeroTitle": "Stop losing what gets decided in meetings.",
-  "subHeroDesc": "KeilHQ records, transcribes, and summarizes your meetings — then automatically suggests the tasks and follow-ups that came out of them. You review, approve, and move on.",
+  "subHeroDesc": "KeilHQ records, transcribes, and summarizes your meetings, then automatically suggests the tasks and follow-ups that came out of them. You review, approve, and move on.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Meeting Intelligence",
   "lightImage": "/mockups/meeting/meetings-recorder-light.png",
@@ -23,7 +23,7 @@
         {
           "index": "5.1",
           "title": "One-click browser recording",
-          "desc": "Start recording any meeting directly from KeilHQ — no installs, no plugins, no setup.",
+          "desc": "Start recording any meeting directly from KeilHQ, no installs, no plugins, no setup.",
           "iconName": "Mic"
         },
         {
@@ -61,7 +61,7 @@
         {
           "index": "5.5",
           "title": "Multiple languages",
-          "desc": "KeilHQ detects the language automatically and transcribes in it — across a wide range of global and regional languages.",
+          "desc": "KeilHQ detects the language automatically and transcribes in it, across a wide range of global and regional languages.",
           "iconName": "Globe"
         },
         {
@@ -74,7 +74,7 @@
     },
     {
       "title": "Meeting notes that write themselves",
-      "desc": "When the recording ends, KeilHQ generates a structured summary — the main topics discussed, decisions made, and open questions still on the table.",
+      "desc": "When the recording ends, KeilHQ generates a structured summary, the main topics discussed, decisions made, and open questions still on the table.",
       "isImageLeft": true,
       "lightImage": "/mockups/meeting/meetings-summary-light.png",
       "darkImage": "/mockups/meeting/meetings-summary-dark.png",
@@ -88,7 +88,7 @@
         {
           "index": "5.7",
           "title": "Executive summary",
-          "desc": "A clear, concise overview of what the meeting covered — ready to share with anyone who wasn't in the room.",
+          "desc": "A clear, concise overview of what the meeting covered, ready to share with anyone who wasn't in the room.",
           "iconName": "FileText"
         },
         {
@@ -100,7 +100,7 @@
         {
           "index": "5.9",
           "title": "Open questions and risks",
-          "desc": "Anything left unresolved gets flagged automatically — so follow-ups don't fall through the cracks.",
+          "desc": "Anything left unresolved gets flagged automatically, so follow-ups don't fall through the cracks.",
           "iconName": "AlertCircle"
         },
         {
@@ -126,7 +126,7 @@
         {
           "index": "5.11",
           "title": "Automatic task proposals",
-          "desc": "KeilHQ identifies action items from the meeting and proposes them as tasks — with owners, priorities, and context already filled in.",
+          "desc": "KeilHQ identifies action items from the meeting and proposes them as tasks, with owners, priorities, and context already filled in.",
           "iconName": "Zap"
         },
         {
@@ -145,7 +145,7 @@
     },
     {
       "title": "Save meeting notes straight into your workspace",
-      "desc": "Turn any meeting summary into a formatted document with one click — saved directly into Motion Docs and synced to Notion if you use it.",
+      "desc": "Turn any meeting summary into a formatted document with one click, saved directly into Motion Docs and synced to Notion if you use it.",
       "isImageLeft": true,
       "lightImage": "/mockups/meeting/meetings-dialog-light.png",
       "darkImage": "/mockups/meeting/meetings-savemotion-dark.png",
@@ -163,23 +163,23 @@
         {
           "index": "5.15",
           "title": "Notion sync",
-          "desc": "If your team uses Notion, meeting notes sync there automatically — no copy-pasting between tools.",
+          "desc": "If your team uses Notion, meeting notes sync there automatically, no copy-pasting between tools.",
           "iconName": "RefreshCw"
         }
       ]
     }
   ],
   "capabilitiesTitle": "Every meeting turns into structured, actionable output.",
-  "capabilitiesDesc": "Record, transcribe, summarize, and act on meetings — all inside the same workspace where your work lives.",
+  "capabilitiesDesc": "Record, transcribe, summarize, and act on meetings, all inside the same workspace where your work lives.",
   "capabilitiesGrid": [],
   "checklistTitle": "What a meeting should actually produce",
   "checklistDesc": "KeilHQ makes sure important decisions, action items, and context from every meeting get captured and turned into real work.",
   "checklistItems": [
-    "Record any meeting from your browser — no installs, no third-party tools, just one click to start.",
+    "Record any meeting from your browser, no installs, no third-party tools, just one click to start.",
     "Get a full transcript with each speaker labelled separately, so you always know who said what.",
-    "Receive a structured summary automatically — main topics, decisions made, and open questions flagged.",
+    "Receive a structured summary automatically, main topics, decisions made, and open questions flagged.",
     "AI reads through the meeting and proposes tasks and follow-ups. You review and approve before anything is created.",
     "Save meeting notes directly into your workspace as a document, or sync them to Notion if you use it.",
-    "Access any past recording from anywhere in KeilHQ — linked to the task, project, or calendar event it belongs to."
+    "Access any past recording from anywhere in KeilHQ, linked to the task, project, or calendar event it belongs to."
   ]
 }

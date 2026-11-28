@@ -11,7 +11,7 @@
   "sections": [
     {
       "title": "Channels for the whole team, messages for one-on-one",
-      "desc": "Create group channels for your teams and projects, or send a direct message to a colleague. All conversations are scoped to your company — nothing leaks out.",
+      "desc": "Create group channels for your teams and projects, or send a direct message to a colleague. All conversations are scoped to your company, nothing leaks out.",
       "lightImage": "/mockups/messages/message-sidebar-light.png",
       "darkImage": "/mockups/messages/message-sidebar-dark.png",
       "tags": [
@@ -24,7 +24,7 @@
         {
           "index": "4.1",
           "title": "Direct messages",
-          "desc": "Reach any teammate with a private, one-on-one message — no noise, no group clutter.",
+          "desc": "Reach any teammate with a private, one-on-one message, no noise, no group clutter.",
           "iconName": "MessageSquare"
         },
         {
@@ -49,7 +49,7 @@
     },
     {
       "title": "Messages that arrive instantly, every time",
-      "desc": "Team Chat delivers messages the moment they're sent — no refreshing, no delays. Typing indicators and unread counts mean you always know what needs your attention.",
+      "desc": "Team Chat delivers messages the moment they're sent, no refreshing, no delays. Typing indicators and unread counts mean you always know what needs your attention.",
       "isImageRight": true,
       "lightImage": "/mockups/messages/message-dialog-light.png",
       "darkImage": "/mockups/messages/message-dialog-dark.png",
@@ -63,7 +63,7 @@
         {
           "index": "4.5",
           "title": "Instant message delivery",
-          "desc": "Messages arrive the moment they're sent. No lag, no refresh — your team stays in real time, always.",
+          "desc": "Messages arrive the moment they're sent. No lag, no refresh, your team stays in real time, always.",
           "iconName": "Zap"
         },
         {
@@ -88,15 +88,15 @@
     }
   ],
   "capabilitiesTitle": "Contextual conversations. Instant alignment.",
-  "capabilitiesDesc": "KeilHQ brings communication directly into your workspace — so discussions stay connected to the work they're about.",
+  "capabilitiesDesc": "KeilHQ brings communication directly into your workspace, so discussions stay connected to the work they're about.",
   "capabilitiesGrid": [],
   "checklistTitle": "Keep your team aligned without the noise",
   "checklistDesc": "Stop chasing updates in separate chat apps. KeilHQ puts your team conversations right next to the work.",
   "checklistItems": [
     "Set up channels for each team or project so conversations stay relevant and easy to find.",
-    "Send a direct message to any colleague — private, immediate, and within your workspace.",
+    "Send a direct message to any colleague, private, immediate, and within your workspace.",
     "Reply to specific messages in threads so discussions stay organized, no matter how busy the channel gets.",
     "Drop any file directly into a conversation. It's stored securely and accessible to everyone in the channel.",
-    "Messages arrive instantly — no refreshing or delays — so your team always stays in sync."
+    "Messages arrive instantly, no refreshing or delays, so your team always stays in sync."
   ]
 }

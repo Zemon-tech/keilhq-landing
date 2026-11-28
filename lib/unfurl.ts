@@ -68,7 +68,7 @@ export function assertPublicUrl(url: string): void {
 
 /**
  * Fetch with manual redirect following (max 3), re-checking every hop
- * against the SSRF blocklist — fetch() follows redirects blindly.
+ * against the SSRF blocklist, fetch() follows redirects blindly.
  */
 async function fetchChecked(url: string, init: RequestInit = {}): Promise<Response> {
   let current = url;
@@ -164,7 +164,7 @@ async function unfurlGeneric(url: string): Promise<UnfurledLink | null> {
   return { title, image, description, fetchedAt: new Date().toISOString() };
 }
 
-/** Fresh fetch, no cache. Never throws — returns null when unreadable. */
+/** Fresh fetch, no cache. Never throws, returns null when unreadable. */
 export async function unfurlFresh(url: string): Promise<UnfurledLink | null> {
   try {
     if (isYouTubeUrl(url)) {

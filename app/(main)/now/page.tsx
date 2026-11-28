@@ -5,9 +5,9 @@ import { getChangelogs } from "@/cms/helpers/changelog";
 import { NowClient } from "./now-client";
 
 const BASE_URL = "https://keilhq.in";
-const PAGE_TITLE = "Now — Changelog, Updates & Stories";
+const PAGE_TITLE = "Now - Changelog, Updates & Stories";
 const PAGE_DESCRIPTION =
-  "Product launches, changelog, engineering stories, and press from the KeilHQ team — everything happening at KeilHQ, in one place.";
+  "Product launches, changelog, engineering stories, and press from the KeilHQ team, everything happening at KeilHQ, in one place.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
         url: "/brand/keilhq-rise.png",
         width: 1600,
         height: 1000,
-        alt: "KeilHQ Now — Changelog & Blog",
+        alt: "KeilHQ Now - Changelog & Blog",
       },
     ],
     locale: "en_US",
@@ -47,13 +47,13 @@ function parseTabParam(value: string | string[] | undefined): NowTab {
 }
 
 /* ─── CollectionPage + ItemList JSON-LD ─────────────────────────────────────
-   Signals to Google that /now is a content collection — improves sitelinks
+   Signals to Google that /now is a content collection, improves sitelinks
    and eligibility for article rich results across the collection.
    Docs: https://developers.google.com/search/docs/appearance/structured-data/carousel */
 async function CollectionPageJsonLd() {
   const [posts, changelogs] = await Promise.all([getBlogPosts(), getChangelogs()]);
 
-  // Top 10 most recent items for the ItemList — Google recommends 3-10
+  // Top 10 most recent items for the ItemList, Google recommends 3-10
   const recentPosts = (posts as any[]).slice(0, 6).map((p, i) => ({
     "@type": "ListItem",
     position: i + 1,

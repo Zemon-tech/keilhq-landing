@@ -3,7 +3,7 @@
   "eyebrowIndex": "9.0",
   "eyebrowText": "Finance & Bookkeeping",
   "subHeroTitle": "All your business finances, managed in one workspace.",
-  "subHeroDesc": "KeilHQ handles invoicing, expense tracking, bank reconciliation, and payroll — so your team spends less time on financial admin and more time on the work that matters.",
+  "subHeroDesc": "KeilHQ handles invoicing, expense tracking, bank reconciliation, and payroll, so your team spends less time on financial admin and more time on the work that matters.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Finance & Bookkeeping",
   "lightImage": "/mockups/finance/finance-overview-light.png",
@@ -11,7 +11,7 @@
   "sections": [
     {
       "title": "Track every dollar, across every part of your business",
-      "desc": "Log revenue, expenses, transfers, and taxes — organized by category, project, department, or team. Works across multiple currencies and multiple business entities.",
+      "desc": "Log revenue, expenses, transfers, and taxes, organized by category, project, department, or team. Works across multiple currencies and multiple business entities.",
       "lightImage": "/mockups/finance/finance-transaction-light.png",
       "darkImage": "/mockups/finance/finance-transactions-dark.png",
       "tags": [
@@ -24,19 +24,19 @@
         {
           "index": "9.1",
           "title": "Full transaction ledger",
-          "desc": "Log and categorize every financial transaction — revenue, expenses, taxes, refunds, transfers, and more.",
+          "desc": "Log and categorize every financial transaction, revenue, expenses, taxes, refunds, transfers, and more.",
           "iconName": "Layers"
         },
         {
           "index": "9.2",
           "title": "Multiple books",
-          "desc": "Run separate books for different subsidiaries or business units — all managed from the same workspace.",
+          "desc": "Run separate books for different subsidiaries or business units, all managed from the same workspace.",
           "iconName": "BookOpen"
         },
         {
           "index": "9.3",
           "title": "Multi-currency",
-          "desc": "Log transactions and generate reports in any currency — INR, USD, EUR, GBP, or whatever your business uses.",
+          "desc": "Log transactions and generate reports in any currency, INR, USD, EUR, GBP, or whatever your business uses.",
           "iconName": "Globe"
         },
         {
@@ -63,7 +63,7 @@
         {
           "index": "9.5",
           "title": "Invoice builder",
-          "desc": "Add line items, quantities, prices, taxes, and discounts — totals calculate automatically.",
+          "desc": "Add line items, quantities, prices, taxes, and discounts, totals calculate automatically.",
           "iconName": "Receipt"
         },
         {
@@ -75,7 +75,7 @@
         {
           "index": "9.7",
           "title": "PDF generation and email",
-          "desc": "Download a professional invoice PDF or send it directly to your client with a custom message — straight from KeilHQ.",
+          "desc": "Download a professional invoice PDF or send it directly to your client with a custom message, straight from KeilHQ.",
           "iconName": "FileText"
         },
         {
@@ -108,13 +108,13 @@
         {
           "index": "9.10",
           "title": "Internal fund transfers",
-          "desc": "Record transfers between your own accounts with reference numbers and notes — so nothing looks unaccounted for.",
+          "desc": "Record transfers between your own accounts with reference numbers and notes, so nothing looks unaccounted for.",
           "iconName": "ArrowRightLeft"
         },
         {
           "index": "9.11",
           "title": "Bank statement import",
-          "desc": "Upload your bank statement and KeilHQ ingests all the transactions automatically — no manual entry required.",
+          "desc": "Upload your bank statement and KeilHQ ingests all the transactions automatically, no manual entry required.",
           "iconName": "Upload"
         },
         {
@@ -147,7 +147,7 @@
         {
           "index": "9.14",
           "title": "Digital payslips",
-          "desc": "Generate and download official monthly payslips for every employee — ready to share or file.",
+          "desc": "Generate and download official monthly payslips for every employee, ready to share or file.",
           "iconName": "FileSpreadsheet"
         },
         {
@@ -159,22 +159,22 @@
         {
           "index": "9.16",
           "title": "Runway estimator",
-          "desc": "See how long your current cash lasts at your current burn rate — so you can make informed decisions before it becomes urgent.",
+          "desc": "See how long your current cash lasts at your current burn rate, so you can make informed decisions before it becomes urgent.",
           "iconName": "BarChart2"
         }
       ]
     }
   ],
   "capabilitiesTitle": "Complete financial control, built into your workspace.",
-  "capabilitiesDesc": "Invoicing, expense tracking, bank reconciliation, payroll, and financial reporting — all in the same place as your team's work.",
+  "capabilitiesDesc": "Invoicing, expense tracking, bank reconciliation, payroll, and financial reporting, all in the same place as your team's work.",
   "capabilitiesGrid": [],
   "checklistTitle": "Financial admin that runs itself",
-  "checklistDesc": "KeilHQ handles the financial tasks your team spends too much time on — so you can focus on actually running the business.",
+  "checklistDesc": "KeilHQ handles the financial tasks your team spends too much time on, so you can focus on actually running the business.",
   "checklistItems": [
-    "Track every transaction across multiple accounts, books, and currencies — organized by project, department, or vendor.",
+    "Track every transaction across multiple accounts, books, and currencies, organized by project, department, or vendor.",
     "Create and send professional invoices in minutes, with taxes calculated automatically and a payment link included.",
     "Set up recurring invoices for subscription clients so billing runs automatically every month without manual effort.",
-    "Import your bank statement and KeilHQ reconciles it against your records automatically — no manual matching.",
+    "Import your bank statement and KeilHQ reconciles it against your records automatically, no manual matching.",
     "Run monthly payroll with tax deductions calculated and payslips generated in one workflow.",
     "Get a clear view of profit, cash flow, and runway so you always know where your business stands financially."
   ]

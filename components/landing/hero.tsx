@@ -39,26 +39,26 @@ export function Hero({
       <div className="relative z-10 w-full max-w-[1000px] mx-auto px-6 text-center flex flex-col items-center gap-5">
         <h1
           data-speakable="hero"
-          className="font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance animate-fade-rise"
+          className="font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance"
         >
           {heroTitle}
         </h1>
 
-        <p className="text-[16px] sm:text-[17px] font-normal text-muted-foreground leading-[1.5] max-w-[66ch] text-pretty animate-fade-rise animate-delay-100">
+        <p className="text-[16px] sm:text-[17px] font-normal text-muted-foreground leading-[1.5] max-w-[66ch] text-pretty">
           {heroSubtitle}
         </p>
 
         {announcementEnabled && announcementText && (
           <a
             href={announcementLink || "#"}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-muted text-[13px] font-medium text-foreground hover:bg-muted/80 transition-colors duration-150 animate-fade-rise animate-delay-150"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-muted text-[13px] font-medium text-foreground hover:bg-muted/80 transition-colors duration-150"
           >
             {announcementText}
           </a>
         )}
 
         {/* Centered Pill CTAs */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mt-1 animate-fade-rise animate-delay-200">
+        <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
           {heroCtaLabel && heroCtaLink && (
             <a
               href={heroCtaLink}
@@ -95,13 +95,13 @@ export function Hero({
       </div>
 
       {/* Hero Product Mockup */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 mt-10 sm:mt-14 animate-fade-rise animate-delay-300">
+      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 mt-10 sm:mt-14">
         <div className="relative w-full rounded-lg overflow-hidden">
           {heroLightImage && heroDarkImage && heroLightImage !== heroDarkImage ? (
             <>
               <Image
                 src={heroLightImage}
-                alt={`${heroTitle} — AI-powered workspace`}
+                alt={`${heroTitle} - AI-powered workspace`}
                 width={1600}
                 height={1000}
                 className="w-full h-auto object-cover object-top dark:hidden rounded-lg"
@@ -109,7 +109,7 @@ export function Hero({
               />
               <Image
                 src={heroDarkImage}
-                alt={`${heroTitle} — AI-powered workspace`}
+                alt={`${heroTitle} - AI-powered workspace`}
                 width={1600}
                 height={1000}
                 className="w-full h-auto object-cover object-top hidden dark:block rounded-lg"
@@ -119,7 +119,7 @@ export function Hero({
           ) : (
             <Image
               src={heroImage || heroDarkImage || heroLightImage || "/mockups/home-hero-dark.png"}
-              alt={`${heroTitle} — AI-powered workspace`}
+              alt={`${heroTitle} - AI-powered workspace`}
               width={1600}
               height={1000}
               className="w-full h-auto object-cover object-top rounded-lg"

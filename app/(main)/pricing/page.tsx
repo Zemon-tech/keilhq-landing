@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PricingClient } from "./pricing-client";
 
-const PAGE_TITLE = "Pricing — Simple Plans for Every Team";
+const PAGE_TITLE = "Pricing - Simple Plans for Every Team";
 const PAGE_DESCRIPTION =
-  "KeilHQ is free to start. Simple, transparent pricing for teams of all sizes — currently onboarding pilot teams from the waitlist.";
+  "KeilHQ is free to start. Simple, transparent pricing for teams of all sizes, currently onboarding pilot teams from the waitlist.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

@@ -3,7 +3,7 @@
   "eyebrowIndex": "7.0",
   "eyebrowText": "Org & Permissions",
   "subHeroTitle": "One company. Many teams. Total access control.",
-  "subHeroDesc": "KeilHQ gives every organization a clean structure — your company at the top, individual project spaces below — with precise control over who can see and do what.",
+  "subHeroDesc": "KeilHQ gives every organization a clean structure, your company at the top, individual project spaces below, with precise control over who can see and do what.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Org & Permissions",
   "lightImage": "/mockups/organisations/organisation-light.png",
@@ -11,7 +11,7 @@
   "sections": [
     {
       "title": "Your company, organized from the top down",
-      "desc": "Your organization is the home for your whole company. Inside it, you create individual spaces for each team or project — each with its own tasks, conversations, and documents.",
+      "desc": "Your organization is the home for your whole company. Inside it, you create individual spaces for each team or project, each with its own tasks, conversations, and documents.",
       "lightImage": "/mockups/organisations/organisation-dataexport-light.png",
       "darkImage": "/mockups/organisations/organisaiton-dataexport-dark.png",
       "tags": [
@@ -23,7 +23,7 @@
         {
           "index": "7.1",
           "title": "Your organization",
-          "desc": "The top-level account for your whole company — where billing, members, and settings all live.",
+          "desc": "The top-level account for your whole company, where billing, members, and settings all live.",
           "iconName": "Building2"
         },
         {
@@ -42,7 +42,7 @@
     },
     {
       "title": "Precise control over who can do what",
-      "desc": "Set roles at both the company level and the space level. Admins can manage the workspace, managers can create and assign work, and members can contribute — each within their own boundaries.",
+      "desc": "Set roles at both the company level and the space level. Admins can manage the workspace, managers can create and assign work, and members can contribute, each within their own boundaries.",
       "isImageRight": true,
       "lightImage": "/mockups/organisations/organisation-featureaccess-light.png",
       "darkImage": "/mockups/organisations/organisation-featureaccess-dark.png",
@@ -61,7 +61,7 @@
         {
           "index": "7.5",
           "title": "Space-level roles",
-          "desc": "Assign admin, manager, or member roles per space — so each team controls their own workspace without affecting others.",
+          "desc": "Assign admin, manager, or member roles per space, so each team controls their own workspace without affecting others.",
           "iconName": "Key"
         },
         {
@@ -79,9 +79,9 @@
   "checklistTitle": "Everyone in the right place, with the right access",
   "checklistDesc": "KeilHQ's permission system is simple enough for a small team and robust enough for a growing company.",
   "checklistItems": [
-    "Organize your company into separate workspaces for each team or project — each one isolated with its own tasks and conversations.",
+    "Organize your company into separate workspaces for each team or project, each one isolated with its own tasks and conversations.",
     "New team members are automatically placed into your default space so they can get started immediately.",
-    "Set who can manage, create, or just view — at both the company level and the individual space level.",
+    "Set who can manage, create, or just view, at both the company level and the individual space level.",
     "The system prevents accidental lockouts so no workspace ever ends up without an admin.",
     "Owners control billing and company-wide settings, keeping sensitive configuration away from everyday users."
   ]

@@ -4,7 +4,7 @@
   "eyebrowIndex": "6.0",
   "eyebrowText": "Integrations",
   "subHeroTitle": "KeilHQ fits into the tools you already use.",
-  "subHeroDesc": "Real-time, two-way sync with Google Workspace, GitHub, Notion, and Slack. Every task scheduled, document edited, or update made in KeilHQ instantly reflects across all your apps and devices — zero friction, zero tab hopping.",
+  "subHeroDesc": "Real-time, two-way sync with Google Workspace, GitHub, Notion, and Slack. Every task scheduled, document edited, or update made in KeilHQ instantly reflects across all your apps and devices, zero friction, zero tab hopping.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Integrations",
   "lightImage": "/mockups/integrations/integrations-light.png",
@@ -12,7 +12,7 @@
   "sections": [
     {
       "title": "Connect the tools your team already relies on",
-      "desc": "One authorization connects Google Calendar, Gmail, GitHub, Notion, and more. Your data flows into KeilHQ automatically — no manual syncing, no copy-pasting between tabs.",
+      "desc": "One authorization connects Google Calendar, Gmail, GitHub, Notion, and more. Your data flows into KeilHQ automatically, no manual syncing, no copy-pasting between tabs.",
       "lightImage": "/mockups/integrations/crm-integrations-light.png",
       "darkImage": "/mockups/integrations/crm-integrations-dark.png",
       "tags": [
@@ -37,7 +37,7 @@
         {
           "index": "6.3",
           "title": "Notion",
-          "desc": "Connect Notion and your documents stay synchronized in both directions — no manual exporting or importing.",
+          "desc": "Connect Notion and your documents stay synchronized in both directions, no manual exporting or importing.",
           "iconName": "RefreshCw"
         },
         {
@@ -53,9 +53,9 @@
   "capabilitiesDesc": "Stop switching between apps. Bring your entire toolkit into KeilHQ and let everything work together.",
   "capabilitiesGrid": [],
   "checklistTitle": "Your stack, connected",
-  "checklistDesc": "Integrations aren't an afterthought in KeilHQ — they're how your whole team's work stays connected without anyone doing manual updates.",
+  "checklistDesc": "Integrations aren't an afterthought in KeilHQ, they're how your whole team's work stays connected without anyone doing manual updates.",
   "checklistItems": [
-    "Connect Google Calendar so your tasks and meetings stay in sync automatically — no double-entry required.",
+    "Connect Google Calendar so your tasks and meetings stay in sync automatically, no double-entry required.",
     "Link Gmail to send emails directly from contact records without opening another tab.",
     "Connect GitHub so pull requests, issues, and code activity are visible right next to your project tasks.",
     "Sync documents with Notion so your team can work from both platforms without keeping two copies in sync manually."

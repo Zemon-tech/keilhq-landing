@@ -1,6 +1,6 @@
 // ─── Manual features content ─────────────────────────────────────────────────
 // Keystatic no longer manages features. Edit the JSON files under
-// content/features/*/index.json directly — they are plain manual data now.
+// content/features/*/index.json directly, they are plain manual data now.
 import smartDashboard from "../content/features/smart-dashboard/index.json";
 import taskManagement from "../content/features/task-management/index.json";
 import docsNotes from "../content/features/docs-notes/index.json";

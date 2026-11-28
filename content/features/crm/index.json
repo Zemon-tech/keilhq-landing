@@ -2,7 +2,7 @@
   "title": "crm",
   "eyebrowIndex": "8.0",
   "eyebrowText": "Relational CRM",
-  "subHeroTitle": "All your contacts, deals, and conversations — in one place.",
+  "subHeroTitle": "All your contacts, deals, and conversations, in one place.",
   "subHeroDesc": "KeilHQ gives your sales team a CRM they actually want to use. Build custom pipelines, capture leads from every channel, and let AI extract the key insights from your sales calls.",
   "subHeroLink": "https://app.Keilhq.in/login",
   "subHeroLinkText": "Try Relational CRM",
@@ -11,7 +11,7 @@
   "sections": [
     {
       "title": "Build a database that fits the way you sell",
-      "desc": "Set up custom databases for contacts, companies, and deals with the exact fields your team needs. Link records together so a contact connects to the company and the deal — all visible in one place.",
+      "desc": "Set up custom databases for contacts, companies, and deals with the exact fields your team needs. Link records together so a contact connects to the company and the deal, all visible in one place.",
       "lightImage": "/mockups/crm/crm-records-light.png",
       "darkImage": "/mockups/crm/crm-records-dark.png",
       "tags": [
@@ -23,13 +23,13 @@
         {
           "index": "8.1",
           "title": "Custom databases",
-          "desc": "Create separate databases for contacts, companies, deals, or any entity your business tracks — built to match how you actually work.",
+          "desc": "Create separate databases for contacts, companies, deals, or any entity your business tracks, built to match how you actually work.",
           "iconName": "Database"
         },
         {
           "index": "8.2",
           "title": "Custom fields",
-          "desc": "Add the fields that matter to your business — text, numbers, dates, dropdowns, phone numbers, file links, and more.",
+          "desc": "Add the fields that matter to your business, text, numbers, dates, dropdowns, phone numbers, file links, and more.",
           "iconName": "SlidersHorizontal"
         },
         {
@@ -62,26 +62,26 @@
         {
           "index": "8.5",
           "title": "Spreadsheet view",
-          "desc": "Edit records in bulk, reorder columns, and save custom views — great for teams that think in rows and columns.",
+          "desc": "Edit records in bulk, reorder columns, and save custom views, great for teams that think in rows and columns.",
           "iconName": "Table"
         },
         {
           "index": "8.6",
           "title": "Filters and sorting",
-          "desc": "Build precise queries to find exactly the records you need — by owner, status, date, deal size, or any custom field.",
+          "desc": "Build precise queries to find exactly the records you need, by owner, status, date, deal size, or any custom field.",
           "iconName": "Filter"
         },
         {
           "index": "8.7",
           "title": "Totals and grouping",
-          "desc": "See pipeline totals, average deal sizes, and count summaries at the bottom of any column — without exporting to a spreadsheet.",
+          "desc": "See pipeline totals, average deal sizes, and count summaries at the bottom of any column, without exporting to a spreadsheet.",
           "iconName": "BarChart2"
         }
       ]
     },
     {
       "title": "Capture leads from wherever they come in",
-      "desc": "Whether a lead fills out your website form, sends a WhatsApp message, or comes in from a Meta ad — KeilHQ captures them automatically and puts them straight into your pipeline.",
+      "desc": "Whether a lead fills out your website form, sends a WhatsApp message, or comes in from a Meta ad, KeilHQ captures them automatically and puts them straight into your pipeline.",
       "isImageLeft": true,
       "lightImage": "/mockups/crm/crm-record-overview-light.png",
       "darkImage": "/mockups/crm/crm-record-overview-dark.png",
@@ -95,7 +95,7 @@
         {
           "index": "8.8",
           "title": "Website forms",
-          "desc": "Embed a lead capture form on any page. Submissions go straight into your CRM — no manual entry.",
+          "desc": "Embed a lead capture form on any page. Submissions go straight into your CRM, no manual entry.",
           "iconName": "Globe"
         },
         {
@@ -120,7 +120,7 @@
     },
     {
       "title": "AI that listens to your sales calls and updates your CRM",
-      "desc": "Record a sales meeting and KeilHQ extracts the key details — what the prospect's budget is, who the decision-maker is, what they need, and when they want to move. All proposed for your review, never applied automatically.",
+      "desc": "Record a sales meeting and KeilHQ extracts the key details, what the prospect's budget is, who the decision-maker is, what they need, and when they want to move. All proposed for your review, never applied automatically.",
       "isImageRight": true,
       "lightImage": "/mockups/crm/crm-client-notes-light.png",
       "darkImage": "/mockups/crm/crm-client-notes-dark.png",
@@ -139,29 +139,29 @@
         {
           "index": "8.13",
           "title": "Duplicate detection",
-          "desc": "KeilHQ spots duplicate contacts automatically and lets you review and merge them side by side — keeping your database clean.",
+          "desc": "KeilHQ spots duplicate contacts automatically and lets you review and merge them side by side, keeping your database clean.",
           "iconName": "Users"
         },
         {
           "index": "8.14",
           "title": "Full contact record",
-          "desc": "Every contact has a dedicated page with their activity history, notes, linked tasks, files, and every interaction — all in one view.",
+          "desc": "Every contact has a dedicated page with their activity history, notes, linked tasks, files, and every interaction, all in one view.",
           "iconName": "UserCheck"
         }
       ]
     }
   ],
   "capabilitiesTitle": "A CRM built around how you actually sell.",
-  "capabilitiesDesc": "Custom pipelines, omnichannel lead capture, AI sales insights, and email outreach — all connected to your workspace.",
+  "capabilitiesDesc": "Custom pipelines, omnichannel lead capture, AI sales insights, and email outreach, all connected to your workspace.",
   "capabilitiesGrid": [],
   "checklistTitle": "Your entire revenue pipeline, under control",
-  "checklistDesc": "KeilHQ gives your sales team the visibility and automation they need to close deals faster — without the complexity of traditional CRMs.",
+  "checklistDesc": "KeilHQ gives your sales team the visibility and automation they need to close deals faster, without the complexity of traditional CRMs.",
   "checklistItems": [
-    "Build a custom pipeline that matches your actual sales process — with the stages, fields, and views your team needs.",
-    "Capture leads automatically from your website, WhatsApp, Meta Ads, or a spreadsheet import — no manual data entry.",
+    "Build a custom pipeline that matches your actual sales process, with the stages, fields, and views your team needs.",
+    "Capture leads automatically from your website, WhatsApp, Meta Ads, or a spreadsheet import, no manual data entry.",
     "Send emails directly from any contact record and have every message logged to their history automatically.",
-    "AI reads your sales call transcripts and proposes updates to the CRM record — you review and approve each one.",
+    "AI reads your sales call transcripts and proposes updates to the CRM record, you review and approve each one.",
     "Detect and merge duplicate contacts before they clutter your database and confuse your team.",
-    "See the full picture of any contact — their emails, activity, tasks, notes, and deal history — all on one page."
+    "See the full picture of any contact, their emails, activity, tasks, notes, and deal history, all on one page."
   ]
 }
