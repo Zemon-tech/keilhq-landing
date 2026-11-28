@@ -1,0 +1,13 @@
+import { OG_SIZE, renderOgCover } from "@/lib/og-cover";
+
+export const size = OG_SIZE;
+export const contentType = "image/png";
+export const alt = "KeilHQ - Bring your team's work together.";
+
+export default function TwitterImage() {
+  return renderOgCover({
+    title: "Bring your team's work together.",
+    ctaLabel: "Start free",
+  });
+}
+

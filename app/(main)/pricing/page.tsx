@@ -18,9 +18,9 @@ export const metadata: Metadata = {
     siteName: "KeilHQ",
     images: [
       {
-        url: "/brand/keilhq-rise.png",
-        width: 1600,
-        height: 1000,
+        url: "/api/og?eyebrow=Pricing&title=AI+Native+Operating+System+for+Work&cta=Get+started",
+        width: 1200,
+        height: 630,
         alt: "KeilHQ Pricing",
       },
     ],
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ["/brand/keilhq-rise.png"],
+    images: ["/api/og?eyebrow=Pricing&title=AI+Native+Operating+System+for+Work&cta=Get+started"],
   },
 };
 

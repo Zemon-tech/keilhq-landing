@@ -93,9 +93,9 @@ export async function generateMetadata(): Promise<Metadata> {
       description,
       images: [
         {
-          url: "/brand/keilhq-rise.png",
-          width: 1600,
-          height: 1000,
+          url: "/api/og",
+          width: 1200,
+          height: 630,
           alt: "KeilHQ - AI Work Platform for Modern Teams",
         },
       ],
@@ -104,7 +104,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "KeilHQ - AI Work Platform for Modern Teams",
       description,
-      images: ["/brand/keilhq-rise.png"],
+      images: ["/api/og"],
     },
     robots: {
       index: true,
