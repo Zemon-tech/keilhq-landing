@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { getManualFeature, getManualFeatures, FEATURE_FALLBACK_IMAGES as FALLBACK_IMAGES } from "@/lib/features";
 import { FeatureLayout } from "@/components/landing/feature-layout";
-import { BusinessMathTable } from "@/components/landing/business-math-table";
 import { WAITLIST_URL } from "@/lib/waitlist";
 
 /* ── Fallback hero titles ── */
@@ -218,9 +217,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         checklistItems={checklistItems}
         currentIndex={FEATURE_INDEX[slug] ?? 0}
         sections={(feature as any).sections || undefined}
-      >
-        {slug === "smart-dashboard" && <BusinessMathTable />}
-      </FeatureLayout>
+      />
     </>
   );
 }
