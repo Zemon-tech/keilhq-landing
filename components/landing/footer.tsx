@@ -69,7 +69,7 @@ export function Footer() {
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12 flex flex-col md:flex-row justify-between gap-16 md:gap-8 z-10 relative">
         {/* Brand and Theme Toggle */}
         <div className="md:w-1/4 shrink-0 flex flex-col gap-6">
-          <Link href="/" className="flex items-center gap-2 w-fit">
+          <Link href="/home" className="flex items-center gap-2 w-fit">
             <Image src={LOGO} alt={SITE_NAME} width={22} height={22} className="dark:hidden" />
             <Image
               src={LOGO_WHITE}

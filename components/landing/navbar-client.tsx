@@ -4,17 +4,13 @@ import React, { useState, useEffect, useRef, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { WAITLIST_URL, APP_LOGIN_URL } from "@/lib/waitlist";
+import { WAITLIST_URL, APP_URL } from "@/lib/waitlist";
 import { trackStartFreeClick } from "@/lib/analytics";
 import {
   Menu,
   X,
   ArrowRight,
-  ChevronDown,
   ChevronLeft,
-  User,
-  Sparkles,
-  Download,
 } from "lucide-react";
 import { featureNavColumns } from "@/lib/feature-nav";
 
@@ -29,7 +25,7 @@ interface NavbarClientProps {
   } | null;
 }
 
-type MenuKey = "product" | "resources";
+type MenuKey = "features" | "resources";
 
 function BrandMark({
   logo,
@@ -88,18 +84,68 @@ const RESOURCES_COMPANY = [
   { label: "Brand & Assets", href: "/brand" },
 ] as const;
 
+function hasActiveSessionCookie(): boolean {
+  if (typeof document === "undefined") return false;
+  const cookies = document.cookie ? document.cookie.split("; ") : [];
+
+  for (const cookie of cookies) {
+    const eqIdx = cookie.indexOf("=");
+    if (eqIdx === -1) continue;
+    const name = cookie.slice(0, eqIdx).trim();
+    const value = cookie.slice(eqIdx + 1);
+
+    if (name === "keilhq_session" && value === "1") {
+      return true;
+    }
+
+    if (name.startsWith("sb-") && name.includes("-auth-token") && value) {
+      try {
+        const parsed = JSON.parse(decodeURIComponent(value));
+        const nowSeconds = Math.floor(Date.now() / 1000);
+        if (parsed?.access_token && typeof parsed?.expires_at === "number" && parsed.expires_at - 30 > nowSeconds) {
+          return true;
+        }
+      } catch {
+        // ignore invalid legacy JSON
+      }
+    }
+  }
+
+  return false;
+}
+
+function hasAlwaysOpenOrDismissed(): boolean {
+  if (typeof window === "undefined") return true;
+  const cookies = document.cookie ? document.cookie.split("; ") : [];
+  const hasAlwaysOpenCookie = cookies.some((c) => c.trim() === "keilhq_always_open=1");
+  if (hasAlwaysOpenCookie) return true;
+
+  try {
+    if (localStorage.getItem("keilhq_always_open") === "1") return true;
+    if (sessionStorage.getItem("keilhq_skip_prompt_dismissed") === "1") return true;
+  } catch {
+    // ignore storage access errors
+  }
+
+  return false;
+}
+
 export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
   const mounted = useSyncExternalStore(
-    () => () => {},
+    () => () => { },
     () => true,
     () => false
   );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [mobileActiveCategory, setMobileActiveCategory] = useState<MenuKey | null>(null);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
+  const [isTooltipDismissed, setIsTooltipDismissed] = useState(false);
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const isLoggedIn = mounted && hasActiveSessionCookie();
+  const showAlwaysOpenTooltip =
+    isLoggedIn && !isTooltipDismissed && !hasAlwaysOpenOrDismissed();
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 12);
@@ -158,7 +204,33 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
     setMobileActiveCategory(null);
   };
 
-  const cta = navigation?.cta || { label: "Start free", href: WAITLIST_URL };
+  const handleDismissTooltip = () => {
+    setIsTooltipDismissed(true);
+    try {
+      sessionStorage.setItem("keilhq_skip_prompt_dismissed", "1");
+    } catch {
+      // ignore storage access errors
+    }
+  };
+
+  const handleAlwaysOpen = () => {
+    const domainAttr =
+      typeof window !== "undefined" && window.location.hostname.endsWith("keilhq.in")
+        ? "; domain=.keilhq.in"
+        : "";
+    document.cookie = `keilhq_always_open=1; max-age=31536000; path=/; SameSite=Lax${domainAttr}`;
+    try {
+      localStorage.setItem("keilhq_always_open", "1");
+    } catch {
+      // ignore storage access errors
+    }
+    setIsTooltipDismissed(true);
+    window.location.href = APP_URL;
+  };
+
+  const cta = isLoggedIn
+    ? { label: "Open KeilHQ", href: APP_URL }
+    : navigation?.cta || { label: "Start free", href: WAITLIST_URL };
   const siteName = siteSettings?.siteName || "KeilHQ";
   const logo = siteSettings?.logo || "/keilhq.svg";
   const isMenuOpen = activeMenu !== null;
@@ -179,31 +251,16 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
             <div className="flex items-center gap-1 justify-self-start -ml-3">
               <button
                 type="button"
-                onMouseEnter={() => handleMouseEnterMenu("product")}
-                onClick={() => setActiveMenu(activeMenu === "product" ? null : "product")}
-                aria-expanded={activeMenu === "product"}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${
-                  activeMenu === "product"
-                    ? "bg-muted text-foreground"
-                    : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
-                }`}
-              >
-                <span>Product</span>
-                <ChevronDown
-                  className={`size-3.5 text-muted-foreground transition-transform duration-150 ${
-                    activeMenu === "product" ? "rotate-180 text-foreground" : ""
+                onMouseEnter={() => handleMouseEnterMenu("features")}
+                onClick={() => setActiveMenu(activeMenu === "features" ? null : "features")}
+                aria-expanded={activeMenu === "features"}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${activeMenu === "features"
+                  ? "bg-muted text-foreground"
+                  : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
                   }`}
-                />
-              </button>
-
-              <Link
-                href="/features"
-                onClick={closeMenu}
-                onMouseEnter={closeMenu}
-                className="px-3 py-1.5 rounded-full text-[13.5px] font-medium text-foreground/85 hover:text-foreground hover:bg-muted/60 transition-colors duration-150"
               >
-                Features
-              </Link>
+                <span>Features</span>
+              </button>
 
               <Link
                 href="/now"
@@ -219,24 +276,18 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 onMouseEnter={() => handleMouseEnterMenu("resources")}
                 onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
                 aria-expanded={activeMenu === "resources"}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${
-                  activeMenu === "resources"
-                    ? "bg-muted text-foreground"
-                    : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
-                }`}
+                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${activeMenu === "resources"
+                  ? "bg-muted text-foreground"
+                  : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
+                  }`}
               >
                 <span>Resources</span>
-                <ChevronDown
-                  className={`size-3.5 text-muted-foreground transition-transform duration-150 ${
-                    activeMenu === "resources" ? "rotate-180 text-foreground" : ""
-                  }`}
-                />
               </button>
             </div>
 
             {/* Centered Brand Logo */}
             <Link
-              href="/"
+              href="/home"
               onClick={closeMenu}
               onMouseEnter={closeMenu}
               aria-label={`${siteName} home`}
@@ -255,36 +306,57 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 Pricing
               </Link>
 
-              <button
-                type="button"
-                onClick={() => {
-                  closeMenu();
-                  setIsLoginDialogOpen(true);
-                }}
-                className="px-3 py-1.5 rounded-full text-[13.5px] font-medium text-foreground/85 hover:text-foreground hover:bg-muted/60 transition-colors duration-150 cursor-pointer"
-              >
-                Log in
-              </button>
-
-              <a
-                href={cta.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackStartFreeClick({
-                    location: "navbar_header",
-                    label: cta.label,
-                    href: cta.href,
-                  })
-                }
-                className={`ml-1 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] whitespace-nowrap ${
-                  isScrolled
+              <div className="relative">
+                <a
+                  href={cta.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackStartFreeClick({
+                      location: "navbar_header",
+                      label: cta.label,
+                      href: cta.href,
+                    })
+                  }
+                  className={`ml-1 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] whitespace-nowrap ${isScrolled
                     ? "bg-primary text-primary-foreground hover:opacity-90"
                     : "bg-muted hover:bg-muted/80 text-foreground"
-                }`}
-              >
-                {cta.label}
-              </a>
+                    }`}
+                >
+                  {cta.label}
+                </a>
+
+                {isLoggedIn && showAlwaysOpenTooltip && (
+                  <div
+                    role="dialog"
+                    aria-label="Always open KeilHQ"
+                    className="absolute right-0 top-[calc(100%+10px)] w-[240px] rounded-xl border border-border bg-background p-4 shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-95 duration-150 text-left z-50"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <span className="text-[13px] text-muted-foreground leading-snug">
+                        Skip this page next time?
+                      </span>
+                      <button
+                        type="button"
+                        onClick={handleDismissTooltip}
+                        aria-label="Dismiss"
+                        className="p-0.5 -mr-1 -mt-0.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+                      >
+                        <X className="size-4" />
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={handleAlwaysOpen}
+                      className="mt-1.5 inline-flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground hover:opacity-80 transition-opacity cursor-pointer"
+                    >
+                      <span>Always open KeilHQ</span>
+                      <ArrowRight className="size-3.5" />
+                    </button>
+                  </div>
+                )}
+              </div>
             </div>
           </nav>
 
@@ -293,7 +365,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
             aria-label="Mobile navigation"
             className="flex md:hidden items-center justify-between h-14"
           >
-            <Link href="/" onClick={closeMenu} className="flex items-center gap-2 shrink-0">
+            <Link href="/home" onClick={closeMenu} className="flex items-center gap-2 shrink-0">
               <BrandMark logo={logo} siteName={siteName} size={22} />
               <span className="text-sm font-semibold tracking-tight text-foreground font-display">
                 {siteName}
@@ -312,11 +384,10 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                     href: cta.href,
                   })
                 }
-                className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] ${
-                  isScrolled
-                    ? "bg-primary text-primary-foreground hover:opacity-90"
-                    : "bg-muted hover:bg-muted/80 text-foreground"
-                }`}
+                className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] ${isScrolled
+                  ? "bg-primary text-primary-foreground hover:opacity-90"
+                  : "bg-muted hover:bg-muted/80 text-foreground"
+                  }`}
               >
                 {cta.label}
               </a>
@@ -342,10 +413,10 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
               }}
               className="hidden md:block absolute left-6 sm:left-8 lg:left-12 top-[calc(100%-2px)] w-[min(780px,calc(100vw-4rem))] rounded-xl border border-border bg-background shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-[0.97] duration-150"
             >
-              {activeMenu === "product" && (
-                <div className="p-7 pb-5">
+              {activeMenu === "features" && (
+                <div className="p-7">
                   <div className="grid grid-cols-3 gap-8 text-left">
-                    {featureNavColumns.map((col, colIdx) => (
+                    {featureNavColumns.map((col) => (
                       <div key={col.id} className="flex flex-col">
                         <span className="text-[12px] font-medium text-muted-foreground mb-3">
                           {col.title}
@@ -356,11 +427,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                               key={item.id}
                               href={item.href}
                               onClick={closeMenu}
-                              className={`transition-colors duration-150 hover:text-foreground ${
-                                colIdx === 0
-                                  ? "text-[16px] font-semibold text-foreground/90 py-0.5 font-display"
-                                  : "text-[13.5px] font-medium text-foreground/85 py-0.5"
-                              }`}
+                              className="text-[13.5px] font-medium text-foreground/85 hover:text-foreground py-0.5 transition-colors duration-150"
                             >
                               {item.title}
                             </Link>
@@ -373,7 +440,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
               )}
 
               {activeMenu === "resources" && (
-                <div className="p-7 pb-5">
+                <div className="p-7">
                   <div className="grid grid-cols-3 gap-8 text-left">
                     <div className="flex flex-col">
                       <span className="text-[12px] font-medium text-muted-foreground mb-3">
@@ -385,7 +452,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                             key={item.label}
                             href={item.href}
                             onClick={closeMenu}
-                            className="text-[16px] font-semibold text-foreground/90 hover:text-foreground py-0.5 transition-colors duration-150 font-display"
+                            className="text-[13.5px] font-medium text-foreground/85 hover:text-foreground py-0.5 transition-colors duration-150"
                           >
                             {item.label}
                           </Link>
@@ -431,34 +498,6 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                   </div>
                 </div>
               )}
-
-              {/* Popover Footer Strip */}
-              <div className="border-t border-border/60 px-7 py-3.5 flex items-center justify-between gap-4 text-[13px]">
-                <Link
-                  href="/now"
-                  onClick={closeMenu}
-                  className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors duration-150 group"
-                >
-                  <Sparkles className="size-3.5 text-foreground/70 shrink-0" />
-                  <span>
-                    New: Supervisor AI connects docs, tasks, and CRM.{" "}
-                    <strong className="font-semibold text-foreground">See what&apos;s new</strong>
-                  </span>
-                  <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-                </Link>
-
-                <Link
-                  href="/features"
-                  onClick={closeMenu}
-                  className="inline-flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors duration-150 shrink-0 group"
-                >
-                  <Download className="size-3.5 text-foreground/70" />
-                  <span>
-                    Explore the <strong className="font-semibold text-foreground">KeilHQ platform</strong>
-                  </span>
-                  <ArrowRight className="size-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
-                </Link>
-              </div>
             </div>
           )}
         </div>
@@ -478,7 +517,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
             onWheel={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-5 pt-4 pb-3 border-b border-border/60 shrink-0">
-              <Link href="/" onClick={closeMenu} className="flex items-center gap-2">
+              <Link href="/home" onClick={closeMenu} className="flex items-center gap-2">
                 <BrandMark logo={logo} siteName={siteName} size={24} />
                 <span className="text-base font-semibold tracking-tight text-foreground font-display">
                   {siteName}
@@ -510,10 +549,10 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 <div className="flex flex-col divide-y divide-border/50">
                   <button
                     type="button"
-                    onClick={() => setMobileActiveCategory("product")}
+                    onClick={() => setMobileActiveCategory("features")}
                     className="w-full flex items-center justify-between py-4 text-left font-display text-[15px] font-medium text-foreground hover:text-muted-foreground transition-colors cursor-pointer"
                   >
-                    <span>Product</span>
+                    <span>Features</span>
                     <ArrowRight className="size-3.5 text-muted-foreground" />
                   </button>
 
@@ -527,7 +566,6 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                   </button>
 
                   {[
-                    { label: "Features", href: "/features" },
                     { label: "Pricing", href: "/pricing" },
                     { label: "Now", href: "/now" },
                     { label: "About", href: "/about" },
@@ -542,21 +580,6 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                       <ArrowRight className="size-3.5 text-muted-foreground" />
                     </Link>
                   ))}
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      setIsLoginDialogOpen(true);
-                    }}
-                    className="w-full flex items-center justify-between py-4 text-left font-display text-[14px] font-medium text-foreground hover:text-muted-foreground transition-colors cursor-pointer pt-5"
-                  >
-                    <div className="flex items-center gap-2.5">
-                      <User className="size-4 text-foreground" />
-                      <span>Log in</span>
-                    </div>
-                    <ArrowRight className="size-3.5 text-muted-foreground" />
-                  </button>
                 </div>
 
                 <div className="py-6 border-t border-border/40 text-center">
@@ -577,7 +600,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 >
                   <ChevronLeft className="size-4 text-muted-foreground shrink-0" />
                   <span className="text-xs font-medium text-foreground">
-                    {mobileActiveCategory === "product" ? "Product" : "Resources"}
+                    {mobileActiveCategory === "features" ? "Features" : "Resources"}
                   </span>
                 </button>
 
@@ -585,7 +608,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                   className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 pb-28 space-y-6 touch-pan-y"
                   style={{ WebkitOverflowScrolling: "touch" }}
                 >
-                  {mobileActiveCategory === "product" &&
+                  {mobileActiveCategory === "features" &&
                     featureNavColumns.map((col) => (
                       <div key={col.id} className="flex flex-col gap-2">
                         <span className="text-xs font-medium text-muted-foreground pb-1 border-b border-border/40">
@@ -653,54 +676,6 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                 </div>
               </div>
             )}
-          </div>,
-          document.body
-        )}
-
-      {/* ── LOGIN MODAL DIALOG ── */}
-      {mounted &&
-        isLoginDialogOpen &&
-        createPortal(
-          <div
-            data-lenis-prevent="true"
-            data-lenis-prevent-touch="true"
-            data-lenis-prevent-wheel="true"
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4"
-          >
-            <div
-              onClick={() => setIsLoginDialogOpen(false)}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
-            />
-
-            <div className="relative w-full max-w-lg bg-card border border-border rounded-xl p-5 sm:p-6 shadow-md z-10 animate-in fade-in zoom-in-95 duration-200 select-text flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
-              <button
-                type="button"
-                onClick={() => setIsLoginDialogOpen(false)}
-                className="absolute top-4 right-4 p-1 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
-                aria-label="Close dialog"
-              >
-                <X className="size-4.5" />
-              </button>
-
-              <div className="flex flex-col gap-0.5 pr-6">
-                <h3 className="text-xl font-semibold text-foreground tracking-tight font-display">
-                  Get started
-                </h3>
-                <p className="text-xs text-muted-foreground">
-                  Welcome back, log in to your pilot workspace.
-                </p>
-              </div>
-
-              <a
-                href={APP_LOGIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full flex items-center justify-between p-3 px-4 rounded-full bg-primary text-primary-foreground hover:opacity-90 transition-opacity mt-2 cursor-pointer"
-              >
-                <span className="text-xs font-semibold">Log in</span>
-                <ArrowRight className="size-4" />
-              </a>
-            </div>
           </div>,
           document.body
         )}

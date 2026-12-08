@@ -20,7 +20,7 @@ export const SITE_SETTINGS = {
 
 
 export const HOMEPAGE = {
-  heroTitle: "Everything your team needs to work. Together.",
+  heroTitle: "Space for agents and humans to build business together.",
   heroSubtitle:
     "Docs, projects, CRM, chat, meetings and more, all connected with AI that works across your workspace.",
   heroLightImage: "/mockups/home-hero-light.png",

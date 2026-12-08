@@ -8,16 +8,52 @@ interface OrbitLogo {
   src: string;
 }
 
-const ORBIT_LOGOS: OrbitLogo[] = [
-  { name: "Notion", src: "/integrations/notion.png" },
-  { name: "Linear", src: "/integrations/linear.jpeg" },
-  { name: "Slack", src: "/integrations/slack.png" },
-  { name: "Jira", src: "/integrations/atlassianjira.png" },
-  { name: "GitHub", src: "/integrations/github.png" },
-  { name: "Google Drive", src: "/integrations/gdrive.png" },
-  { name: "Gmail", src: "/integrations/gmail.png" },
-  { name: "Google Docs", src: "/integrations/gdocs.png" },
-  { name: "Google Meet", src: "/integrations/gmeet.png" },
+interface OrbitRing {
+  id: string;
+  diameter: number;
+  radius: number;
+  duration: string;
+  reverse?: boolean;
+  logos: OrbitLogo[];
+}
+
+const ORBIT_RINGS: OrbitRing[] = [
+  {
+    id: "inner",
+    diameter: 468,
+    radius: 234,
+    duration: "42s",
+    reverse: false,
+    logos: [
+      { name: "Notion", src: "/integrations/notion.png" },
+      { name: "Linear", src: "/integrations/linear.jpeg" },
+      { name: "Slack", src: "/integrations/slack.png" },
+      { name: "Jira", src: "/integrations/atlassianjira.png" },
+      { name: "GitHub", src: "/integrations/github.png" },
+      { name: "Gmail", src: "/integrations/gmail.png" },
+      { name: "Google Calendar", src: "/integrations/gcal.png" },
+    ],
+  },
+  {
+    id: "outer",
+    diameter: 720,
+    radius: 360,
+    duration: "58s",
+    reverse: true,
+    logos: [
+      { name: "Google Drive", src: "/integrations/gdrive.png" },
+      { name: "Google Docs", src: "/integrations/gdocs.png" },
+      { name: "Google Sheets", src: "/integrations/gsheets.png" },
+      { name: "Google Slides", src: "/integrations/gslides.png" },
+      { name: "Google Meet", src: "/integrations/gmeet.png" },
+      { name: "OneDrive", src: "/integrations/mdrive.png" },
+      { name: "Microsoft Word", src: "/integrations/mword.png" },
+      { name: "Microsoft Excel", src: "/integrations/msheets.png" },
+      { name: "Microsoft PowerPoint", src: "/integrations/mslides.png" },
+      { name: "Zoho Mail", src: "/integrations/zoho-mail.png" },
+      { name: "Gamma", src: "/integrations/gamma-ai.png" },
+    ],
+  },
 ];
 
 const WORKSPACE_ROWS = [
@@ -81,89 +117,86 @@ export function IntegrationCloud() {
   const shouldAnimate = isInView && !isPaused;
 
   return (
-    <section className="relative w-full bg-background overflow-hidden py-16 lg:py-20 xl:py-24">
+    <section className="relative w-full bg-background overflow-hidden py-12 lg:py-16">
       <div className="max-w-[1400px] w-full mx-auto px-6 sm:px-8 lg:px-12 flex flex-col">
         {/* Website-Consistent Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 w-full mb-8 sm:mb-10">
+        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 w-full mb-4 sm:mb-6">
           <div className="max-w-xl text-left">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.1] text-foreground tracking-tight text-balance">
               Already using Notion, Linear, Slack or a CRM?
             </h2>
           </div>
-
-          <button
-            type="button"
-            onClick={() => setIsPaused((prev) => !prev)}
-            aria-label={isPaused ? "Resume orbiting logos" : "Pause orbiting logos"}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-card border border-border text-[12px] font-medium text-muted-foreground hover:text-foreground transition-[color,border-color,transform] duration-150 active:scale-[0.97] cursor-pointer shrink-0 w-fit"
-          >
-            {isPaused ? (
-              <>
-                <Play className="size-3" />
-                <span>Resume</span>
-              </>
-            ) : (
-              <>
-                <Pause className="size-3" />
-                <span>Pause</span>
-              </>
-            )}
-          </button>
         </div>
 
         {/* Open Stage directly on bg-background (no heavy boxed container) */}
         <div
           ref={stageRef}
-          className="relative w-full h-[500px] sm:h-[560px] flex items-center justify-center"
+          className="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] flex items-center justify-center overflow-hidden"
           style={{ contain: "layout style" }}
         >
-          {/* Lightweight Circular Orbit Layer, no nested scaleX or per-tile shadows */}
+          {/* Concentric Circular Orbit Layers */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 flex items-center justify-center pointer-events-none"
+            className="absolute inset-0 flex items-center justify-center pointer-events-none translate-x-14 sm:translate-x-0"
           >
-            <div className="scale-[0.76] sm:scale-[0.92] lg:scale-100 flex items-center justify-center">
-              <div
-                className="relative size-[490px] animate-orbit-spin"
-                style={{
-                  animationPlayState: shouldAnimate ? "running" : "paused",
-                  willChange: shouldAnimate ? "transform" : "auto",
-                }}
-              >
-                {ORBIT_LOGOS.map((logo, idx) => {
-                  const angle = (360 / ORBIT_LOGOS.length) * idx;
-                  return (
-                    <div
-                      key={logo.name}
-                      className="absolute left-1/2 top-1/2 -ml-5 -mt-5 size-10 sm:size-11"
-                      style={{
-                        transform: `rotate(${angle}deg) translateY(-245px) rotate(-${angle}deg)`,
-                      }}
-                    >
-                      <div
-                        className="size-full rounded-md bg-background border border-border flex items-center justify-center p-2 animate-orbit-counter-spin"
-                        style={{
-                          animationPlayState: shouldAnimate ? "running" : "paused",
-                        }}
-                      >
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
-                          src={logo.src}
-                          alt={logo.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="size-full object-contain rounded-sm"
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
+            <div className="relative scale-[0.62] sm:scale-[0.74] lg:scale-[0.92] flex items-center justify-center">
+              {ORBIT_RINGS.map((ring) => {
+                const ringAnimationClass = ring.reverse
+                  ? "animate-orbit-counter-spin"
+                  : "animate-orbit-spin";
+                const tileAnimationClass = ring.reverse
+                  ? "animate-orbit-spin"
+                  : "animate-orbit-counter-spin";
+
+                return (
+                  <div
+                    key={ring.id}
+                    className={`absolute rounded-full border border-border/50 ${ringAnimationClass}`}
+                    style={{
+                      width: `${ring.diameter}px`,
+                      height: `${ring.diameter}px`,
+                      animationDuration: ring.duration,
+                      animationPlayState: shouldAnimate ? "running" : "paused",
+                      willChange: shouldAnimate ? "transform" : "auto",
+                    }}
+                  >
+                    {ring.logos.map((logo, idx) => {
+                      const angle = (360 / ring.logos.length) * idx;
+                      return (
+                        <div
+                          key={logo.name}
+                          className="absolute left-1/2 top-1/2 -ml-6 -mt-6 sm:-ml-7 sm:-mt-7 size-12 sm:size-14"
+                          style={{
+                            transform: `rotate(${angle}deg) translateY(-${ring.radius}px) rotate(-${angle}deg)`,
+                          }}
+                        >
+                          <div
+                            className={`size-full rounded-lg bg-background border border-border flex items-center justify-center p-2 sm:p-2.5 ${tileAnimationClass}`}
+                            style={{
+                              animationDuration: ring.duration,
+                              animationPlayState: shouldAnimate ? "running" : "paused",
+                            }}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={logo.src}
+                              alt={logo.name}
+                              loading="lazy"
+                              decoding="async"
+                              className="size-full object-contain rounded-sm"
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
             </div>
           </div>
 
           {/* Center Workspace Card */}
-          <div className="relative z-10 w-[270px] sm:w-[320px] rounded-md border border-border bg-background shadow-sm overflow-hidden">
+          <div className="relative z-10 translate-x-14 sm:translate-x-0 w-[285px] sm:w-[320px] rounded-md border border-border bg-background shadow-sm overflow-hidden">
             <div
               className="h-20 w-full relative overflow-hidden border-b border-border/60"
               style={{
@@ -221,24 +254,25 @@ export function IntegrationCloud() {
 
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-t from-background to-transparent" />
           </div>
-
-          {/* Right Straddling Prompt Satellite */}
-          <div className="hidden md:block absolute right-8 lg:right-24 bottom-[124px] z-20 max-w-[240px] rounded-md border border-border bg-background px-4 py-3 shadow-sm text-left">
-            <p className="text-[12px] leading-[1.45] text-foreground">
-              Check open tickets across Notion and Linear and prioritize the oldest ones first.
-            </p>
-          </div>
-
-          {/* Left Straddling Response Satellite */}
-          <div className="hidden md:block absolute left-8 lg:left-24 bottom-[52px] z-20 max-w-[250px] rounded-md border border-border bg-card px-4 py-3 shadow-sm text-left">
-            <p className="text-[12px] leading-[1.45] text-foreground/90">
-              On it, a refund request is flagged urgent, so I&apos;ve queued that task first.
-            </p>
-          </div>
+          {/* Progressive Blur Bottom Transition */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 z-25"
+            style={{
+              backdropFilter: "blur(8px)",
+              WebkitBackdropFilter: "blur(8px)",
+              maskImage: "linear-gradient(to top, black 20%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to top, black 20%, transparent 100%)",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-14 sm:h-16 z-25 bg-gradient-to-t from-background via-background/80 to-transparent"
+          />
         </div>
 
-        {/* 3-Column Bottom Section */}
-        <div className="w-full grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12 pt-8 mt-6 border-t border-border text-left">
+        {/* 3-Column Bottom Section (completely opaque below the stage) */}
+        <div className="relative z-30 bg-background w-full grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 lg:gap-12 pt-4 sm:pt-5 text-left">
           {BOTTOM_PILLARS.map((pillar) => (
             <div key={pillar.title} className="flex flex-col gap-2">
               <h3 className="font-display text-[15px] sm:text-[16px] font-semibold tracking-tight text-foreground">

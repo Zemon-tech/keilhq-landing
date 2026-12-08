@@ -18,3 +18,4 @@ export const WAITLIST_SUCCESS_PATH = "/waitlist/success";
 
 // Direct app access is kept ONLY for existing pilot users via explicit login.
 export const APP_LOGIN_URL = "https://app.keilhq.in/login";
+export const APP_URL = "https://app.keilhq.in";
