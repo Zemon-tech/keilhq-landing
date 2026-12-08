@@ -13,16 +13,20 @@ const TONE_SURFACE: Record<VisualTone, string> = {
   sand: "bg-sandstone/[0.13] dark:bg-sandstone/[0.15]",
 };
 
+const CARD_BACKGROUNDS = [
+  "/backgrounds/courtyard-painting.png",
+  "/backgrounds/mountain-valley.png",
+  "/backgrounds/open-garden.png",
+  "/backgrounds/surreal-court.png",
+  "/backgrounds/lib-gate.png",
+  "/backgrounds/stairs-to-knowledge.png",
+] as const;
+
 export function FeatureVisualGrid({ data }: { data: VisualGridData }) {
   return (
-    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-border/60 text-left">
+    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 text-left">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div className="flex flex-col gap-2.5 max-w-2xl">
-          {data.eyebrow && (
-            <span className="text-[11.5px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
-              {data.eyebrow}
-            </span>
-          )}
           <h2
             className="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-foreground"
             style={{ textWrap: "balance" }}
@@ -43,30 +47,39 @@ export function FeatureVisualGrid({ data }: { data: VisualGridData }) {
 
       {/* 3-Column Tinted Visual Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {data.cards.map((card) => {
+        {data.cards.map((card, idx) => {
           const surfaceClass = TONE_SURFACE[card.tone ?? "neutral"];
+          const bgImage =
+            card.backgroundImage ?? CARD_BACKGROUNDS[idx % CARD_BACKGROUNDS.length];
           return (
             <div
               key={card.id}
-              className="rounded-xl border border-border bg-background overflow-hidden flex flex-col justify-between transition-colors duration-150 hover:border-foreground/20"
+              className="rounded-xl border border-border bg-background overflow-hidden flex flex-col transition-colors duration-150 hover:border-foreground/20"
             >
               <div
-                className={`w-full ${surfaceClass} border-b border-border/60 px-6 py-8 min-h-[220px] flex items-center justify-center`}
+                className={`relative w-full ${surfaceClass} px-6 py-8 h-[260px] sm:h-[280px] shrink-0 flex items-center justify-center bg-cover bg-center overflow-hidden`}
+                style={{ backgroundImage: `url('${bgImage}')` }}
               >
-                <FeatureVisual visualKey={card.visualKey} />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-black/15"
+                />
+                <div className="relative z-10 w-full flex items-center justify-center">
+                  <FeatureVisual visualKey={card.visualKey} />
+                </div>
               </div>
 
-              <div className="p-6 flex flex-col gap-2">
+              <div className="flex-1 flex flex-col p-6 sm:p-7 min-h-[210px]">
                 <h3 className="font-display text-[16px] font-semibold tracking-tight text-foreground">
                   {card.title}
                 </h3>
-                <p className="text-[14px] leading-[1.55] text-muted-foreground text-pretty">
+                <p className="mt-2 text-[14px] leading-[1.55] text-muted-foreground text-pretty">
                   {card.description}
                 </p>
                 {card.linkLabel && card.linkHref && (
                   <Link
                     href={card.linkHref}
-                    className="mt-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground hover:text-copper transition-colors w-fit"
+                    className="mt-auto pt-4 inline-flex items-center gap-1.5 text-[13px] font-medium text-foreground hover:text-copper transition-colors w-fit"
                   >
                     <span>{card.linkLabel}</span>
                     <ArrowRight className="size-3.5" />

@@ -38,6 +38,7 @@ export interface VisualGridCard {
   title: string;
   description: string;
   tone?: VisualTone;
+  backgroundImage?: string;
   visualKey: string;
   linkLabel?: string;
   linkHref?: string;

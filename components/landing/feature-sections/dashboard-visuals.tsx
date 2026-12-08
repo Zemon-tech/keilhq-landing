@@ -261,6 +261,29 @@ function MorningClarityVisual() {
   );
 }
 
+function DashboardSavedThreadsVisual() {
+  return (
+    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+      <div className="flex items-center justify-between text-[10.5px] text-muted-foreground">
+        <span>Saved AI threads</span>
+        <span className="text-copper font-medium">@tagged</span>
+      </div>
+      {[
+        { title: "Q4 Launch Rollout", tag: "@Release-Spec" },
+        { title: "Acme Retainer Prep", tag: "@Sales-Agent" },
+      ].map((thread) => (
+        <div
+          key={thread.title}
+          className="flex items-center justify-between gap-2 rounded-md bg-card/70 px-2.5 py-1.5 text-[11px]"
+        >
+          <span className="font-medium text-foreground truncate">{thread.title}</span>
+          <span className="text-[10px] text-copper font-medium shrink-0">{thread.tag}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function WorkspacePulseVisual() {
   return (
     <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
@@ -907,7 +930,7 @@ function ChatChannelsDmsVisual() {
             <span className="text-muted-foreground">10:14 AM</span>
           </div>
           <p className="text-[11.5px] text-foreground/90 leading-snug">
-            Updated the onboarding spec—ready for engineering sign-off.
+            Updated the onboarding spec, ready for engineering sign-off.
           </p>
         </div>
 
@@ -1790,6 +1813,7 @@ const VISUAL_MAP: Record<string, () => React.ReactNode> = {
   "morning-clarity": () => <MorningClarityVisual />,
   "workspace-pulse": () => <WorkspacePulseVisual />,
   "prompt-questions": () => <PromptQuestionsVisual />,
+  "dashboard-saved-threads": () => <DashboardSavedThreadsVisual />,
   "context-pull": () => <ContextPullVisual />,
   "conversation-action": () => <ConversationActionVisual />,
   "trust-grounded": () => <TrustGroundedVisual />,
@@ -1860,7 +1884,7 @@ const VISUAL_MAP: Record<string, () => React.ReactNode> = {
       items={[
         {
           title: "Reply to Maya (Acme Corp)",
-          detail: "\"Confirmed for Thursday at 11 AM — updated spec attached.\"",
+          detail: "\"Confirmed for Thursday at 11 AM, updated spec attached.\"",
           status: "Awaiting approval",
         },
         {

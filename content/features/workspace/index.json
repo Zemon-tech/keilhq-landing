@@ -4,7 +4,7 @@
   "eyebrowText": "Organisations, Permissions & Settings",
   "heroTitle": "Enterprise-grade control, without the enterprise complexity.",
   "subHeroTitle": "Separate personal and company workspaces, control team roles, and keep your data yours.",
-  "subHeroDesc": "KeilHQ Organisations, Permissions & Settings give you complete control over who sees what, how your workspace feels, and where your account is signed in—without needing an IT department to manage it. Every account starts with a clean separation between your personal workspace and your company Organisations.",
+  "subHeroDesc": "KeilHQ Organisations, Permissions & Settings give you complete control over who sees what, how your workspace feels, and where your account is signed in, without needing an IT department to manage it. Every account starts with a clean separation between your personal workspace and your company Organisations.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Org & Permissions",
   "lightImage": "/mockups/organisations/organisation-light.png",
@@ -50,13 +50,13 @@
     {
       "variant": "bento",
       "title": "What you can control.",
-      "description": "Every setting your team needs—from role-based access and remote session sign-out to Agent API tokens, personalization, and full data export.",
+      "description": "Every setting your team needs, from role-based access and remote session sign-out to Agent API tokens, personalization, and full data export.",
       "cards": [
         {
           "id": "org-rbac",
           "colSpan": 2,
           "title": "Organisations & Team Roles (RBAC)",
-          "description": "Run a Personal workspace for your own work and Company Organisations for your team or clients—each completely isolated. Invite teammates and assign Owner, Admin, Manager, Member, or Guest roles.",
+          "description": "Run a Personal workspace for your own work and Company Organisations for your team or clients, each completely isolated. Invite teammates and assign Owner, Admin, Manager, Member, or Guest roles.",
           "badge": "Owner · Admin · Manager · Member · Guest",
           "visualKey": "org-bento-rbac"
         },
@@ -85,14 +85,13 @@
           "id": "billing-export",
           "colSpan": 1,
           "title": "Billing & Data Export",
-          "description": "Manage your plan, seats, and AI usage in one place—and export your workspace data whenever you need it.",
+          "description": "Manage your plan, seats, and AI usage in one place, and export your workspace data whenever you need it.",
           "visualKey": "org-bento-billing"
         }
       ]
     },
     {
       "variant": "visual-grid",
-      "eyebrow": "Why teams trust it",
       "title": "Keep your data completely yours",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",
@@ -101,7 +100,7 @@
           "id": "clean-boundaries",
           "tone": "slate",
           "title": "Clean boundaries by default",
-          "description": "Guests and external collaborators only see what you explicitly share with them—never your internal projects, private chats, or company finances.",
+          "description": "Guests and external collaborators only see what you explicitly share with them, never your internal projects, private chats, or company finances.",
           "visualKey": "org-trust-boundaries",
           "linkLabel": "Finance",
           "linkHref": "/features/finance"
@@ -110,7 +109,7 @@
           "id": "no-shared-logins",
           "tone": "sand",
           "title": "No shared logins or mystery access",
-          "description": "Every person has their own account, their own app connections, and their own role—and you can revoke access or end active sessions instantly.",
+          "description": "Every person has their own account, their own app connections, and their own role, and you can revoke access or end active sessions instantly.",
           "visualKey": "org-trust-logins",
           "linkLabel": "Integrations & MCP",
           "linkHref": "/features/integrations"

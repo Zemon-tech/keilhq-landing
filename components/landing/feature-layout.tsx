@@ -168,7 +168,7 @@ export function FeatureLayout({
           </h1>
 
           {/* Two column hook copy */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-4 pt-8 border-t border-zinc-200/50 dark:border-white/[0.05]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-4 pt-4">
             <div className="lg:col-span-4">
               <h2 className="font-sans text-[20px] lg:text-[24px] font-medium tracking-[-0.03em] text-zinc-900 dark:text-[#F7F8F8] leading-tight">
                 {subHeroTitle}
@@ -229,7 +229,7 @@ export function FeatureLayout({
           sections.map((sec, secIdx) => (
             <section
               key={secIdx}
-              className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col gap-12 text-left border-t border-zinc-200/50 dark:border-white/[0.05]"
+              className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col gap-12 text-left"
             >
               {sec.isImageLeft ? (
                 <div className="w-full flex flex-col gap-10">
@@ -448,7 +448,7 @@ export function FeatureLayout({
           ))
         ) : (
           /* ── SECTION 2: CAPABILITIES ── */
-          <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left border-t border-zinc-200/50 dark:border-white/[0.05]">
+          <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left">
             <div className="w-full lg:w-1/3 shrink-0 flex flex-col gap-4">
               <h2 className="font-sans text-[clamp(2rem,4vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
                 {capabilitiesTitle}
@@ -482,7 +482,7 @@ export function FeatureLayout({
 
         {/* ── SECTION 3: CHECKLIST ── */}
         {(checklistTitle || checklistItems.length > 0) && (
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left border-t border-zinc-200/50 dark:border-white/[0.05]">
+        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left">
           <div className="w-full lg:w-1/3 shrink-0 flex flex-col gap-6">
             <h2 className="font-sans text-[clamp(2rem,4vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
               {checklistTitle}
@@ -522,7 +522,7 @@ export function FeatureLayout({
         )}
 
         {/* ── SECTION 4: BOTTOM FEATURE NAVIGATION GRID ── */}
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 border-t border-zinc-200/50 dark:border-white/[0.05]">
+        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
             {nextFeatures.map((f) => (
               <div key={f.slug} className="flex flex-col gap-3 text-left">

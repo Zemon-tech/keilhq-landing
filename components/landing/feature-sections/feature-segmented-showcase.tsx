@@ -16,7 +16,7 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
   if (!activeTab) return null;
 
   return (
-    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-border/60">
+    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24">
       <div className="flex flex-col items-center text-center gap-6">
         <h2
           className="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.12] text-foreground max-w-[24ch]"

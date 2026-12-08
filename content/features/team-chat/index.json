@@ -4,7 +4,7 @@
   "eyebrowText": "Chats & Notifications",
   "heroTitle": "Conversations and alerts that stay connected to your work.",
   "subHeroTitle": "Talk in the right place and get alerted on what actually matters.",
-  "subHeroDesc": "KeilHQ Chats & Notifications keep your team talking in the right place and alerted on what actually matters—without the constant noise of a separate chat app. Instead of scattering conversations in one app and work in another, KeilHQ puts team messaging and smart alerts directly inside your workspace.",
+  "subHeroDesc": "KeilHQ Chats & Notifications keep your team talking in the right place and alerted on what actually matters, without the constant noise of a separate chat app. Instead of scattering conversations in one app and work in another, KeilHQ puts team messaging and smart alerts directly inside your workspace.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Chats & Notifications",
   "lightImage": "/mockups/messages/message-light.png",
@@ -18,14 +18,14 @@
           "id": "chats",
           "label": "Chats",
           "title": "1-on-1 DMs and project channels.",
-          "description": "1-on-1 direct messages and group channels organized around your projects and teams—complete with replies, file sharing, and real-time updates.",
+          "description": "1-on-1 direct messages and group channels organized around your projects and teams, complete with replies, file sharing, and real-time updates.",
           "visualKey": "chat-channels-dms"
         },
         {
           "id": "notifications",
           "label": "Notifications",
           "title": "Instant, reliable alerts.",
-          "description": "Instant, reliable alerts when something needs your attention—like a task assigned to you, a doc shared with you, a message waiting for a reply, or an upcoming deadline.",
+          "description": "Instant, reliable alerts when something needs your attention, like a task assigned to you, a doc shared with you, a message waiting for a reply, or an upcoming deadline.",
           "visualKey": "chat-smart-alerts"
         }
       ]
@@ -39,7 +39,7 @@
           "id": "talk-where-work-lives",
           "colSpan": 2,
           "title": "Talk where the work lives",
-          "description": "Discuss a sprint, client deliverable, or document right inside its project space—so decisions don't disappear into a random chat thread no one can find next week.",
+          "description": "Discuss a sprint, client deliverable, or document right inside its project space, so decisions don't disappear into a random chat thread no one can find next week.",
           "badge": "Project channels · Direct messages",
           "visualKey": "chat-talk-in-context"
         },
@@ -61,7 +61,7 @@
           "id": "stay-updated",
           "colSpan": 2,
           "title": "Stay updated without checking manually",
-          "description": "When a teammate assigns you work, shares a file, or mentions you, you know right away—and you can clear or mark everything read in one click.",
+          "description": "When a teammate assigns you work, shares a file, or mentions you, you know right away, and you can clear or mark everything read in one click.",
           "badge": "Real-time alerts · One-click mark read",
           "visualKey": "chat-one-click-read"
         }
@@ -69,7 +69,6 @@
     },
     {
       "variant": "visual-grid",
-      "eyebrow": "Why teams trust it",
       "title": "Never lose a decision in a disconnected messaging app again",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",
@@ -78,7 +77,7 @@
           "id": "less-noise",
           "tone": "slate",
           "title": "Less noise, more signal",
-          "description": "You choose which alerts you want to receive, so your attention goes to real updates—not every tiny ping.",
+          "description": "You choose which alerts you want to receive, so your attention goes to real updates, not every tiny ping.",
           "visualKey": "chat-trust-signal",
           "linkLabel": "Smart Dashboard",
           "linkHref": "/features/smart-dashboard"

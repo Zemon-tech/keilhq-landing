@@ -10,12 +10,12 @@ import { WAITLIST_URL } from "@/lib/waitlist";
 const FALLBACK_TITLES: Record<string, string> = {
   "smart-dashboard":      "Your daily command center.",
   "task-management":      "Projects where work and context stay together.",
-  "docs-notes":           "Docs, files, forms, and meeting memory—all in one place.",
+  "docs-notes":           "Docs, files, forms, and meeting memory, all in one place.",
   "team-chat":            "Conversations and alerts that stay connected to your work.",
-  "integrations":         "Connected to the tools you already use—and ready for what's next.",
+  "integrations":         "Connected to the tools you already use, and ready for what's next.",
   "workspace":            "Enterprise-grade control, without the enterprise complexity.",
   "crm":                  "A flexible CRM with a built-in AI sales partner.",
-  "finance":              "Invoices, cash flow, and ledgers—connected to your work.",
+  "finance":              "Invoices, cash flow, and ledgers, connected to your work.",
 };
 
 /* ── Descriptive SEO titles (template: "%s | KeilHQ") ── */

@@ -6,17 +6,21 @@ import { FeatureVisual } from "./dashboard-visuals";
 
 export function FeatureBentoShowcase({ data }: { data: BentoShowcaseData }) {
   return (
-    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-border/60 text-left">
-      <div className="flex flex-col gap-3 max-w-2xl mb-10">
-        <h2
-          className="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-foreground"
-          style={{ textWrap: "balance" }}
-        >
-          {data.title}
-        </h2>
-        <p className="text-[15.5px] sm:text-[16.5px] leading-[1.55] text-muted-foreground text-pretty">
-          {data.description}
-        </p>
+    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 text-left">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-end mb-10">
+        <div className="lg:col-span-6">
+          <h2
+            className="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-foreground"
+            style={{ textWrap: "balance" }}
+          >
+            {data.title}
+          </h2>
+        </div>
+        <div className="lg:col-span-6">
+          <p className="text-[15.5px] sm:text-[16.5px] leading-[1.55] text-muted-foreground text-pretty max-w-[54ch] lg:ml-auto">
+            {data.description}
+          </p>
+        </div>
       </div>
 
       {/* Asymmetric 3-Column Bento Grid */}
@@ -29,32 +33,34 @@ export function FeatureBentoShowcase({ data }: { data: BentoShowcaseData }) {
                 ? "md:col-span-2"
                 : "col-span-1";
           return (
-          <div
-            key={card.id}
-            className={`rounded-xl border border-border bg-background overflow-hidden flex flex-col justify-between transition-colors duration-150 hover:border-foreground/20 ${spanClass}`}
-          >
-            {/* Visual Stage */}
-            <div className="w-full bg-card/75 border-b border-border/60 p-5 sm:p-6 min-h-[190px] flex items-center justify-center">
-              <div className="w-full">
-                <FeatureVisual visualKey={card.visualKey} />
+            <div
+              key={card.id}
+              className={`rounded-xl border border-border bg-background overflow-hidden flex flex-col transition-colors duration-150 hover:border-foreground/20 ${spanClass}`}
+            >
+              {/* Visual Stage */}
+              <div className="w-full bg-card/75 p-5 sm:p-6 h-[230px] sm:h-[260px] shrink-0 flex items-center justify-center overflow-hidden">
+                <div className="w-full">
+                  <FeatureVisual visualKey={card.visualKey} />
+                </div>
+              </div>
+
+              {/* Copy Footer */}
+              <div className="flex-1 flex flex-col p-6 sm:p-7 min-h-[195px]">
+                <h3 className="font-display text-[15.5px] sm:text-[16px] font-semibold tracking-tight text-foreground">
+                  {card.title}
+                </h3>
+                <p className="mt-2 text-[13.5px] sm:text-[14px] leading-[1.55] text-muted-foreground text-pretty">
+                  {card.description}
+                </p>
+                {card.badge && (
+                  <div className="mt-auto pt-4">
+                    <span className="inline-flex items-center w-fit px-2.5 py-0.5 rounded-full border border-border bg-card text-[11px] font-medium text-muted-foreground">
+                      {card.badge}
+                    </span>
+                  </div>
+                )}
               </div>
             </div>
-
-            {/* Copy Footer */}
-            <div className="p-5 sm:p-6 flex flex-col gap-2">
-              <h3 className="font-display text-[15.5px] sm:text-[16px] font-semibold tracking-tight text-foreground">
-                {card.title}
-              </h3>
-              <p className="text-[13.5px] sm:text-[14px] leading-[1.55] text-muted-foreground text-pretty">
-                {card.description}
-              </p>
-              {card.badge && (
-                <span className="mt-1.5 inline-flex items-center w-fit px-2.5 py-0.5 rounded-full border border-border bg-card text-[11px] font-medium text-muted-foreground">
-                  {card.badge}
-                </span>
-              )}
-            </div>
-          </div>
           );
         })}
       </div>

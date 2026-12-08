@@ -2,9 +2,9 @@
   "title": "finance",
   "eyebrowIndex": "8.0",
   "eyebrowText": "Finance",
-  "heroTitle": "Invoices, cash flow, and ledgers—connected to your work.",
+  "heroTitle": "Invoices, cash flow, and ledgers, connected to your work.",
   "subHeroTitle": "Clean, separate Books right next to your projects and clients.",
-  "subHeroDesc": "KeilHQ Finance keeps your invoices, expenses, and cash flow right next to your projects and clients—so founders and ops teams always know what's billed, what's paid, and what's overdue without living in spreadsheets. Finance is organized into Books—clean, separate ledgers for your company, departments, or client accounts.",
+  "subHeroDesc": "KeilHQ Finance keeps your invoices, expenses, and cash flow right next to your projects and clients, so founders and ops teams always know what's billed, what's paid, and what's overdue without living in spreadsheets. Finance is organized into Books, clean, separate ledgers for your company, departments, or client accounts.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Finance",
   "lightImage": "/mockups/finance/finance-overview-light.png",
@@ -12,13 +12,13 @@
   "richSections": [
     {
       "variant": "segmented",
-      "headline": "Organized into Books—clean, separate ledgers for your business.",
+      "headline": "Organized into Books, clean, separate ledgers for your business.",
       "tabs": [
         {
           "id": "invoices",
           "label": "Invoices & retainers",
           "title": "Branded PDFs synced with your CRM.",
-          "description": "Create branded PDF invoices, pull client details straight from your CRM, send them by email, and track paid, partial, or overdue invoices—including recurring retainers.",
+          "description": "Create branded PDF invoices, pull client details straight from your CRM, send them by email, and track paid, partial, or overdue invoices, including recurring retainers.",
           "visualKey": "fin-invoices-retainers"
         },
         {
@@ -46,7 +46,7 @@
           "id": "send-track-invoices",
           "colSpan": 2,
           "title": "Send and track invoices without retyping",
-          "description": "Create branded PDF invoices, pull client details straight from your CRM, send them by email, and track paid, partial, or overdue invoices—including recurring retainers.",
+          "description": "Create branded PDF invoices, pull client details straight from your CRM, send them by email, and track paid, partial, or overdue invoices, including recurring retainers.",
           "badge": "CRM-linked · Branded PDFs · Recurring retainers",
           "visualKey": "fin-bento-invoices"
         },
@@ -61,7 +61,7 @@
           "id": "real-pulse",
           "colSpan": 1,
           "title": "See the real pulse of the business",
-          "description": "Track income, expenses, and recurring costs in one ledger—with quick cash-flow snapshots visible right on your Dashboard.",
+          "description": "Track income, expenses, and recurring costs in one ledger, with quick cash-flow snapshots visible right on your Dashboard.",
           "visualKey": "fin-bento-pulse"
         },
         {
@@ -76,7 +76,6 @@
     },
     {
       "variant": "visual-grid",
-      "eyebrow": "Why teams trust it",
       "title": "Daily clarity on cash flow without replacing your tax accountant",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",
@@ -85,7 +84,7 @@
           "id": "strict-privacy",
           "tone": "slate",
           "title": "Strict privacy by default",
-          "description": "Financial Books are separate from general projects. You decide exactly who can view, edit, or manage each Book—so sensitive numbers stay with the right people.",
+          "description": "Financial Books are separate from general projects. You decide exactly who can view, edit, or manage each Book, so sensitive numbers stay with the right people.",
           "visualKey": "fin-trust-privacy",
           "linkLabel": "Org & RBAC",
           "linkHref": "/features/workspace"
@@ -94,7 +93,7 @@
           "id": "no-chasing-status",
           "tone": "sand",
           "title": "No more chasing status across teams",
-          "description": "When a client invoice is overdue or a retainer is due, it's visible in the same workspace as the client's project and CRM record—not buried in a separate accounting inbox.",
+          "description": "When a client invoice is overdue or a retainer is due, it's visible in the same workspace as the client's project and CRM record, not buried in a separate accounting inbox.",
           "visualKey": "fin-trust-collections",
           "linkLabel": "CRM & CRM Agent",
           "linkHref": "/features/crm"

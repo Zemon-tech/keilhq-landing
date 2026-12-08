@@ -2,9 +2,9 @@
   "title": "smart-dashboard",
   "eyebrowIndex": "1.0",
   "eyebrowText": "Smart Dashboard & AI",
-  "heroTitle": "Your daily command center.",
-  "subHeroTitle": "One calm home screen where your live work and AI sit together.",
-  "subHeroDesc": "The KeilHQ Dashboard & AI page is your daily command center—one calm home screen where you see what needs your attention today and get work done just by asking. Instead of spending the first 30 minutes of your morning checking five different apps to piece together what's happening, you open one screen where your live work and your AI assistant sit together.",
+  "heroTitle": "Start your day in one place, not ten tabs.",
+  "subHeroTitle": "Your daily starting point, where live work and AI sit together.",
+  "subHeroDesc": "The KeilHQ Dashboard & AI page is your daily starting point, a single screen where you see what needs your attention today and get work done just by asking. Instead of opening separate tabs for tasks, chat, docs, meetings, and finances to figure out what's going on, you start in one place.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Smart Dashboard",
   "secondaryCtaText": "See what's included",
@@ -15,36 +15,42 @@
     {
       "variant": "bento",
       "title": "How teams actually use it.",
-      "description": "Founders, leads, and makers open one screen to see what's urgent, ask real questions across their business, and turn conversations into executed work.",
+      "description": "The KeilHQ Dashboard brings your priorities, blockers, replies, and business pulse into a single view, paired with an AI assistant that knows your workspace and helps you act on it immediately.",
       "cards": [
         {
-          "id": "morning-clarity",
+          "id": "know-what-matters",
           "colSpan": 2,
-          "title": "Start the morning with clarity, not tab-hopping",
-          "description": "Founders, leads, and makers see what's blocked, who's waiting on a reply, and what's due next—all in one view.",
-          "badge": "Focus · Blockers · Replies · Due next",
+          "title": "Know what matters right now",
+          "description": "At a glance, the dashboard surfaces your current focus, urgent blockers, messages waiting for your reply, and what's coming up next, plus quick snapshots of recent docs, meeting notes, active deals, and finances.",
+          "badge": "Focus · Blockers · Replies · Business pulse",
           "visualKey": "morning-clarity"
         },
         {
-          "id": "ask-questions",
+          "id": "ask-instead-of-hunting",
           "colSpan": 1,
-          "title": "Ask real questions across your business",
-          "description": "Instead of hunting through folders or asking someone for a status update, you can ask things like \"What's blocking this week's release?\", \"Catch me up on yesterday's client call\", or \"Which retainers have an overdue invoice and a call this week?\"",
+          "title": "Ask instead of hunting",
+          "description": "Right at the center is your AI assistant. You can ask it to catch you up on a project, find a document, create or schedule tasks, or pull answers from across your workspace without clicking through menus.",
           "visualKey": "prompt-questions"
         },
         {
-          "id": "one-prompt-execution",
-          "colSpan": 3,
-          "title": "Turn conversations into action",
-          "description": "Draft a plan, create or schedule tasks, update a deal, or pull context from past docs and meetings—right from the same prompt.",
-          "badge": "Prompt → Executed work",
-          "visualKey": "conversation-action"
+          "id": "pick-up-where-left-off",
+          "colSpan": 1,
+          "title": "Pick up where you left off",
+          "description": "Your past AI conversations stay saved, and you can tag specific docs, tasks, or custom assistants whenever you want focused help.",
+          "visualKey": "dashboard-saved-threads"
+        },
+        {
+          "id": "stay-in-drivers-seat",
+          "colSpan": 2,
+          "title": "Stay in the driver's seat",
+          "description": "The AI doesn't just talk, it can take action across your workspace, while checking with you before making big changes like rearranging your schedule or sending messages.",
+          "badge": "Actionable AI · Explicit confirmation",
+          "visualKey": "stay-in-control"
         }
       ]
     },
     {
       "variant": "visual-grid",
-      "eyebrow": "Why you can trust it",
       "title": "An AI you can actually trust with your work",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",
@@ -62,7 +68,7 @@
           "id": "respects-permissions",
           "tone": "neutral",
           "title": "It respects your permissions",
-          "description": "The AI only sees and acts on what you already have access to in your workspace—nothing leaks across private teams or restricted books.",
+          "description": "The AI only sees and acts on what you already have access to in your workspace, nothing leaks across private teams or restricted books.",
           "visualKey": "trust-permissions",
           "linkLabel": "Org & RBAC",
           "linkHref": "/features/workspace"
@@ -71,9 +77,9 @@
           "id": "you-stay-in-control",
           "tone": "sand",
           "title": "You stay in control",
-          "description": "When the AI proposes bigger changes—like rearranging your schedule, creating tasks from a meeting, or sending something out—it asks for your confirmation first.",
+          "description": "When the AI proposes bigger changes, like rearranging your schedule, creating tasks from a meeting, or sending something out, it asks for your confirmation first.",
           "visualKey": "trust-control",
-          "linkLabel": "Task automation",
+          "linkLabel": "Project Management",
           "linkHref": "/features/task-management"
         }
       ]
@@ -81,8 +87,8 @@
     {
       "variant": "tabbed-stage",
       "title": "Nothing important happens behind your back.",
-      "description": "Whenever KeilHQ proposes a meaningful change—rearranging your calendar, creating tasks from a call, updating a deal, or sending an external reply—it shows you the exact plan for one-click approval.",
-      "linkLabel": "See how Task Management connects",
+      "description": "Whenever KeilHQ proposes a meaningful change, rearranging your calendar, creating tasks from a call, updating a deal, or sending an external reply, it shows you the exact plan for one-click approval.",
+      "linkLabel": "See how Project Management connects",
       "linkHref": "/features/task-management",
       "tabs": [
         {
@@ -94,7 +100,7 @@
         },
         {
           "id": "meeting-tasks",
-          "label": "Meeting → Tasks",
+          "label": "Meeting to Tasks",
           "visualKey": "stage-meeting-tasks",
           "footerTitle": "Turn yesterday's call into assigned tasks.",
           "footerDescription": "Action items extracted from meeting transcripts arrive as a clean proposal with owners, priorities, and due dates ready for your confirmation."

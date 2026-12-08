@@ -3,8 +3,8 @@
   "eyebrowIndex": "7.0",
   "eyebrowText": "CRM & CRM Agent",
   "heroTitle": "A flexible CRM with a built-in AI sales partner.",
-  "subHeroTitle": "Track leads, clients, and deals your way—connected straight to delivery.",
-  "subHeroDesc": "KeilHQ CRM & CRM Agent give your team a flexible place to track leads, clients, and deals—paired with an AI sales partner that researches prospects, keeps records up to date, and connects directly to delivery. Unlike rigid CRMs that force every business into the same boxes, KeilHQ CRM lets you shape your own Contacts, Companies, Deals, and custom pipelines—all connected to your projects, emails, forms, and invoices.",
+  "subHeroTitle": "Track leads, clients, and deals your way, connected straight to delivery.",
+  "subHeroDesc": "KeilHQ CRM & CRM Agent give your team a flexible place to track leads, clients, and deals, paired with an AI sales partner that researches prospects, keeps records up to date, and connects directly to delivery. Unlike rigid CRMs that force every business into the same boxes, KeilHQ CRM lets you shape your own Contacts, Companies, Deals, and custom pipelines, all connected to your projects, emails, forms, and invoices.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try CRM & CRM Agent",
   "lightImage": "/mockups/crm/crm-overview-light.png",
@@ -49,7 +49,7 @@
           "id": "shape-pipeline",
           "colSpan": 2,
           "title": "Shape your own pipeline",
-          "description": "Build custom databases and fields for sales deals, client onboarding, partnerships, or feedback—and view them as a Table, Board, or List.",
+          "description": "Build custom databases and fields for sales deals, client onboarding, partnerships, or feedback, and view them as a Table, Board, or List.",
           "badge": "Table · Board · List · Custom fields",
           "visualKey": "crm-shape-pipeline"
         },
@@ -71,7 +71,7 @@
           "id": "sales-to-delivery",
           "colSpan": 2,
           "title": "Keep sales connected to delivery",
-          "description": "Link a won deal directly to a Project Space, brief, or invoice—so the delivery team sees every client promise and preference from day one.",
+          "description": "Link a won deal directly to a Project Space, brief, or invoice, so the delivery team sees every client promise and preference from day one.",
           "badge": "Deal → Project Space · Brief · Invoice",
           "visualKey": "crm-sales-to-delivery"
         }
@@ -79,7 +79,6 @@
     },
     {
       "variant": "visual-grid",
-      "eyebrow": "Why teams trust it",
       "title": "Never lose a single detail between sales and execution",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",

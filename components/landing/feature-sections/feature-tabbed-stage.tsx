@@ -17,7 +17,7 @@ export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
   if (!activeTab) return null;
 
   return (
-    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 border-t border-border/60 text-left">
+    <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24 text-left">
       {/* 2-Column Top Header */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start mb-10">
         <div className="lg:col-span-6">
@@ -78,19 +78,16 @@ export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
           })}
         </div>
 
-        {/* Center Tinted Stage (Deep Forest brand surface) */}
-        <div className="relative w-full bg-forest px-5 py-10 sm:px-10 sm:py-14 overflow-hidden">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 1px 1px, rgba(247, 244, 238, 0.35) 1px, transparent 0)",
-              backgroundSize: "18px 18px",
-            }}
-          />
+        {/* Center Tinted Stage */}
+        <div
+          className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-center justify-center px-5 py-12 sm:px-12 sm:py-16 overflow-hidden bg-cover bg-center"
+          style={{
+            backgroundImage: "url('/backgrounds/surreal-graden.png')",
+          }}
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/20" />
 
-          <div className="relative z-10">
+          <div className="relative z-10 w-full">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={activeTab.id}

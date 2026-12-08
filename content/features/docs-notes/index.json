@@ -2,9 +2,9 @@
   "title": "docs-notes",
   "eyebrowIndex": "3.0",
   "eyebrowText": "Motion",
-  "heroTitle": "Docs, files, forms, and meeting memory—all in one place.",
+  "heroTitle": "Docs, files, forms, and meeting memory, all in one place.",
   "subHeroTitle": "Your team's shared knowledge and file hub, right next to your projects.",
-  "subHeroDesc": "Motion is KeilHQ's workspace for everything your team writes, collects, records, and stores—all organized right next to your projects instead of buried in separate drives and note apps. Whether it's a written spec, a client intake form, a recorded meeting, an uploaded PDF, or a file from Google Drive, Microsoft 365, or Notion—it all lives together in one organized place.",
+  "subHeroDesc": "Motion is KeilHQ's workspace for everything your team writes, collects, records, and stores, all organized right next to your projects instead of buried in separate drives and note apps. Whether it's a written spec, a client intake form, a recorded meeting, an uploaded PDF, or a file from Google Drive, Microsoft 365, or Notion, it all lives together in one organized place.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Motion",
   "lightImage": "/mockups/motion/motion-page-light.png",
@@ -13,7 +13,7 @@
     {
       "variant": "bento",
       "title": "What lives inside Motion.",
-      "description": "Write specs, upload files, collect intake forms, record meetings, and connect your existing drives—all organized inside the project they belong to.",
+      "description": "Write specs, upload files, collect intake forms, record meetings, and connect your existing drives, all organized inside the project they belong to.",
       "cards": [
         {
           "id": "pages-folders",
@@ -27,7 +27,7 @@
           "id": "files",
           "colSpan": 1,
           "title": "Files",
-          "description": "Upload PDFs, images, spreadsheets, and documents directly into your project folders—preview them in place and share them securely.",
+          "description": "Upload PDFs, images, spreadsheets, and documents directly into your project folders, preview them in place and share them securely.",
           "visualKey": "motion-files"
         },
         {
@@ -55,7 +55,7 @@
     },
     {
       "variant": "tabbed-stage",
-      "title": "Google Drive, Microsoft 365 & Notion—connected in place.",
+      "title": "Google Drive, Microsoft 365 & Notion, connected in place.",
       "description": "Bring your existing files and knowledge base into Motion without duplicating folders or losing formatting.",
       "linkLabel": "Explore all integrations",
       "linkHref": "/features/integrations",
@@ -85,7 +85,6 @@
     },
     {
       "variant": "visual-grid",
-      "eyebrow": "Why teams trust it",
       "title": "So your team never loses context again",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",
@@ -103,7 +102,7 @@
           "id": "you-control-access",
           "tone": "neutral",
           "title": "You control access",
-          "description": "Share a single page, a whole folder, or a meeting summary with teammates or external clients via read-only links—while keeping sensitive folders private.",
+          "description": "Share a single page, a whole folder, or a meeting summary with teammates or external clients via read-only links, while keeping sensitive folders private.",
           "visualKey": "motion-trust-access",
           "linkLabel": "Org & RBAC",
           "linkHref": "/features/workspace"
