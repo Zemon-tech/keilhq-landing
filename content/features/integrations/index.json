@@ -1,63 +1,119 @@
 {
   "title": "integrations",
-  "heroTitle": "Every tool you love, finally in sync",
-  "eyebrowIndex": "6.0",
-  "eyebrowText": "Integrations",
-  "subHeroTitle": "KeilHQ fits into the tools you already use.",
-  "subHeroDesc": "Real-time, two-way sync with Google Workspace, GitHub, Notion, and Slack. Every task scheduled, document edited, or update made in KeilHQ instantly reflects across all your apps and devices, zero friction, zero tab hopping.",
-  "subHeroLink": "https://app.Keilhq.in/login",
-  "subHeroLinkText": "Try Integrations",
+  "eyebrowIndex": "5.0",
+  "eyebrowText": "Integrations & MCP Connectors",
+  "heroTitle": "Connected to the tools you already use—and ready for what's next.",
+  "subHeroTitle": "Work flows into one place, and AI assistants work across your stack safely.",
+  "subHeroDesc": "KeilHQ Integrations & MCP Connectors connect the tools your team already relies on—so work flows into one place without copy-pasting, and your AI assistants can work across your stack safely.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try Integrations & MCP",
   "lightImage": "/mockups/integrations/integrations-light.png",
   "darkImage": "/mockups/integrations/integrations-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "Connect the tools your team already relies on",
-      "desc": "One authorization connects Google Calendar, Gmail, GitHub, Notion, and more. Your data flows into KeilHQ automatically, no manual syncing, no copy-pasting between tabs.",
-      "lightImage": "/mockups/integrations/crm-integrations-light.png",
-      "darkImage": "/mockups/integrations/crm-integrations-dark.png",
-      "tags": [
-        { "index": "6.1", "name": "Google Workspace" },
-        { "index": "6.2", "name": "GitHub" },
-        { "index": "6.3", "name": "Notion" },
-        { "index": "6.4", "name": "Slack & Linear" }
-      ],
-      "gridItems": [
+      "variant": "segmented",
+      "headline": "Instead of abandoning your tools, connect in two directions.",
+      "tabs": [
         {
-          "index": "6.1",
-          "title": "Google Workspace",
-          "desc": "Connect Calendar, Gmail, Drive, Docs, Meet, Sheets, and Slides with a single sign-in. Your schedule and files are always in sync.",
-          "iconName": "Chrome"
+          "id": "everyday-tools",
+          "label": "Everyday work tools",
+          "title": "Your everyday work tools flow into KeilHQ.",
+          "description": "Email, calendars, drives, docs, code, and lead sources flow into one workspace—without manual copy-pasting.",
+          "visualKey": "int-everyday-tools"
         },
         {
-          "index": "6.2",
-          "title": "GitHub",
-          "desc": "Link your repositories so your AI assistant can view open pull requests, create issues from tasks, and keep engineering and project management in sync.",
-          "iconName": "GitBranch"
+          "id": "mcp-connectors",
+          "label": "MCP Connectors",
+          "title": "AI tools connected both ways.",
+          "description": "MCP Connectors connect AI tools both ways—letting your coding tools update KeilHQ, and letting KeilHQ's Dashboard AI take action in external apps like Gamma (with more MCP apps coming in future updates).",
+          "visualKey": "int-mcp-two-way"
+        }
+      ]
+    },
+    {
+      "variant": "bento",
+      "title": "What you can connect today.",
+      "description": "Sync your email, calendar, drives, GitHub, and Notion into one workspace, link your IDE directly through KeilHQ MCP, and use AI connectors like Gamma.",
+      "cards": [
+        {
+          "id": "google-ms-email",
+          "colSpan": 2,
+          "title": "Google, Microsoft & Email",
+          "description": "Sync Google Calendar (with Meet links), link Google Drive files into Motion, open and edit Microsoft 365 / OneDrive files, and manage Gmail or Zoho Mail from one inbox.",
+          "badge": "Calendar · Drive · Microsoft 365 · Gmail & Zoho",
+          "visualKey": "int-google-ms-email"
         },
         {
-          "index": "6.3",
-          "title": "Notion",
-          "desc": "Connect Notion and your documents stay synchronized in both directions, no manual exporting or importing.",
-          "iconName": "RefreshCw"
+          "id": "product-docs",
+          "colSpan": 1,
+          "title": "Product & Docs",
+          "description": "Link GitHub pull requests and issues directly to tasks, and import or sync pages with Notion.",
+          "visualKey": "int-product-docs"
         },
         {
-          "index": "6.4",
-          "title": "Slack & Linear",
-          "desc": "Push workspace notifications into Slack channels and keep Linear project boards in sync with your KeilHQ tasks.",
-          "iconName": "Plug"
+          "id": "leads-calls",
+          "colSpan": 1,
+          "title": "Leads & Calls",
+          "description": "Capture inbound leads and conversations from web forms, Tally, Meta Lead Ads, WhatsApp, and meeting bots straight into your CRM and projects.",
+          "visualKey": "int-leads-calls"
+        },
+        {
+          "id": "keilhq-mcp",
+          "colSpan": 1,
+          "title": "KeilHQ MCP (for your IDE & coding tools)",
+          "description": "Connect AI coding tools like Antigravity or Kiro directly to KeilHQ. Your coding assistant can read task details, log progress, and update status while you work—no manual ticket-updating at the end of the day.",
+          "visualKey": "int-keil-mcp"
+        },
+        {
+          "id": "ai-app-connectors",
+          "colSpan": 1,
+          "title": "AI App Connectors (Gamma & upcoming MCPs)",
+          "description": "Connect external AI tools right inside your Dashboard AI—starting with Gamma to turn workspace ideas and notes into presentations, documents, and webpages. More MCP connectors will be added in upcoming updates.",
+          "visualKey": "int-ai-connectors"
+        }
+      ]
+    },
+    {
+      "variant": "visual-grid",
+      "eyebrow": "Why teams trust it",
+      "title": "Connect your stack without ever giving up control",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
+        {
+          "id": "your-account-permissions",
+          "tone": "slate",
+          "title": "Your account, your permissions",
+          "description": "Every team member connects their own account—nothing is shared blindly across the company.",
+          "visualKey": "int-trust-account",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
+        },
+        {
+          "id": "admin-control",
+          "tone": "neutral",
+          "title": "Admin control",
+          "description": "Workspace admins decide which connectors are turned on for the team and can switch off specific actions anytime.",
+          "visualKey": "int-trust-admin",
+          "linkLabel": "Motion",
+          "linkHref": "/features/docs-notes"
+        },
+        {
+          "id": "approval-before-action",
+          "tone": "sand",
+          "title": "Approval before action",
+          "description": "Whenever an AI connector like Gamma wants to create, edit, export, or use credits, it pauses and asks for your approval first.",
+          "visualKey": "int-trust-approval",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
         }
       ]
     }
   ],
-  "capabilitiesTitle": "One workspace. All your tools.",
-  "capabilitiesDesc": "Stop switching between apps. Bring your entire toolkit into KeilHQ and let everything work together.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Your stack, connected",
-  "checklistDesc": "Integrations aren't an afterthought in KeilHQ, they're how your whole team's work stays connected without anyone doing manual updates.",
-  "checklistItems": [
-    "Connect Google Calendar so your tasks and meetings stay in sync automatically, no double-entry required.",
-    "Link Gmail to send emails directly from contact records without opening another tab.",
-    "Connect GitHub so pull requests, issues, and code activity are visible right next to your project tasks.",
-    "Sync documents with Notion so your team can work from both platforms without keeping two copies in sync manually."
-  ]
+  "checklistTitle": "",
+  "checklistDesc": "",
+  "checklistItems": []
 }

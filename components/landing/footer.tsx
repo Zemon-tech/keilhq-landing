@@ -17,12 +17,11 @@ const FOOTER_COLUMNS = [
     title: "Features",
     links: [
       { label: "Dashboard", href: "/features/smart-dashboard" },
-      { label: "Task Management", href: "/features/task-management" },
-      { label: "Docs & Notes", href: "/features/docs-notes" },
-      { label: "Team Chat", href: "/features/team-chat" },
-      { label: "Meeting Notes", href: "/features/meeting-recorder" },
-      { label: "Relational CRM", href: "/features/crm" },
-      { label: "Finance & Bookkeeping", href: "/features/finance" },
+      { label: "Project Management", href: "/features/task-management" },
+      { label: "Motion", href: "/features/docs-notes" },
+      { label: "Chats & Notifications", href: "/features/team-chat" },
+      { label: "CRM & CRM Agent", href: "/features/crm" },
+      { label: "Finance", href: "/features/finance" },
     ],
   },
   {

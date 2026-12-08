@@ -1,102 +1,113 @@
 {
   "title": "team-chat",
   "eyebrowIndex": "4.0",
-  "eyebrowText": "Team Chat",
-  "subHeroTitle": "Talk to your team where the work actually lives.",
-  "subHeroDesc": "KeilHQ brings team messaging into your workspace so conversations stay connected to the tasks, projects, and decisions they're about.",
-  "subHeroLink": "https://app.Keilhq.in/login",
-  "subHeroLinkText": "Try Team Chat",
+  "eyebrowText": "Chats & Notifications",
+  "heroTitle": "Conversations and alerts that stay connected to your work.",
+  "subHeroTitle": "Talk in the right place and get alerted on what actually matters.",
+  "subHeroDesc": "KeilHQ Chats & Notifications keep your team talking in the right place and alerted on what actually matters—without the constant noise of a separate chat app. Instead of scattering conversations in one app and work in another, KeilHQ puts team messaging and smart alerts directly inside your workspace.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try Chats & Notifications",
   "lightImage": "/mockups/messages/message-light.png",
   "darkImage": "/mockups/messages/message-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "Channels for the whole team, messages for one-on-one",
-      "desc": "Create group channels for your teams and projects, or send a direct message to a colleague. All conversations are scoped to your company, nothing leaks out.",
-      "lightImage": "/mockups/messages/message-sidebar-light.png",
-      "darkImage": "/mockups/messages/message-sidebar-dark.png",
-      "tags": [
-        { "index": "4.1", "name": "Direct Messages" },
-        { "index": "4.2", "name": "Group Channels" },
-        { "index": "4.3", "name": "Threaded Replies" },
-        { "index": "4.4", "name": "File Sharing" }
-      ],
-      "gridItems": [
+      "variant": "segmented",
+      "headline": "Messaging and alerts built directly into your workspace.",
+      "tabs": [
         {
-          "index": "4.1",
-          "title": "Direct messages",
-          "desc": "Reach any teammate with a private, one-on-one message, no noise, no group clutter.",
-          "iconName": "MessageSquare"
+          "id": "chats",
+          "label": "Chats",
+          "title": "1-on-1 DMs and project channels.",
+          "description": "1-on-1 direct messages and group channels organized around your projects and teams—complete with replies, file sharing, and real-time updates.",
+          "visualKey": "chat-channels-dms"
         },
         {
-          "index": "4.2",
-          "title": "Group channels",
-          "desc": "Set up channels for teams, projects, or topics. Public for the whole company, private for just the right people.",
-          "iconName": "Users"
-        },
-        {
-          "index": "4.3",
-          "title": "Threaded replies",
-          "desc": "Reply directly to any message to keep conversations organized. No more losing important context in a wall of chat.",
-          "iconName": "CornerDownRight"
-        },
-        {
-          "index": "4.4",
-          "title": "File sharing",
-          "desc": "Drop files, images, or documents straight into a conversation. They're stored securely and always accessible.",
-          "iconName": "Paperclip"
+          "id": "notifications",
+          "label": "Notifications",
+          "title": "Instant, reliable alerts.",
+          "description": "Instant, reliable alerts when something needs your attention—like a task assigned to you, a doc shared with you, a message waiting for a reply, or an upcoming deadline.",
+          "visualKey": "chat-smart-alerts"
         }
       ]
     },
     {
-      "title": "Messages that arrive instantly, every time",
-      "desc": "Team Chat delivers messages the moment they're sent, no refreshing, no delays. Typing indicators and unread counts mean you always know what needs your attention.",
-      "isImageRight": true,
-      "lightImage": "/mockups/messages/message-dialog-light.png",
-      "darkImage": "/mockups/messages/message-dialog-dark.png",
-      "tags": [
-        { "index": "4.5", "name": "Instant Delivery" },
-        { "index": "4.6", "name": "Typing Indicators" },
-        { "index": "4.7", "name": "Unread Counts" },
-        { "index": "4.8", "name": "Channel Management" }
-      ],
-      "gridItems": [
+      "variant": "bento",
+      "title": "How teams actually use it.",
+      "description": "Keep discussions tied to the work, surface unread replies on your Dashboard, and clear updates in one click.",
+      "cards": [
         {
-          "index": "4.5",
-          "title": "Instant message delivery",
-          "desc": "Messages arrive the moment they're sent. No lag, no refresh, your team stays in real time, always.",
-          "iconName": "Zap"
+          "id": "talk-where-work-lives",
+          "colSpan": 2,
+          "title": "Talk where the work lives",
+          "description": "Discuss a sprint, client deliverable, or document right inside its project space—so decisions don't disappear into a random chat thread no one can find next week.",
+          "badge": "Project channels · Direct messages",
+          "visualKey": "chat-talk-in-context"
         },
         {
-          "index": "4.6",
-          "title": "Typing indicators",
-          "desc": "See when someone is writing back so you're not left wondering if your message landed.",
-          "iconName": "PenTool"
+          "id": "see-whos-waiting",
+          "colSpan": 1,
+          "title": "See who's waiting on you",
+          "description": "Unread messages and important alerts surface cleanly (including right on your Dashboard), so you can reply quickly without scrolling through dozens of channels.",
+          "visualKey": "chat-waiting-replies"
         },
         {
-          "index": "4.7",
-          "title": "Unread message counts",
-          "desc": "Every channel shows exactly how many unread messages are waiting. Nothing slips through the cracks.",
-          "iconName": "Bell"
+          "id": "threads-and-files",
+          "colSpan": 1,
+          "title": "Replies & file sharing",
+          "description": "Keep conversations organized with threaded replies, project-linked files, and real-time updates.",
+          "visualKey": "chat-threads-files"
         },
         {
-          "index": "4.8",
-          "title": "Channel management",
-          "desc": "Add or remove members, rename a group, or set up a new channel in seconds. You're in control.",
-          "iconName": "Sliders"
+          "id": "stay-updated",
+          "colSpan": 2,
+          "title": "Stay updated without checking manually",
+          "description": "When a teammate assigns you work, shares a file, or mentions you, you know right away—and you can clear or mark everything read in one click.",
+          "badge": "Real-time alerts · One-click mark read",
+          "visualKey": "chat-one-click-read"
+        }
+      ]
+    },
+    {
+      "variant": "visual-grid",
+      "eyebrow": "Why teams trust it",
+      "title": "Never lose a decision in a disconnected messaging app again",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
+        {
+          "id": "less-noise",
+          "tone": "slate",
+          "title": "Less noise, more signal",
+          "description": "You choose which alerts you want to receive, so your attention goes to real updates—not every tiny ping.",
+          "visualKey": "chat-trust-signal",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
+        },
+        {
+          "id": "nothing-slips",
+          "tone": "neutral",
+          "title": "Nothing slips through the cracks",
+          "description": "Because chats, tasks, and notifications live in the same system, important updates are delivered reliably and stay tied to the exact project or person they belong to.",
+          "visualKey": "chat-trust-tied",
+          "linkLabel": "Project Management",
+          "linkHref": "/features/task-management"
+        },
+        {
+          "id": "private-when-should-be",
+          "tone": "sage",
+          "title": "Private when it should be",
+          "description": "Direct messages and private group channels stay strictly between the people in them.",
+          "visualKey": "chat-trust-private",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
         }
       ]
     }
   ],
-  "capabilitiesTitle": "Contextual conversations. Instant alignment.",
-  "capabilitiesDesc": "KeilHQ brings communication directly into your workspace, so discussions stay connected to the work they're about.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Keep your team aligned without the noise",
-  "checklistDesc": "Stop chasing updates in separate chat apps. KeilHQ puts your team conversations right next to the work.",
-  "checklistItems": [
-    "Set up channels for each team or project so conversations stay relevant and easy to find.",
-    "Send a direct message to any colleague, private, immediate, and within your workspace.",
-    "Reply to specific messages in threads so discussions stay organized, no matter how busy the channel gets.",
-    "Drop any file directly into a conversation. It's stored securely and accessible to everyone in the channel.",
-    "Messages arrive instantly, no refreshing or delays, so your team always stays in sync."
-  ]
+  "checklistTitle": "",
+  "checklistDesc": "",
+  "checklistItems": []
 }

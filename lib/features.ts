@@ -5,7 +5,6 @@ import smartDashboard from "../content/features/smart-dashboard/index.json";
 import taskManagement from "../content/features/task-management/index.json";
 import docsNotes from "../content/features/docs-notes/index.json";
 import teamChat from "../content/features/team-chat/index.json";
-import meetingRecorder from "../content/features/meeting-recorder/index.json";
 import integrations from "../content/features/integrations/index.json";
 import workspace from "../content/features/workspace/index.json";
 import crm from "../content/features/crm/index.json";
@@ -16,7 +15,6 @@ const featuresMap: Record<string, any> = {
   "task-management": taskManagement,
   "docs-notes": docsNotes,
   "team-chat": teamChat,
-  "meeting-recorder": meetingRecorder,
   integrations,
   workspace,
   crm,
@@ -37,7 +35,6 @@ export const FEATURE_FALLBACK_IMAGES: Record<string, { light: string; dark: stri
   "task-management":       { light: "/mockups/project-tasks-events/tasks-overviewpage-light.png", dark: "/mockups/project-tasks-events/tasks-overviewpage-dark.png" },
   "docs-notes":            { light: "/mockups/motion/motion-page-light.png",                     dark: "/mockups/motion/motion-page-dark.png" },
   "team-chat":             { light: "/mockups/messages/message-light.png",                      dark: "/mockups/messages/message-dark.png" },
-  "meeting-recorder":      { light: "/mockups/meeting/meetings-recorder-light.png",              dark: "/mockups/meeting/meetings-recorder-dark.png" },
   "integrations":          { light: "/mockups/integrations/integrations-light.png",             dark: "/mockups/integrations/integrations-dark.png" },
   "workspace":             { light: "/mockups/organisations/organisation-light.png",            dark: "/mockups/organisations/organisation-dark.png" },
   "crm":                   { light: "/mockups/crm/crm-overview-light.png",                      dark: "/mockups/crm/crm-overview-dark.png" },

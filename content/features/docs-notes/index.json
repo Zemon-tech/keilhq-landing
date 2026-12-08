@@ -1,142 +1,129 @@
 {
   "title": "docs-notes",
   "eyebrowIndex": "3.0",
-  "eyebrowText": "Motion Docs",
-  "subHeroTitle": "A place for every document your team actually needs.",
-  "subHeroDesc": "Motion is your team's shared writing space, connected to your tasks, synced with Notion, and backed by an AI that can write, summarize, and organize documents for you.",
-  "subHeroLink": "https://app.Keilhq.in/login",
-  "subHeroLinkText": "Try Motion Docs",
+  "eyebrowText": "Motion",
+  "heroTitle": "Docs, files, forms, and meeting memory—all in one place.",
+  "subHeroTitle": "Your team's shared knowledge and file hub, right next to your projects.",
+  "subHeroDesc": "Motion is KeilHQ's workspace for everything your team writes, collects, records, and stores—all organized right next to your projects instead of buried in separate drives and note apps. Whether it's a written spec, a client intake form, a recorded meeting, an uploaded PDF, or a file from Google Drive, Microsoft 365, or Notion—it all lives together in one organized place.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try Motion",
   "lightImage": "/mockups/motion/motion-page-light.png",
   "darkImage": "/mockups/motion/motion-page-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "Write, organize, and find anything - without switching tools",
-      "desc": "Motion gives you a full document editor with folders, subpages, and a clean hierarchy. Everything your team writes lives in one place, organized the way your business actually works.",
-      "lightImage": "/mockups/motion/motion-folder-light.png",
-      "darkImage": "/mockups/motion/motion-folder-dark.png",
-      "tags": [
-        { "index": "3.1", "name": "Rich Document Editor" },
-        { "index": "3.2", "name": "Auto-Save" },
-        { "index": "3.3", "name": "Pages & Subpages" },
-        { "index": "3.4", "name": "Folders" },
-        { "index": "3.5", "name": "Import & Export" }
-      ],
-      "gridItems": [
+      "variant": "bento",
+      "title": "What lives inside Motion.",
+      "description": "Write specs, upload files, collect intake forms, record meetings, and connect your existing drives—all organized inside the project they belong to.",
+      "cards": [
         {
-          "index": "3.1",
-          "title": "Rich document editor",
-          "desc": "Write with headings, bullet lists, tables, quotes, and code, a full editing experience without the bloat.",
-          "iconName": "Heading1"
+          "id": "pages-folders",
+          "colSpan": 2,
+          "title": "Pages & Folders",
+          "description": "Write specs, SOPs, proposals, and team notes with AI writing help, organize them into nested folders, and share them internally or with a public link.",
+          "badge": "AI writing · Nested folders · Public links",
+          "visualKey": "motion-pages-folders"
         },
         {
-          "index": "3.2",
-          "title": "Auto-save, always",
-          "desc": "Every word you type saves automatically. Close the tab, lose the connection, your work is never lost.",
-          "iconName": "Save"
+          "id": "files",
+          "colSpan": 1,
+          "title": "Files",
+          "description": "Upload PDFs, images, spreadsheets, and documents directly into your project folders—preview them in place and share them securely.",
+          "visualKey": "motion-files"
         },
         {
-          "index": "3.3",
-          "title": "Nested pages",
-          "desc": "Build a proper knowledge base with pages inside pages. Great for product wikis, onboarding guides, and project docs.",
-          "iconName": "FolderKanban"
+          "id": "forms",
+          "colSpan": 1,
+          "title": "Forms",
+          "description": "Build intake forms, feedback forms, or client request forms right inside Motion so submissions flow straight into your workspace instead of getting lost in email.",
+          "visualKey": "motion-forms"
         },
         {
-          "index": "3.4",
-          "title": "Folders for everything",
-          "desc": "Group related documents, specs, and files into folders and subfolders so the right people can always find the right things.",
-          "iconName": "Folder"
+          "id": "meeting-recorder",
+          "colSpan": 1,
+          "title": "Meeting Recorder",
+          "description": "Record calls or in-person meetings, get automatic transcripts and summaries (including Indian languages), and turn meeting action items into tasks with one click.",
+          "visualKey": "motion-meeting-recorder"
         },
         {
-          "index": "3.5",
-          "title": "Import and export",
-          "desc": "Bring in existing documents and export anything as Markdown, HTML, or PDF, ready to share with anyone.",
-          "iconName": "FileOutput"
+          "id": "connected-tools",
+          "colSpan": 1,
+          "title": "Connected Tools",
+          "description": "Link Google Drive files without duplicates, open and edit Microsoft 365 / OneDrive files seamlessly, and sync Notion pages without losing formatting.",
+          "visualKey": "motion-connected-tools"
         }
       ]
     },
     {
-      "title": "Your whole team can write and review together",
-      "desc": "Multiple people can work on the same document at the same time, leave comments, and control who can see or edit anything, just like the tools you're used to, but built into your workspace.",
-      "isImageRight": true,
-      "lightImage": "/mockups/motion/motion-share-light.png",
-      "darkImage": "/mockups/motion/motion-share-dark.png",
-      "tags": [
-        { "index": "3.6", "name": "Co-Editing" },
-        { "index": "3.7", "name": "Permissions" },
-        { "index": "3.8", "name": "Comments" },
-        { "index": "3.9", "name": "Notion Sync" }
-      ],
-      "gridItems": [
+      "variant": "tabbed-stage",
+      "title": "Google Drive, Microsoft 365 & Notion—connected in place.",
+      "description": "Bring your existing files and knowledge base into Motion without duplicating folders or losing formatting.",
+      "linkLabel": "Explore all integrations",
+      "linkHref": "/features/integrations",
+      "tabs": [
         {
-          "index": "3.6",
-          "title": "Live co-editing",
-          "desc": "See your teammates editing in real time. No version conflicts, no 'who has the latest copy' confusion.",
-          "iconName": "Users"
+          "id": "gdrive",
+          "label": "Google Drive",
+          "visualKey": "motion-connect-gdrive",
+          "footerTitle": "Link only what you choose, or connect your full Drive.",
+          "footerDescription": "Link specific Drive files or connect your full Drive directly into Motion folders without making duplicate copies."
         },
         {
-          "index": "3.7",
-          "title": "Access control",
-          "desc": "Keep sensitive documents private, share with specific people, or open them to the whole team, your choice.",
-          "iconName": "Lock"
+          "id": "m365",
+          "label": "Microsoft 365 / OneDrive",
+          "visualKey": "motion-connect-m365",
+          "footerTitle": "Edit Word, Excel, and PowerPoint files seamlessly.",
+          "footerDescription": "Open and edit Microsoft 365 files in your desktop apps or online via OneDrive while keeping them organized alongside your projects."
         },
         {
-          "index": "3.8",
-          "title": "Inline comments",
-          "desc": "Highlight any section and leave a comment for your team. Review cycles stay in the document, not scattered in email.",
-          "iconName": "MessageSquare"
-        },
-        {
-          "index": "3.9",
-          "title": "Two-way Notion sync",
-          "desc": "Already using Notion? Connect it and your documents sync both ways automatically, no manual copying.",
-          "iconName": "RefreshCw"
+          "id": "notion",
+          "label": "Notion",
+          "visualKey": "motion-connect-notion",
+          "footerTitle": "Import, export, and sync without losing formatting.",
+          "footerDescription": "Import existing Notion pages or export and sync Motion docs back to Notion with headings, lists, and structure intact."
         }
       ]
     },
     {
-      "title": "AI that writes and organizes documents for you",
-      "desc": "Highlight any section and ask AI to rewrite, summarize, or translate it. Or tell your AI assistant to create an entire page from scratch, and it will.",
-      "isImageLeft": true,
-      "lightImage": "/mockups/motion/motion-AIchat-light.png",
-      "darkImage": "/mockups/motion/motion-AIchat-dark.png",
-      "tags": [
-        { "index": "3.10", "name": "AI Writing Assistant" },
-        { "index": "3.11", "name": "Instant Summaries" },
-        { "index": "3.12", "name": "AI Page Management" }
-      ],
-      "gridItems": [
+      "variant": "visual-grid",
+      "eyebrow": "Why teams trust it",
+      "title": "So your team never loses context again",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
         {
-          "index": "3.10",
-          "title": "AI writing partner",
-          "desc": "Select any text and ask AI to improve it, shorten it, translate it, or change the tone, right in the document.",
-          "iconName": "Sparkles"
+          "id": "where-is-that-file",
+          "tone": "slate",
+          "title": "No more \"where is that file?\"",
+          "description": "Teams don't have to guess whether a decision is in Notion, a file is in Google Drive, or a call note is in someone's personal doc. Everything stays tied to the project it belongs to.",
+          "visualKey": "motion-trust-find",
+          "linkLabel": "Project Management",
+          "linkHref": "/features/task-management"
         },
         {
-          "index": "3.11",
-          "title": "Instant page summaries",
-          "desc": "Ask AI to summarize a long document and get the key points in seconds. No more reading through pages to find one decision.",
-          "iconName": "FileText"
+          "id": "you-control-access",
+          "tone": "neutral",
+          "title": "You control access",
+          "description": "Share a single page, a whole folder, or a meeting summary with teammates or external clients via read-only links—while keeping sensitive folders private.",
+          "visualKey": "motion-trust-access",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
         },
         {
-          "index": "3.12",
-          "title": "AI page creation and cleanup",
-          "desc": "Tell your AI assistant to create a new page, update an existing one, or remove outdated content, it handles the admin.",
-          "iconName": "Zap"
+          "id": "nothing-lost-meetings",
+          "tone": "sand",
+          "title": "Nothing gets lost after meetings",
+          "description": "Instead of someone spending an hour turning call notes into action items, Motion captures the conversation, summarizes key decisions, and lets your team approve the next steps in seconds.",
+          "visualKey": "motion-trust-meetings",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
         }
       ]
     }
   ],
-  "capabilitiesTitle": "Connected knowledge. Actionable details.",
-  "capabilitiesDesc": "Motion connects your documents directly to active tasks, team permissions, and your existing tools.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Documents that actually stay useful",
-  "checklistDesc": "Motion keeps your team's knowledge organized, up to date, and connected to the work, not buried in a folder nobody opens.",
-  "checklistItems": [
-    "All your team's documents in one place, organized with folders, subpages, and a structure that matches how your business actually works.",
-    "Multiple people can edit the same document at the same time. No version conflicts, no confusion over who has the latest copy.",
-    "Control who can see or edit anything. Keep sensitive docs private, share with a select few, or open them to the whole team.",
-    "AI can rewrite, summarize, or translate any section of a document on demand, saving hours on review and editing.",
-    "Already using Notion? Connect it once and your documents stay in sync automatically, both ways.",
-    "Meeting summaries can be saved directly as Motion pages with one click, so decisions never get lost in someone's notes app."
-  ]
+  "checklistTitle": "",
+  "checklistDesc": "",
+  "checklistItems": []
 }

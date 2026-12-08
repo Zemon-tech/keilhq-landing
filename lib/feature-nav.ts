@@ -30,15 +30,15 @@ export const featureNavColumns: FeatureCategoryColumn[] = [
       },
       {
         id: "task-management",
-        title: "Task Management",
-        desc: "Strict blocker dependencies & two-way calendar sync",
+        title: "Project Management",
+        desc: "Shared home for sprints, deliverables, docs & approvals",
         href: "/features/task-management",
         iconName: "CheckSquare",
       },
       {
         id: "docs-notes",
-        title: "Motion Docs",
-        desc: "Collaborative wiki with two-way Notion sync & AI",
+        title: "Motion",
+        desc: "Pages, files, forms, meeting memory & Drive/Notion sync",
         href: "/features/docs-notes",
         iconName: "FileText",
       },
@@ -51,23 +51,16 @@ export const featureNavColumns: FeatureCategoryColumn[] = [
     iconName: "Sparkles",
     items: [
       {
-        id: "meeting-recorder",
-        title: "Meeting Intelligence",
-        desc: "Speaker diarization, AI summaries & auto-task creation",
-        href: "/features/meeting-recorder",
-        iconName: "Mic",
-      },
-      {
         id: "team-chat",
-        title: "Team Chat",
-        desc: "Real-time channels, direct messages & threaded replies",
+        title: "Chats & Notifications",
+        desc: "Project channels, 1-on-1 DMs & smart alerts",
         href: "/features/team-chat",
         iconName: "MessageSquare",
       },
       {
         id: "integrations",
-        title: "Integrations & APIs",
-        desc: "Two-way sync with Google, GitHub, Notion & Slack",
+        title: "Integrations & MCP",
+        desc: "Google, Microsoft, GitHub, Notion, KeilHQ MCP & Gamma",
         href: "/features/integrations",
         iconName: "Plug",
       },
@@ -81,22 +74,22 @@ export const featureNavColumns: FeatureCategoryColumn[] = [
     items: [
       {
         id: "crm",
-        title: "Relational CRM",
-        desc: "Custom deal pipelines, omnichannel leads & call intelligence",
+        title: "CRM & CRM Agent",
+        desc: "Custom pipelines, lead capture, AI research & delivery handoff",
         href: "/features/crm",
         iconName: "Database",
       },
       {
         id: "finance",
-        title: "Finance & Bookkeeping",
-        desc: "Multi-book ledgers, invoicing, bank sync & payroll",
+        title: "Finance",
+        desc: "Invoices, cash flow & private Books linked to projects",
         href: "/features/finance",
         iconName: "Receipt",
       },
       {
         id: "workspace",
-        title: "Org & RBAC",
-        desc: "Multi-space hierarchy & granular role-based access control",
+        title: "Org & Permissions",
+        desc: "Isolated workspaces, RBAC roles, sessions & data export",
         href: "/features/workspace",
         iconName: "Shield",
       },
@@ -107,6 +100,7 @@ export const featureNavColumns: FeatureCategoryColumn[] = [
 // Flat array for backward compatibility and mobile navigation
 export const featureNavItems: FeatureNavItem[] = featureNavColumns.flatMap((col) => col.items);
 
-export const featureHrefById: Record<string, string> = Object.fromEntries(
-  featureNavItems.map((item) => [item.id, item.href])
-);
+export const featureHrefById: Record<string, string> = {
+  ...Object.fromEntries(featureNavItems.map((item) => [item.id, item.href])),
+  "meeting-recorder": "/features/docs-notes",
+};

@@ -147,18 +147,10 @@ export function JsonLd() {
       {
         "@type": "SiteNavigationElement",
         position: 7,
-        name: "Team Chat",
+        name: "Chats & Notifications",
         description:
-          "Real-time team chat with channels, DMs, and threaded replies inside your workspace.",
+          "Real-time team chat with channels, DMs, and smart alerts inside your workspace.",
         url: `${BASE_URL}/features/team-chat`,
-      },
-      {
-        "@type": "SiteNavigationElement",
-        position: 8,
-        name: "Meeting Recorder",
-        description:
-          "In-browser meeting recording with AI transcription and automated action items.",
-        url: `${BASE_URL}/features/meeting-recorder`,
       },
     ],
   };

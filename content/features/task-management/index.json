@@ -1,160 +1,130 @@
 {
   "title": "task-management",
   "eyebrowIndex": "2.0",
-  "eyebrowText": "Task Management",
-  "subHeroTitle": "Plan, assign, and track work, without the chaos.",
-  "subHeroDesc": "KeilHQ keeps every task clear and every team member accountable. Work moves forward because nothing can be marked done until its blockers are resolved.",
-  "subHeroLink": "https://app.Keilhq.in/login",
-  "subHeroLinkText": "Try Task Management",
+  "eyebrowText": "Project Management",
+  "heroTitle": "Projects where work and context stay together.",
+  "subHeroTitle": "One shared home for every sprint, client project, and team initiative.",
+  "subHeroDesc": "KeilHQ Project Management gives every client project, product sprint, or team initiative one shared home—so tasks, docs, discussions, and deadlines stay together instead of getting scattered across separate tools. Inside a Project, your team's tasks, specs, meeting notes, and updates all live side-by-side—and everyone looks at the exact same source of truth.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try Project Management",
   "lightImage": "/mockups/project-tasks-events/tasks-overviewpage-light.png",
   "darkImage": "/mockups/project-tasks-events/tasks-overviewpage-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "See your work from any angle",
-      "desc": "Switch between a calendar, a list, a board, or a progress tracker, whatever helps you think. All views stay in sync so you never lose context switching between them.",
-      "lightImage": "/mockups/project-tasks-events/tasks-kanbanview-light.png",
-      "darkImage": "/mockups/project-tasks-events/tasks-kanbanview-dark.png",
-      "tags": [
-        { "index": "2.1", "name": "Calendar View" },
-        { "index": "2.2", "name": "List View" },
-        { "index": "2.3", "name": "Kanban Board" },
-        { "index": "2.4", "name": "Track View" }
-      ],
-      "gridItems": [
+      "variant": "tabbed-stage",
+      "title": "Work the way that fits the moment.",
+      "description": "View the same tasks as a Calendar, a Board, a List, or a Project Timeline—without copying anything between tools.",
+      "linkLabel": "See how Smart Dashboard connects",
+      "linkHref": "/features/smart-dashboard",
+      "tabs": [
         {
-          "index": "2.1",
-          "title": "Calendar view",
-          "desc": "See your team's work laid out day by day, week by week. Great for spotting overload before it becomes a problem.",
-          "iconName": "Calendar"
+          "id": "calendar",
+          "label": "Calendar",
+          "visualKey": "pm-view-calendar",
+          "footerTitle": "Balance deadlines against real team capacity.",
+          "footerDescription": "See deliverables laid out day by day and week by week, with due-date reminders and deep-work blocks visible in one view."
         },
         {
-          "index": "2.2",
-          "title": "List view",
-          "desc": "A clean, filterable list of everything on your plate, organized by day, week, month, or however you need it.",
-          "iconName": "List"
+          "id": "board",
+          "label": "Board",
+          "visualKey": "pm-view-board",
+          "footerTitle": "Spot bottlenecks before they stall delivery.",
+          "footerDescription": "Move work across stages with clear ownership, waiting-on flags, and approval steps when work needs a sign-off."
         },
         {
-          "index": "2.3",
-          "title": "Kanban board",
-          "desc": "Drag tasks from To Do to Done across a visual board. Everyone can see exactly what's in progress and what's next.",
-          "iconName": "LayoutGrid"
+          "id": "list",
+          "label": "List",
+          "visualKey": "pm-view-list",
+          "footerTitle": "Scan every deliverable with its context attached.",
+          "footerDescription": "Specs, client notes, meeting decisions, and code updates stay linked directly to each row—no hunting across chat or docs."
         },
         {
-          "index": "2.4",
-          "title": "Track view",
-          "desc": "A live progress view showing what's moving, what's stalled, and what changed, without needing to ask for a status update.",
-          "iconName": "TrendingUp"
+          "id": "timeline",
+          "label": "Project Timeline",
+          "visualKey": "pm-view-timeline",
+          "footerTitle": "Track sprint milestones without status meetings.",
+          "footerDescription": "Progress, blockers, and recent activity update live on the project so leads never have to chase people for updates."
         }
       ]
     },
     {
-      "title": "Full task details without leaving your flow",
-      "desc": "Click any task and get the full picture in a side drawer, who owns it, what's blocking it, when it's due, without losing your place in the board.",
-      "isImageLeft": true,
-      "lightImage": "/mockups/project-tasks-events/tasks-sidebar-overview-light.png",
-      "darkImage": "/mockups/project-tasks-events/tasks-sidebar-overview-dark.png",
-      "tags": [
-        { "index": "2.5", "name": "Side Drawer" },
-        { "index": "2.6", "name": "Quick Edit" }
-      ],
-      "gridItems": [
+      "variant": "bento",
+      "title": "How teams actually use it.",
+      "description": "Organize sprints, client deliverables, and team initiatives in one place—with flexible views, attached context, and early blocker detection.",
+      "cards": [
         {
-          "index": "2.5",
-          "title": "Task details sidebar",
-          "desc": "Review the full task, owner, due date, priority, status, in a slide-over panel that keeps your board in view.",
-          "iconName": "Sidebar"
+          "id": "fit-the-moment",
+          "colSpan": 2,
+          "title": "Work the way that fits the moment",
+          "description": "View the same tasks as a Calendar, a Board, a List, or a Project Timeline—without copying anything between tools.",
+          "badge": "Calendar · Board · List · Timeline",
+          "visualKey": "pm-views-switcher"
         },
         {
-          "index": "2.6",
-          "title": "Quick edit popup",
-          "desc": "Make fast updates to any task right from the list or board. No need to open a new page just to change a priority or due date.",
-          "iconName": "Maximize2"
+          "id": "attach-the-why",
+          "colSpan": 1,
+          "title": "Keep the \"why\" attached to the task",
+          "description": "Specs, client notes, meeting decisions, and code updates stay linked directly to the task, so new teammates or designers never have to hunt across chat and docs to understand what's needed.",
+          "visualKey": "pm-attached-context"
+        },
+        {
+          "id": "live-project-pulse",
+          "colSpan": 1,
+          "title": "See progress without chasing updates",
+          "description": "Progress, blockers, and recent activity live right on the project so leads and makers stay aligned without extra status meetings.",
+          "visualKey": "pm-fewer-meetings"
+        },
+        {
+          "id": "catch-blockers-early",
+          "colSpan": 2,
+          "title": "Catch blockers early",
+          "description": "Mark when a task is waiting on someone, set due-date reminders, and use approval steps when work needs a sign-off before moving forward.",
+          "badge": "Waiting flags · Reminders · Approval steps",
+          "visualKey": "pm-blockers-approval"
         }
       ]
     },
     {
-      "title": "The full story behind every task",
-      "desc": "Every task has a dedicated page with full context, updates from the team, a log of every change ever made, and a clear view of what it depends on.",
-      "isImageRight": true,
-      "lightImage": "/mockups/project-tasks-events/tasks-activity-light.png",
-      "darkImage": "/mockups/project-tasks-events/tasks-activity-dark.png",
-      "tags": [
-        { "index": "2.7", "name": "Team Activity" },
-        { "index": "2.8", "name": "AI Summary" },
-        { "index": "2.9", "name": "Blockers" },
-        { "index": "2.10", "name": "Change History" }
-      ],
-      "gridItems": [
+      "variant": "visual-grid",
+      "eyebrow": "Why you can trust it",
+      "title": "Zero lost handoffs between calls, docs, and delivery",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
         {
-          "index": "2.7",
-          "title": "Team activity log",
-          "desc": "Everyone working on a task can leave updates, notes, and progress comments in one place, no more scattered Slack threads.",
-          "iconName": "MessageSquare"
+          "id": "no-broken-handoffs",
+          "tone": "slate",
+          "title": "No more broken handoffs",
+          "description": "Teams in our case studies used to lose days translating sales notes or meeting calls into tasks. In KeilHQ, client context, specs, and deliverables stay connected in one place.",
+          "visualKey": "pm-no-broken-handoffs",
+          "linkLabel": "Motion & Meeting Recorder",
+          "linkHref": "/features/docs-notes"
         },
         {
-          "index": "2.8",
-          "title": "AI summary",
-          "desc": "Ask AI to summarize all the updates on a task and get a clean, one-paragraph overview of where things stand.",
-          "iconName": "Sparkles"
+          "id": "fewer-status-meetings",
+          "tone": "neutral",
+          "title": "Fewer status meetings",
+          "description": "Because progress, blockers, and recent activity live right on the project, leads don't have to chase people for updates—and makers don't have to repeat themselves.",
+          "visualKey": "pm-fewer-meetings",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
         },
         {
-          "index": "2.9",
-          "title": "Blocker dependencies",
-          "desc": "Link tasks together so that dependent work can't be closed until the prerequisite is done. No accidental early sign-offs.",
-          "iconName": "Lock"
-        },
-        {
-          "index": "2.10",
-          "title": "Full change history",
-          "desc": "Every edit, status change, reassignment, due date shift, is recorded automatically. Always know what changed and when.",
-          "iconName": "History"
-        }
-      ]
-    },
-    {
-      "title": "Your calendar and your tasks, finally in sync",
-      "desc": "Tasks with deadlines automatically appear on your Google Calendar. Your AI assistant can find open slots and schedule work for you, so nothing gets missed.",
-      "isImageLeft": true,
-      "lightImage": "/mockups/project-tasks-events/tasks-calendarview-light.png",
-      "darkImage": "/mockups/project-tasks-events/tasks-calendarview-dark.png",
-      "tags": [
-        { "index": "2.11", "name": "Google Calendar Sync" },
-        { "index": "2.12", "name": "AI Scheduling" },
-        { "index": "2.13", "name": "Google Meet" }
-      ],
-      "gridItems": [
-        {
-          "index": "2.11",
-          "title": "Two-way Google Calendar sync",
-          "desc": "Tasks with due dates show up in Google Calendar automatically. Changes on either side stay in sync, no manual updating.",
-          "iconName": "RefreshCw"
-        },
-        {
-          "index": "2.12",
-          "title": "AI smart scheduling",
-          "desc": "Tell the AI which tasks need time blocked and it'll find open slots in your calendar and schedule them for you.",
-          "iconName": "Clock"
-        },
-        {
-          "index": "2.13",
-          "title": "One-click Google Meet links",
-          "desc": "Schedule a team sync from a task and the Meet link gets generated automatically, no need to open Google Calendar separately.",
-          "iconName": "Video"
+          "id": "clear-boundaries",
+          "tone": "sage",
+          "title": "Clear boundaries",
+          "description": "Keep projects open to your whole company, or make them private so only invited teammates or clients can see them.",
+          "visualKey": "pm-clear-boundaries",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
         }
       ]
     }
   ],
-  "capabilitiesTitle": "Engineering-grade task management",
-  "capabilitiesDesc": "KeilHQ unifies task tracking, strict dependency logic, native integrations, and granular audit history in one high-performance workspace.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Work that stays organized, even when things get busy",
-  "checklistDesc": "KeilHQ keeps every task clear and every team member accountable, without the overhead of manual status meetings.",
-  "checklistItems": [
-    "See exactly what's in progress, what's blocked, and what's next, across any view that works for your team.",
-    "Nothing gets marked done until its blockers are resolved. Work moves forward in the right order, every time.",
-    "Tasks automatically appear on your Google Calendar. No double-entry, no missed deadlines.",
-    "Every change to a task, who changed it, when, and what, is recorded automatically. Full accountability, zero effort.",
-    "Let AI find open slots in your calendar and schedule unscheduled work for you.",
-    "Recurring work like weekly standups or monthly reviews can be automated so you never have to set them up twice."
-  ]
+  "checklistTitle": "",
+  "checklistDesc": "",
+  "checklistItems": []
 }

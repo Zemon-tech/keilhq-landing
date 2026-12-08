@@ -1,88 +1,136 @@
 {
   "title": "workspace",
-  "eyebrowIndex": "7.0",
-  "eyebrowText": "Org & Permissions",
-  "subHeroTitle": "One company. Many teams. Total access control.",
-  "subHeroDesc": "KeilHQ gives every organization a clean structure, your company at the top, individual project spaces below, with precise control over who can see and do what.",
-  "subHeroLink": "https://app.Keilhq.in/login",
+  "eyebrowIndex": "6.0",
+  "eyebrowText": "Organisations, Permissions & Settings",
+  "heroTitle": "Enterprise-grade control, without the enterprise complexity.",
+  "subHeroTitle": "Separate personal and company workspaces, control team roles, and keep your data yours.",
+  "subHeroDesc": "KeilHQ Organisations, Permissions & Settings give you complete control over who sees what, how your workspace feels, and where your account is signed in—without needing an IT department to manage it. Every account starts with a clean separation between your personal workspace and your company Organisations.",
+  "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Org & Permissions",
   "lightImage": "/mockups/organisations/organisation-light.png",
   "darkImage": "/mockups/organisations/organisation-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "Your company, organized from the top down",
-      "desc": "Your organization is the home for your whole company. Inside it, you create individual spaces for each team or project, each with its own tasks, conversations, and documents.",
-      "lightImage": "/mockups/organisations/organisation-dataexport-light.png",
-      "darkImage": "/mockups/organisations/organisaiton-dataexport-dark.png",
-      "tags": [
-        { "index": "7.1", "name": "Organization" },
-        { "index": "7.2", "name": "Project Spaces" },
-        { "index": "7.3", "name": "Default Space" }
-      ],
-      "gridItems": [
+      "variant": "tabbed-stage",
+      "title": "Everything in Settings, built for clarity.",
+      "description": "Inside Settings, you manage your team, their roles and access, your connected apps, active login sessions, billing, and how your workspace looks and notifies you.",
+      "linkLabel": "See Integrations & MCP",
+      "linkHref": "/features/integrations",
+      "tabs": [
         {
-          "index": "7.1",
-          "title": "Your organization",
-          "desc": "The top-level account for your whole company, where billing, members, and settings all live.",
-          "iconName": "Building2"
+          "id": "roles",
+          "label": "Organisations & Roles",
+          "visualKey": "org-roles-rbac",
+          "footerTitle": "Personal and Company Organisations, completely isolated.",
+          "footerDescription": "Assign Owner, Admin, Manager, Member, or Guest roles so freelancers, clients, and staff only see the projects, docs, CRM records, and financial Books they're meant to see."
         },
         {
-          "index": "7.2",
-          "title": "Project spaces",
-          "desc": "Separate workspaces for each team or project, each with its own tasks, channels, and documents.",
-          "iconName": "Layers"
+          "id": "sessions",
+          "label": "Sessions & Security",
+          "visualKey": "org-sessions-security",
+          "footerTitle": "Sign out any device remotely with one click.",
+          "footerDescription": "See every device and browser currently signed into your account, and end any session instantly if you lose a laptop or forget to log out."
         },
         {
-          "index": "7.3",
-          "title": "Default welcome space",
-          "desc": "New team members land here automatically when they join. They can start contributing right away without needing setup.",
-          "iconName": "DoorOpen"
+          "id": "connectors",
+          "label": "Connectors & API",
+          "visualKey": "org-connectors-tokens",
+          "footerTitle": "Manage connected apps, AI connectors, and coding tokens.",
+          "footerDescription": "Control Google, Microsoft, Notion, and GitHub connections, enable AI Connectors like Gamma, manage custom AI agents, and create or revoke personal Agent API tokens."
+        },
+        {
+          "id": "billing",
+          "label": "Personalization & Billing",
+          "visualKey": "org-personalize-billing",
+          "footerTitle": "Tailor your workspace and export data anytime.",
+          "footerDescription": "Pick your theme, customize Dashboard background and cards, choose notification preferences, manage seats and AI usage, and export your data whenever you need it."
         }
       ]
     },
     {
-      "title": "Precise control over who can do what",
-      "desc": "Set roles at both the company level and the space level. Admins can manage the workspace, managers can create and assign work, and members can contribute, each within their own boundaries.",
-      "isImageRight": true,
-      "lightImage": "/mockups/organisations/organisation-featureaccess-light.png",
-      "darkImage": "/mockups/organisations/organisation-featureaccess-dark.png",
-      "tags": [
-        { "index": "7.4", "name": "Company Roles" },
-        { "index": "7.5", "name": "Space Roles" },
-        { "index": "7.6", "name": "Safety Guards" }
-      ],
-      "gridItems": [
+      "variant": "bento",
+      "title": "What you can control.",
+      "description": "Every setting your team needs—from role-based access and remote session sign-out to Agent API tokens, personalization, and full data export.",
+      "cards": [
         {
-          "index": "7.4",
-          "title": "Company-level roles",
-          "desc": "Owners control billing and company-wide settings. Admins manage members and spaces. Everyone else gets access to only what they need.",
-          "iconName": "Shield"
+          "id": "org-rbac",
+          "colSpan": 2,
+          "title": "Organisations & Team Roles (RBAC)",
+          "description": "Run a Personal workspace for your own work and Company Organisations for your team or clients—each completely isolated. Invite teammates and assign Owner, Admin, Manager, Member, or Guest roles.",
+          "badge": "Owner · Admin · Manager · Member · Guest",
+          "visualKey": "org-bento-rbac"
         },
         {
-          "index": "7.5",
-          "title": "Space-level roles",
-          "desc": "Assign admin, manager, or member roles per space, so each team controls their own workspace without affecting others.",
-          "iconName": "Key"
+          "id": "active-sessions",
+          "colSpan": 1,
+          "title": "Active Sessions & Security",
+          "description": "See every device and browser currently signed into your account, and sign out any session remotely with one click if you ever lose a laptop or forget to log out.",
+          "visualKey": "org-bento-sessions"
         },
         {
-          "index": "7.6",
-          "title": "Lockout protection",
-          "desc": "The system prevents anyone from accidentally removing the last admin from a workspace, so you're never locked out of your own account.",
-          "iconName": "ShieldCheck"
+          "id": "connectors-tokens",
+          "colSpan": 1,
+          "title": "Connectors, AI & API Tokens",
+          "description": "Manage your connected apps (Google, Microsoft, Notion, GitHub), enable AI Connectors like Gamma, manage custom AI agents, and create or revoke personal Agent API tokens.",
+          "visualKey": "org-bento-tokens"
+        },
+        {
+          "id": "personalization",
+          "colSpan": 1,
+          "title": "Personalization & Notifications",
+          "description": "Pick your theme, customize your Dashboard background and cards, choose which notifications you actually want to receive, and view keyboard shortcuts.",
+          "visualKey": "org-bento-personalize"
+        },
+        {
+          "id": "billing-export",
+          "colSpan": 1,
+          "title": "Billing & Data Export",
+          "description": "Manage your plan, seats, and AI usage in one place—and export your workspace data whenever you need it.",
+          "visualKey": "org-bento-billing"
+        }
+      ]
+    },
+    {
+      "variant": "visual-grid",
+      "eyebrow": "Why teams trust it",
+      "title": "Keep your data completely yours",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
+        {
+          "id": "clean-boundaries",
+          "tone": "slate",
+          "title": "Clean boundaries by default",
+          "description": "Guests and external collaborators only see what you explicitly share with them—never your internal projects, private chats, or company finances.",
+          "visualKey": "org-trust-boundaries",
+          "linkLabel": "Finance",
+          "linkHref": "/features/finance"
+        },
+        {
+          "id": "no-shared-logins",
+          "tone": "sand",
+          "title": "No shared logins or mystery access",
+          "description": "Every person has their own account, their own app connections, and their own role—and you can revoke access or end active sessions instantly.",
+          "visualKey": "org-trust-logins",
+          "linkLabel": "Integrations & MCP",
+          "linkHref": "/features/integrations"
+        },
+        {
+          "id": "data-stays-yours",
+          "tone": "neutral",
+          "title": "Your data stays yours",
+          "description": "Clear ownership, transparent billing, and full data export whenever you want it.",
+          "visualKey": "org-trust-export",
+          "linkLabel": "Pricing",
+          "linkHref": "/pricing"
         }
       ]
     }
   ],
-  "capabilitiesTitle": "Structure that scales with your team.",
-  "capabilitiesDesc": "KeilHQ keeps every project, team, and permission organized so your workspace grows cleanly as your company does.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Everyone in the right place, with the right access",
-  "checklistDesc": "KeilHQ's permission system is simple enough for a small team and robust enough for a growing company.",
-  "checklistItems": [
-    "Organize your company into separate workspaces for each team or project, each one isolated with its own tasks and conversations.",
-    "New team members are automatically placed into your default space so they can get started immediately.",
-    "Set who can manage, create, or just view, at both the company level and the individual space level.",
-    "The system prevents accidental lockouts so no workspace ever ends up without an admin.",
-    "Owners control billing and company-wide settings, keeping sensitive configuration away from everyday users."
-  ]
+  "checklistTitle": "",
+  "checklistDesc": "",
+  "checklistItems": []
 }

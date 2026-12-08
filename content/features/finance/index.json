@@ -1,181 +1,120 @@
 {
   "title": "finance",
-  "eyebrowIndex": "9.0",
-  "eyebrowText": "Finance & Bookkeeping",
-  "subHeroTitle": "All your business finances, managed in one workspace.",
-  "subHeroDesc": "KeilHQ handles invoicing, expense tracking, bank reconciliation, and payroll, so your team spends less time on financial admin and more time on the work that matters.",
-  "subHeroLink": "https://app.Keilhq.in/login",
-  "subHeroLinkText": "Try Finance & Bookkeeping",
+  "eyebrowIndex": "8.0",
+  "eyebrowText": "Finance",
+  "heroTitle": "Invoices, cash flow, and ledgers—connected to your work.",
+  "subHeroTitle": "Clean, separate Books right next to your projects and clients.",
+  "subHeroDesc": "KeilHQ Finance keeps your invoices, expenses, and cash flow right next to your projects and clients—so founders and ops teams always know what's billed, what's paid, and what's overdue without living in spreadsheets. Finance is organized into Books—clean, separate ledgers for your company, departments, or client accounts.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try Finance",
   "lightImage": "/mockups/finance/finance-overview-light.png",
   "darkImage": "/mockups/finance/finance-overview-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "Track every dollar, across every part of your business",
-      "desc": "Log revenue, expenses, transfers, and taxes, organized by category, project, department, or team. Works across multiple currencies and multiple business entities.",
-      "lightImage": "/mockups/finance/finance-transaction-light.png",
-      "darkImage": "/mockups/finance/finance-transactions-dark.png",
-      "tags": [
-        { "index": "9.1", "name": "Transaction Ledger" },
-        { "index": "9.2", "name": "Multiple Books" },
-        { "index": "9.3", "name": "Multi-Currency" },
-        { "index": "9.4", "name": "Custom Tagging" }
-      ],
-      "gridItems": [
+      "variant": "segmented",
+      "headline": "Organized into Books—clean, separate ledgers for your business.",
+      "tabs": [
         {
-          "index": "9.1",
-          "title": "Full transaction ledger",
-          "desc": "Log and categorize every financial transaction, revenue, expenses, taxes, refunds, transfers, and more.",
-          "iconName": "Layers"
+          "id": "invoices",
+          "label": "Invoices & retainers",
+          "title": "Branded PDFs synced with your CRM.",
+          "description": "Create branded PDF invoices, pull client details straight from your CRM, send them by email, and track paid, partial, or overdue invoices—including recurring retainers.",
+          "visualKey": "fin-invoices-retainers"
         },
         {
-          "index": "9.2",
-          "title": "Multiple books",
-          "desc": "Run separate books for different subsidiaries or business units, all managed from the same workspace.",
-          "iconName": "BookOpen"
+          "id": "bank-statements",
+          "label": "Bank statements",
+          "title": "Import statements in seconds.",
+          "description": "Upload bank statements as PDFs, scanned images, CSVs, or Excel files and turn them into clean, categorized transactions instead of entering lines by hand.",
+          "visualKey": "fin-bank-import"
         },
         {
-          "index": "9.3",
-          "title": "Multi-currency",
-          "desc": "Log transactions and generate reports in any currency, INR, USD, EUR, GBP, or whatever your business uses.",
-          "iconName": "Globe"
-        },
-        {
-          "index": "9.4",
-          "title": "Tag by project or department",
-          "desc": "Attach every transaction to a category, vendor, project, or department so you can analyze spending any way you need.",
-          "iconName": "Tag"
+          "id": "cash-flow",
+          "label": "Cash flow",
+          "title": "See your cash-flow picture in real time.",
+          "description": "Inside each Book, track money coming in and going out, recurring costs, and quick cash-flow snapshots visible right on your Dashboard.",
+          "visualKey": "fin-cash-flow"
         }
       ]
     },
     {
-      "title": "Create invoices and get paid, without the back-and-forth",
-      "desc": "Build professional invoices with automatic tax and discount calculations, send them directly to clients by email, and share a payment link so they can settle instantly.",
-      "isImageRight": true,
-      "lightImage": "/mockups/finance/finance-invoices-light.png",
-      "darkImage": "/mockups/finance/finance-invoice-dark.png",
-      "tags": [
-        { "index": "9.5", "name": "Invoice Builder" },
-        { "index": "9.6", "name": "Recurring Billing" },
-        { "index": "9.7", "name": "PDF & Email" },
-        { "index": "9.8", "name": "Payment Links" }
-      ],
-      "gridItems": [
+      "variant": "bento",
+      "title": "How teams actually use it.",
+      "description": "Create and send client invoices, import bank statements in any format, and track every rupee or dollar in private Books tied directly to your projects and CRM.",
+      "cards": [
         {
-          "index": "9.5",
-          "title": "Invoice builder",
-          "desc": "Add line items, quantities, prices, taxes, and discounts, totals calculate automatically.",
-          "iconName": "Receipt"
+          "id": "send-track-invoices",
+          "colSpan": 2,
+          "title": "Send and track invoices without retyping",
+          "description": "Create branded PDF invoices, pull client details straight from your CRM, send them by email, and track paid, partial, or overdue invoices—including recurring retainers.",
+          "badge": "CRM-linked · Branded PDFs · Recurring retainers",
+          "visualKey": "fin-bento-invoices"
         },
         {
-          "index": "9.6",
-          "title": "Recurring billing",
-          "desc": "Set up invoices to send automatically on a weekly, monthly, or quarterly schedule for subscription clients.",
-          "iconName": "Clock"
+          "id": "import-bank-statements",
+          "colSpan": 1,
+          "title": "Import bank statements in seconds",
+          "description": "Upload bank statements as PDFs, scanned images, CSVs, or Excel files and turn them into clean, categorized transactions instead of entering lines by hand.",
+          "visualKey": "fin-bento-statements"
         },
         {
-          "index": "9.7",
-          "title": "PDF generation and email",
-          "desc": "Download a professional invoice PDF or send it directly to your client with a custom message, straight from KeilHQ.",
-          "iconName": "FileText"
+          "id": "real-pulse",
+          "colSpan": 1,
+          "title": "See the real pulse of the business",
+          "description": "Track income, expenses, and recurring costs in one ledger—with quick cash-flow snapshots visible right on your Dashboard.",
+          "visualKey": "fin-bento-pulse"
         },
         {
-          "index": "9.8",
-          "title": "Payment collection links",
-          "desc": "Share a secure link so clients can pay online. The ledger updates automatically when they do.",
-          "iconName": "CreditCard"
+          "id": "connect-money-work",
+          "colSpan": 2,
+          "title": "Connect money to the work",
+          "description": "Link a Book to a specific Project Space so project leads and finance stay aligned on budgets and billing.",
+          "badge": "Book ↔ Project Space",
+          "visualKey": "fin-bento-connect-work"
         }
       ]
     },
     {
-      "title": "Know exactly what's in your bank accounts at all times",
-      "desc": "Track all your bank accounts, credit cards, and wallets in one dashboard. Import bank statements and KeilHQ matches the transactions to your records automatically.",
-      "isImageLeft": true,
-      "lightImage": "/mockups/finance/finance-banking-light.png",
-      "darkImage": "/mockups/finance/finance-banking-dark.png",
-      "tags": [
-        { "index": "9.9", "name": "Account Tracking" },
-        { "index": "9.10", "name": "Fund Transfers" },
-        { "index": "9.11", "name": "Statement Import" },
-        { "index": "9.12", "name": "Reconciliation" }
-      ],
-      "gridItems": [
+      "variant": "visual-grid",
+      "eyebrow": "Why teams trust it",
+      "title": "Daily clarity on cash flow without replacing your tax accountant",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
         {
-          "index": "9.9",
-          "title": "All accounts in one place",
-          "desc": "See live balances across every bank account, credit card, cash register, and digital wallet your business uses.",
-          "iconName": "Landmark"
+          "id": "strict-privacy",
+          "tone": "slate",
+          "title": "Strict privacy by default",
+          "description": "Financial Books are separate from general projects. You decide exactly who can view, edit, or manage each Book—so sensitive numbers stay with the right people.",
+          "visualKey": "fin-trust-privacy",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
         },
         {
-          "index": "9.10",
-          "title": "Internal fund transfers",
-          "desc": "Record transfers between your own accounts with reference numbers and notes, so nothing looks unaccounted for.",
-          "iconName": "ArrowRightLeft"
+          "id": "no-chasing-status",
+          "tone": "sand",
+          "title": "No more chasing status across teams",
+          "description": "When a client invoice is overdue or a retainer is due, it's visible in the same workspace as the client's project and CRM record—not buried in a separate accounting inbox.",
+          "visualKey": "fin-trust-collections",
+          "linkLabel": "CRM & CRM Agent",
+          "linkHref": "/features/crm"
         },
         {
-          "index": "9.11",
-          "title": "Bank statement import",
-          "desc": "Upload your bank statement and KeilHQ ingests all the transactions automatically, no manual entry required.",
-          "iconName": "Upload"
-        },
-        {
-          "index": "9.12",
-          "title": "Automatic reconciliation",
-          "desc": "KeilHQ matches imported bank transactions against your ledger entries automatically, flagging any discrepancies.",
-          "iconName": "CheckSquare"
-        }
-      ]
-    },
-    {
-      "title": "Run payroll and understand your financial health",
-      "desc": "Process monthly salaries with tax deductions calculated automatically, generate payslips for each employee, and get a clear view of your business's financial position through 11 built-in reports.",
-      "isImageRight": true,
-      "lightImage": "/mockups/finance/finance-reports-light.png",
-      "darkImage": "/mockups/finance/finance-reports-dark.png",
-      "tags": [
-        { "index": "9.13", "name": "Payroll" },
-        { "index": "9.14", "name": "Payslips" },
-        { "index": "9.15", "name": "Financial Reports" },
-        { "index": "9.16", "name": "Runway Estimator" }
-      ],
-      "gridItems": [
-        {
-          "index": "9.13",
-          "title": "Automated payroll",
-          "desc": "Calculate gross pay, tax deductions, reimbursements, and net salary for every employee in one automated run.",
-          "iconName": "Calculator"
-        },
-        {
-          "index": "9.14",
-          "title": "Digital payslips",
-          "desc": "Generate and download official monthly payslips for every employee, ready to share or file.",
-          "iconName": "FileSpreadsheet"
-        },
-        {
-          "index": "9.15",
-          "title": "11 financial reports",
-          "desc": "Track profit & loss, cash flow, revenue, expenses, and vendor spend with reports that update in real time.",
-          "iconName": "TrendingUp"
-        },
-        {
-          "index": "9.16",
-          "title": "Runway estimator",
-          "desc": "See how long your current cash lasts at your current burn rate, so you can make informed decisions before it becomes urgent.",
-          "iconName": "BarChart2"
+          "id": "real-world-ops",
+          "tone": "neutral",
+          "title": "Built for real-world ops, not heavy accounting",
+          "description": "Designed to give founders, agencies, and ops teams daily clarity on cash flow and collections without replacing your tax accountant.",
+          "visualKey": "fin-trust-ops",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
         }
       ]
     }
   ],
-  "capabilitiesTitle": "Complete financial control, built into your workspace.",
-  "capabilitiesDesc": "Invoicing, expense tracking, bank reconciliation, payroll, and financial reporting, all in the same place as your team's work.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Financial admin that runs itself",
-  "checklistDesc": "KeilHQ handles the financial tasks your team spends too much time on, so you can focus on actually running the business.",
-  "checklistItems": [
-    "Track every transaction across multiple accounts, books, and currencies, organized by project, department, or vendor.",
-    "Create and send professional invoices in minutes, with taxes calculated automatically and a payment link included.",
-    "Set up recurring invoices for subscription clients so billing runs automatically every month without manual effort.",
-    "Import your bank statement and KeilHQ reconciles it against your records automatically, no manual matching.",
-    "Run monthly payroll with tax deductions calculated and payslips generated in one workflow.",
-    "Get a clear view of profit, cash flow, and runway so you always know where your business stands financially."
-  ]
+  "checklistTitle": "",
+  "checklistDesc": "",
+  "checklistItems": []
 }

@@ -6,6 +6,10 @@ import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import * as LucideIcons from "lucide-react";
 import { InteractiveViewShowcase } from "@/components/landing/interactive-view-showcase";
+import {
+  RichFeatureSectionRenderer,
+  type RichFeatureSection,
+} from "@/components/landing/feature-sections";
 import { trackCtaClick } from "@/lib/analytics";
 
 export interface FeatureSectionItem {
@@ -60,6 +64,7 @@ interface FeatureLayoutProps {
   checklistItems: string[];
   currentIndex: number; // 0 to 9 representing the features
   sections?: FeatureSection[];
+  richSections?: RichFeatureSection[];
   children?: ReactNode;
 }
 
@@ -72,51 +77,45 @@ const featuresList = [
   },
   {
     index: "2.0",
-    name: "Task Management",
+    name: "Project Management",
     slug: "task-management",
-    tagline: "Database-level blocker requirements and sprint state",
+    tagline: "One shared home for sprints, client deliverables, and context",
   },
   {
     index: "3.0",
-    name: "Motion Docs",
+    name: "Motion",
     slug: "docs-notes",
-    tagline: "Collaborative wikis and sprint-linked pages",
+    tagline: "Docs, files, forms, and meeting memory in one organized place",
   },
   {
     index: "4.0",
-    name: "Team Chat",
+    name: "Chats & Notifications",
     slug: "team-chat",
-    tagline: "Real-time socket channels and direct messages",
+    tagline: "Project channels, direct messages, and smart alerts",
   },
   {
     index: "5.0",
-    name: "Meeting Recorder",
-    slug: "meeting-recorder",
-    tagline: "Record meetings with AI transcripts and notes",
+    name: "Integrations & MCP",
+    slug: "integrations",
+    tagline: "Sync your tools and connect AI assistants via MCP safely",
   },
   {
     index: "6.0",
-    name: "Integrations",
-    slug: "integrations",
-    tagline: "Connect with your entire developer tech stack",
+    name: "Org & Permissions",
+    slug: "workspace",
+    tagline: "Isolated workspaces, clear team roles, sessions, and data export",
   },
   {
     index: "7.0",
-    name: "Org & RBAC",
-    slug: "workspace",
-    tagline: "Organizations, Spaces, and Role-Based Access Control",
+    name: "CRM & CRM Agent",
+    slug: "crm",
+    tagline: "Flexible pipelines, AI sales research, and direct delivery handoff",
   },
   {
     index: "8.0",
-    name: "Relational CRM",
-    slug: "crm",
-    tagline: "Custom databases, dynamic fields, and omnichannel lead ingestion",
-  },
-  {
-    index: "9.0",
-    name: "Finance & Bookkeeping",
+    name: "Finance",
     slug: "finance",
-    tagline: "Multi-book accounting, invoices, bank reconciliation, and payroll",
+    tagline: "Invoices, cash flow, and private Books connected to your work",
   },
 ];
 
@@ -139,6 +138,7 @@ export function FeatureLayout({
   checklistItems,
   currentIndex,
   sections,
+  richSections,
   children,
 }: FeatureLayoutProps) {
   
@@ -220,8 +220,12 @@ export function FeatureLayout({
 
         </section>
 
-        {/* ── MULTI-SECTION LINEAR LAYOUT (if sections provided) OR STANDARD CAPABILITIES ── */}
-        {sections && sections.length > 0 ? (
+        {/* ── RICH COMPOSABLE FEATURE SECTIONS (if richSections provided) ── */}
+        {richSections && richSections.length > 0 ? (
+          richSections.map((richSec, idx) => (
+            <RichFeatureSectionRenderer key={idx} section={richSec} />
+          ))
+        ) : sections && sections.length > 0 ? (
           sections.map((sec, secIdx) => (
             <section
               key={secIdx}
@@ -477,6 +481,7 @@ export function FeatureLayout({
         {children}
 
         {/* ── SECTION 3: CHECKLIST ── */}
+        {(checklistTitle || checklistItems.length > 0) && (
         <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left border-t border-zinc-200/50 dark:border-white/[0.05]">
           <div className="w-full lg:w-1/3 shrink-0 flex flex-col gap-6">
             <h2 className="font-sans text-[clamp(2rem,4vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
@@ -514,6 +519,7 @@ export function FeatureLayout({
             ))}
           </div>
         </section>
+        )}
 
         {/* ── SECTION 4: BOTTOM FEATURE NAVIGATION GRID ── */}
         <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 border-t border-zinc-200/50 dark:border-white/[0.05]">

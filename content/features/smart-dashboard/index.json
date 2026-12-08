@@ -1,145 +1,125 @@
 {
   "title": "smart-dashboard",
   "eyebrowIndex": "1.0",
-  "eyebrowText": "Smart Dashboard",
-  "heroTitle": "Start your day with total clarity.",
-  "subHeroTitle": "Run your entire workspace from a single screen.",
-  "subHeroDesc": "Open KeilHQ, and your whole day is already triaged. Front and center is an AI co-pilot that turns conversation into executed work. Right beneath it is your daily status-what to focus on right now, what’s blocked, and who needs an answer.",
+  "eyebrowText": "Smart Dashboard & AI",
+  "heroTitle": "Your daily command center.",
+  "subHeroTitle": "One calm home screen where your live work and AI sit together.",
+  "subHeroDesc": "The KeilHQ Dashboard & AI page is your daily command center—one calm home screen where you see what needs your attention today and get work done just by asking. Instead of spending the first 30 minutes of your morning checking five different apps to piece together what's happening, you open one screen where your live work and your AI assistant sit together.",
   "subHeroLink": "https://app.keilhq.in/login",
-  "subHeroLinkText": "Try Smart Dashboard →",
-  "secondaryCtaText": "Watch 2-min demo",
-  "secondaryCtaLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try Smart Dashboard",
+  "secondaryCtaText": "See what's included",
+  "secondaryCtaLink": "#what-it-is",
   "lightImage": "/mockups/dashboard/dashboard-snapshot-light.png",
   "darkImage": "/mockups/dashboard/dashboard-snapshot-dark.png",
-  "sections": [
+  "richSections": [
     {
-      "title": "Your workday, organized before you open a single tab",
-      "desc": "Stop spending your first hour figuring out what to do. KeilHQ surfaces what actually matters the moment you log in.",
-      "lightImage": "/mockups/dashboard/dashboard-snapshot-light.png",
-      "darkImage": "/mockups/dashboard/dashboard-snapshot-dark.png",
-      "tags": [
-        { "index": "1.1", "name": "Current Focus" },
-        { "index": "1.2", "name": "Live Blockers" },
-        { "index": "1.3", "name": "Quick Capture" }
-      ],
-      "gridItems": [
+      "variant": "bento",
+      "title": "How teams actually use it.",
+      "description": "Founders, leads, and makers open one screen to see what's urgent, ask real questions across their business, and turn conversations into executed work.",
+      "cards": [
         {
-          "index": "1.1",
-          "title": "Know your next move",
-          "desc": "See the single most important task to tackle right now, aligned around your calendar's deep work blocks. No scrolling through 50-item backlogs.",
-          "iconName": "Focus"
+          "id": "morning-clarity",
+          "colSpan": 2,
+          "title": "Start the morning with clarity, not tab-hopping",
+          "description": "Founders, leads, and makers see what's blocked, who's waiting on a reply, and what's due next—all in one view.",
+          "badge": "Focus · Blockers · Replies · Due next",
+          "visualKey": "morning-clarity"
         },
         {
-          "index": "1.2",
-          "title": "Spot problems before they become fires",
-          "desc": "Bottlenecks flag automatically. Red shows tasks stuck waiting on a review or dependency, blue highlights messages waiting on your reply, and green means clear runways.",
-          "iconName": "AlertTriangle"
+          "id": "ask-questions",
+          "colSpan": 1,
+          "title": "Ask real questions across your business",
+          "description": "Instead of hunting through folders or asking someone for a status update, you can ask things like \"What's blocking this week's release?\", \"Catch me up on yesterday's client call\", or \"Which retainers have an overdue invoice and a call this week?\"",
+          "visualKey": "prompt-questions"
         },
         {
-          "index": "1.3",
-          "title": "Capture ideas at the speed of thought",
-          "desc": "Caught a thought on a call or between meetings? Tap one shortcut to log a task, drop a note, or ping your co-pilot. It auto-tags the project and files it away.",
-          "iconName": "Zap"
+          "id": "one-prompt-execution",
+          "colSpan": 3,
+          "title": "Turn conversations into action",
+          "description": "Draft a plan, create or schedule tasks, update a deal, or pull context from past docs and meetings—right from the same prompt.",
+          "badge": "Prompt → Executed work",
+          "visualKey": "conversation-action"
         }
       ]
     },
     {
-      "eyebrowIndex": "AI Co-pilot+",
-      "title": "Turn conversation into finished work",
-      "desc": "Most AI tools just output text in a blank chat window. KeilHQ’s co-pilot has hands and keys to your database-it creates tasks, schedules events, and updates records.",
-      "isImageLeft": true,
-      "lightImage": "/mockups/dashboard/ai-websearch-light.png",
-      "darkImage": "/mockups/dashboard/ai-websearch-dark.png",
-      "tags": [
-        { "index": "1.4", "name": "Natural Language to Live Tasks" },
-        { "index": "1.5", "name": "Conflict-Free Scheduling" },
-        { "index": "1.6", "name": "Living Docs & Wikis" },
-        { "index": "1.7", "name": "One-Click Approvals" }
-      ],
-      "gridItems": [
+      "variant": "visual-grid",
+      "eyebrow": "Why you can trust it",
+      "title": "An AI you can actually trust with your work",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
         {
-          "index": "1.4",
-          "title": "Manage sprints by just talking",
-          "desc": "Type \"Assign the auth bug to Alex, set priority to urgent, and make it due Friday.\" The issue is created on your board, linked to the sprint, and assigned in seconds.",
-          "iconName": "CheckSquare"
+          "id": "grounded-work",
+          "tone": "slate",
+          "title": "Grounded in your real work, not guesswork",
+          "description": "Unlike a standalone AI chat where you have to paste context every time, KeilHQ's AI reads from your actual tasks, docs, CRM, meetings, and finances inside your workspace.",
+          "visualKey": "trust-grounded",
+          "linkLabel": "See integrations",
+          "linkHref": "/features/integrations"
         },
         {
-          "index": "1.5",
-          "title": "Put your calendar on autopilot",
-          "desc": "Type \"Schedule 30 mins with Maya tomorrow afternoon.\" The AI compares both calendars, resolves conflicts, and blocks the slot with a meeting link.",
-          "iconName": "Calendar"
+          "id": "respects-permissions",
+          "tone": "neutral",
+          "title": "It respects your permissions",
+          "description": "The AI only sees and acts on what you already have access to in your workspace—nothing leaks across private teams or restricted books.",
+          "visualKey": "trust-permissions",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
         },
         {
-          "index": "1.6",
-          "title": "From rough thoughts to structured specs",
-          "desc": "Turn bullet points or meeting recordings into clean, formatted docs in one prompt. Specs stay permanently connected to their related tasks and sprints.",
-          "iconName": "FileText"
-        },
-        {
-          "index": "1.7",
-          "title": "Stay in control with human-in-the-loop",
-          "desc": "The AI never touches critical data blind. For calendar bookings, external messages, or bulk task edits, it shows a clean proposal card. You review, click Approve, and it executes.",
-          "iconName": "ShieldCheck"
+          "id": "you-stay-in-control",
+          "tone": "sand",
+          "title": "You stay in control",
+          "description": "When the AI proposes bigger changes—like rearranging your schedule, creating tasks from a meeting, or sending something out—it asks for your confirmation first.",
+          "visualKey": "trust-control",
+          "linkLabel": "Task automation",
+          "linkHref": "/features/task-management"
         }
       ]
     },
     {
-      "eyebrowIndex": "Multi-Agent Engine+",
-      "title": "A dedicated team of agents, working in parallel",
-      "desc": "Under the hood, a master Supervisor AI coordinates specialized agents to handle deep work across your company's data.",
-      "isImageRight": true,
-      "lightImage": "/mockups/dashboard/ai-chat-light.png",
-      "darkImage": "/mockups/dashboard/ai-chat-dark.png",
-      "tags": [
-        { "index": "1.8", "name": "Master Supervisor" },
-        { "index": "1.9", "name": "Unified MCP Tools & Skills" },
-        { "index": "1.10", "name": "Smart Multi-Model Routing" },
-        { "index": "1.11", "name": "Grounded in Business Truth" },
-        { "index": "1.12", "name": "Transparent Work & Permanent Memory" }
-      ],
-      "gridItems": [
+      "variant": "tabbed-stage",
+      "title": "Nothing important happens behind your back.",
+      "description": "Whenever KeilHQ proposes a meaningful change—rearranging your calendar, creating tasks from a call, updating a deal, or sending an external reply—it shows you the exact plan for one-click approval.",
+      "linkLabel": "See how Task Management connects",
+      "linkHref": "/features/task-management",
+      "tabs": [
         {
-          "index": "1.8",
-          "title": "Break big goals into parallel execution",
-          "desc": "Give the AI an ambitious goal like \"Prepare the quarterly review.\" It breaks the objective down, pulls meeting transcripts, checks task progress, and drafts the briefing.",
-          "iconName": "Brain"
+          "id": "schedule",
+          "label": "Schedule changes",
+          "visualKey": "stage-schedule",
+          "footerTitle": "Rearrange your day without calendar collisions.",
+          "footerDescription": "KeilHQ compares team availability, protects your deep-work blocks, and asks you to approve the new time slots before moving any event."
         },
         {
-          "index": "1.9",
-          "title": "All your tools connected in one room",
-          "desc": "No tab switching. KeilHQ unifies your Google Calendar, GitHub PRs, CRM deals, and internal docs through Model Context Protocol (MCP) integrations.",
-          "iconName": "Boxes"
+          "id": "meeting-tasks",
+          "label": "Meeting → Tasks",
+          "visualKey": "stage-meeting-tasks",
+          "footerTitle": "Turn yesterday's call into assigned tasks.",
+          "footerDescription": "Action items extracted from meeting transcripts arrive as a clean proposal with owners, priorities, and due dates ready for your confirmation."
         },
         {
-          "index": "1.10",
-          "title": "Faster answers, higher limits, zero downtime",
-          "desc": "KeilHQ routes every request to the best model for the job-fast models for quick sorting, deep reasoning models for complex planning. If one provider slows down, the system fails over automatically so your team is never rate-limited.",
-          "iconName": "Zap"
+          "id": "deal-updates",
+          "label": "Deal updates",
+          "visualKey": "stage-deal-update",
+          "footerTitle": "Keep CRM and finances aligned automatically.",
+          "footerDescription": "Surface overdue retainers alongside upcoming calls and confirm deal stage updates without switching between spreadsheets and CRM tabs."
         },
         {
-          "index": "1.11",
-          "title": "Zero AI hallucinations",
-          "desc": "Consumer chatbots make things up because they don't know your company. KeilHQ works exclusively with your live workspace data-tasks, docs, client calls, and tickets. Every answer is real and verifiable.",
-          "iconName": "CheckCircle"
-        },
-        {
-          "index": "1.12",
-          "title": "Watch the reasoning unfold",
-          "desc": "See the exact tools and steps your agents take as they work. KeilHQ remembers past decisions, project context, and team preferences across sessions.",
-          "iconName": "Sparkles"
+          "id": "external-replies",
+          "label": "External replies",
+          "visualKey": "stage-external-reply",
+          "footerTitle": "Draft fast, send only when you say so.",
+          "footerDescription": "AI drafts responses grounded in your latest docs and permissions, then waits for your explicit approval before anything leaves your workspace."
         }
       ]
     }
   ],
-  "capabilitiesTitle": "Six cards. One glance. Unlimited AI control.",
-  "capabilitiesDesc": "Scroll the 3D wheel picker to cycle through your top context cards or invoke the Supervisor AI assistant to automate tasks, events, docs, and research.",
+  "capabilitiesTitle": "",
+  "capabilitiesDesc": "",
   "capabilitiesGrid": [],
-  "checklistTitle": "Built for clarity. Ready today.",
+  "checklistTitle": "",
   "checklistDesc": "",
-  "checklistItems": [
-    "One-screen morning triage: Focus, blockers, and calendar queue in 3 seconds.",
-    "AI with real hands: Creates tasks, books meetings, and writes specs in plain English.",
-    "Multi-model reliability: Automatic routing across top models for speed, uptime, and high limits.",
-    "100% grounded in your data: No generic AI slop. Only real company work."
-  ]
+  "checklistItems": []
 }

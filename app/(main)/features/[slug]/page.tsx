@@ -8,28 +8,26 @@ import { WAITLIST_URL } from "@/lib/waitlist";
 
 /* ── Fallback hero titles ── */
 const FALLBACK_TITLES: Record<string, string> = {
-  "smart-dashboard":      "Start your day with total clarity.",
-  "task-management":      "Tasks that enforce their own dependencies",
-  "docs-notes":           "Collaborative docs wired to your project",
-  "team-chat":            "Real-time chat inside your workspace",
-  "meeting-recorder":     "Meetings captured, transcribed, and acted on",
-  "integrations":         "Every tool you love, finally in sync",
-  "workspace":            "One workspace for the whole team",
-  "crm":                  "Relational CRM and omnichannel deal intelligence",
-  "finance":              "Complete financial control and multi-book accounting",
+  "smart-dashboard":      "Your daily command center.",
+  "task-management":      "Projects where work and context stay together.",
+  "docs-notes":           "Docs, files, forms, and meeting memory—all in one place.",
+  "team-chat":            "Conversations and alerts that stay connected to your work.",
+  "integrations":         "Connected to the tools you already use—and ready for what's next.",
+  "workspace":            "Enterprise-grade control, without the enterprise complexity.",
+  "crm":                  "A flexible CRM with a built-in AI sales partner.",
+  "finance":              "Invoices, cash flow, and ledgers—connected to your work.",
 };
 
 /* ── Descriptive SEO titles (template: "%s | KeilHQ") ── */
 const SEO_TITLES: Record<string, string> = {
-  "smart-dashboard":  "Smart Dashboard, Start Your Day with Total Clarity",
-  "task-management":  "Task Management, Clarity Engine for Teams",
-  "docs-notes":       "Docs & Notes, Block-Based Collaboration",
-  "team-chat":        "Team Chat, Real-Time Workspace Messaging",
-  "meeting-recorder": "Meeting Recorder, AI Transcription & Notes",
-  "integrations":     "Integrations, Every Tool in Sync",
-  "workspace":        "Workspace, Role-Based Access & Permissions",
-  "crm":              "CRM, Relational Deal Intelligence",
-  "finance":          "Finance & Bookkeeping, Full Financial Control",
+  "smart-dashboard":  "Smart Dashboard & AI, Your Daily Command Center",
+  "task-management":  "Project Management, Work & Context Together",
+  "docs-notes":       "Motion, Shared Knowledge & File Hub",
+  "team-chat":        "Chats & Notifications, Workspace Messaging & Smart Alerts",
+  "integrations":     "Integrations & MCP Connectors, Connected Stack & AI Tools",
+  "workspace":        "Organisations, Permissions & Settings, Full Control",
+  "crm":              "CRM & CRM Agent, Flexible Pipelines & AI Sales Partner",
+  "finance":          "Finance, Invoices, Cash Flow & Private Books",
 };
 
 /* ── Feature index map (for bottom nav in FeatureLayout) ── */
@@ -38,11 +36,10 @@ const FEATURE_INDEX: Record<string, number> = {
   "task-management":      1,
   "docs-notes":           2,
   "team-chat":            3,
-  "meeting-recorder":     4,
-  "integrations":         5,
-  "workspace":            6,
-  "crm":                  7,
-  "finance":              8,
+  "integrations":         4,
+  "workspace":            5,
+  "crm":                  6,
+  "finance":              7,
 };
 
 export async function generateStaticParams() {
@@ -185,14 +182,13 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
               name: "KeilHQ Feature Pages",
               itemListElement: [
                 { "@type": "ListItem", position: 1, name: "Smart Dashboard", url: "https://keilhq.in/features/smart-dashboard" },
-                { "@type": "ListItem", position: 2, name: "Task Management - Clarity Engine", url: "https://keilhq.in/features/task-management" },
-                { "@type": "ListItem", position: 3, name: "Docs & Notes - Motion Editor", url: "https://keilhq.in/features/docs-notes" },
-                { "@type": "ListItem", position: 4, name: "Team Chat", url: "https://keilhq.in/features/team-chat" },
-                { "@type": "ListItem", position: 5, name: "Meeting Recorder - AI Transcription", url: "https://keilhq.in/features/meeting-recorder" },
-                { "@type": "ListItem", position: 6, name: "Integrations", url: "https://keilhq.in/features/integrations" },
-                { "@type": "ListItem", position: 7, name: "Workspace & Permissions", url: "https://keilhq.in/features/workspace" },
-                { "@type": "ListItem", position: 8, name: "CRM - Relational Deal Intelligence", url: "https://keilhq.in/features/crm" },
-                { "@type": "ListItem", position: 9, name: "Finance & Bookkeeping", url: "https://keilhq.in/features/finance" },
+                { "@type": "ListItem", position: 2, name: "Project Management", url: "https://keilhq.in/features/task-management" },
+                { "@type": "ListItem", position: 3, name: "Motion", url: "https://keilhq.in/features/docs-notes" },
+                { "@type": "ListItem", position: 4, name: "Chats & Notifications", url: "https://keilhq.in/features/team-chat" },
+                { "@type": "ListItem", position: 5, name: "Integrations & MCP Connectors", url: "https://keilhq.in/features/integrations" },
+                { "@type": "ListItem", position: 6, name: "Organisations, Permissions & Settings", url: "https://keilhq.in/features/workspace" },
+                { "@type": "ListItem", position: 7, name: "CRM & CRM Agent", url: "https://keilhq.in/features/crm" },
+                { "@type": "ListItem", position: 8, name: "Finance", url: "https://keilhq.in/features/finance" },
               ],
             },
           }),
@@ -217,6 +213,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         checklistItems={checklistItems}
         currentIndex={FEATURE_INDEX[slug] ?? 0}
         sections={(feature as any).sections || undefined}
+        richSections={(feature as any).richSections || undefined}
       />
     </>
   );
