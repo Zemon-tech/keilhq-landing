@@ -6,11 +6,13 @@ import Link from "next/link";
 import Image from "next/image";
 import { WAITLIST_URL, APP_URL } from "@/lib/waitlist";
 import { trackStartFreeClick } from "@/lib/analytics";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Menu,
   X,
   ArrowRight,
   ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { featureNavColumns } from "@/lib/feature-nav";
 
@@ -26,6 +28,59 @@ interface NavbarClientProps {
 }
 
 type MenuKey = "features" | "resources";
+
+interface NavMenuItem {
+  readonly label: string;
+  readonly desc?: string;
+  readonly href: string;
+}
+
+interface ResourceColumn {
+  readonly id: string;
+  readonly title: string;
+  readonly items: readonly NavMenuItem[];
+}
+
+const RESOURCES_COLUMNS: readonly ResourceColumn[] = [
+  {
+    id: "build",
+    title: "Build",
+    items: [
+      { label: "Use Cases", href: "/features" },
+      { label: "SDK + MCP", href: "/features/integrations" },
+    ],
+  },
+  {
+    id: "learn",
+    title: "Learn",
+    items: [
+      { label: "Case Studies", href: "/now?tab=blogs" },
+      { label: "Academy", href: "/support" },
+    ],
+  },
+  {
+    id: "company",
+    title: "Company",
+    items: [
+      { label: "Legal", href: "/privacy" },
+      { label: "Manifesto", href: "/about" },
+      { label: "About", href: "/about" },
+    ],
+  },
+  {
+    id: "scale",
+    title: "Scale",
+    items: [
+      { label: "Enterprise", href: "/features/workspace" },
+    ],
+  },
+] as const;
+
+const MOBILE_TOP_LINKS: readonly { readonly label: string; readonly href: string }[] = [
+  { label: "Now", href: "/now" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "About", href: "/about" },
+] as const;
 
 function BrandMark({
   logo,
@@ -64,25 +119,6 @@ function BrandMark({
     </>
   );
 }
-
-const RESOURCES_AUDIENCES = [
-  { label: "Teams & Agencies", href: "/features/smart-dashboard" },
-  { label: "Product & Engineering", href: "/features/task-management" },
-  { label: "Client Operations", href: "/features/crm" },
-  { label: "Finance & Ops", href: "/features/finance" },
-] as const;
-
-const RESOURCES_DISCOVER = [
-  { label: "What's New", href: "/now" },
-  { label: "Platform Features", href: "/features" },
-  { label: "Pricing", href: "/pricing" },
-  { label: "Integrations", href: "/features/integrations" },
-] as const;
-
-const RESOURCES_COMPANY = [
-  { label: "About KeilHQ", href: "/about" },
-  { label: "Brand & Assets", href: "/brand" },
-] as const;
 
 function hasActiveSessionCookie(): boolean {
   if (typeof document === "undefined") return false;
@@ -132,7 +168,7 @@ function hasAlwaysOpenOrDismissed(): boolean {
 
 export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
   const mounted = useSyncExternalStore(
-    () => () => { },
+    () => () => {},
     () => true,
     () => false
   );
@@ -142,6 +178,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
   const [isTooltipDismissed, setIsTooltipDismissed] = useState(false);
   const [activeMenu, setActiveMenu] = useState<MenuKey | null>(null);
   const closeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const isLoggedIn = mounted && hasActiveSessionCookie();
   const showAlwaysOpenTooltip =
@@ -235,10 +272,13 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
   const logo = siteSettings?.logo || "/keilhq.svg";
   const isMenuOpen = activeMenu !== null;
 
+  const mobileCategoryTitle =
+    mobileActiveCategory === "features" ? "Features" : "Resources";
+
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-50 bg-background"
+        className="fixed top-0 left-0 right-0 z-[70] bg-background border-b border-transparent transition-colors duration-150"
         onMouseLeave={handleMouseLeaveMenu}
       >
         <div className="relative max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
@@ -247,20 +287,33 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
             aria-label="Primary navigation"
             className="hidden md:grid grid-cols-[1fr_auto_1fr] items-center h-16"
           >
-            {/* Left Navigation Links */}
+            {/* Left Navigation Triggers */}
             <div className="flex items-center gap-1 justify-self-start -ml-3">
-              <button
-                type="button"
-                onMouseEnter={() => handleMouseEnterMenu("features")}
-                onClick={() => setActiveMenu(activeMenu === "features" ? null : "features")}
-                aria-expanded={activeMenu === "features"}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${activeMenu === "features"
-                  ? "bg-muted text-foreground"
-                  : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
-                  }`}
-              >
-                <span>Features</span>
-              </button>
+              {(
+                [
+                  { id: "features", label: "Features" },
+                  { id: "resources", label: "Resources" },
+                ] as const
+              ).map((trigger) => {
+                const isActive = activeMenu === trigger.id;
+                return (
+                  <button
+                    key={trigger.id}
+                    type="button"
+                    onMouseEnter={() => handleMouseEnterMenu(trigger.id)}
+                    onClick={() => setActiveMenu(isActive ? null : trigger.id)}
+                    aria-expanded={isActive}
+                    aria-haspopup="true"
+                    className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 active:scale-[0.97] cursor-pointer motion-reduce:transition-none ${
+                      isActive
+                        ? "bg-muted text-foreground"
+                        : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
+                    }`}
+                  >
+                    <span>{trigger.label}</span>
+                  </button>
+                );
+              })}
 
               <Link
                 href="/now"
@@ -270,19 +323,6 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
               >
                 Now
               </Link>
-
-              <button
-                type="button"
-                onMouseEnter={() => handleMouseEnterMenu("resources")}
-                onClick={() => setActiveMenu(activeMenu === "resources" ? null : "resources")}
-                aria-expanded={activeMenu === "resources"}
-                className={`inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[13.5px] font-medium transition-colors duration-150 cursor-pointer ${activeMenu === "resources"
-                  ? "bg-muted text-foreground"
-                  : "text-foreground/85 hover:text-foreground hover:bg-muted/60"
-                  }`}
-              >
-                <span>Resources</span>
-              </button>
             </div>
 
             {/* Centered Brand Logo */}
@@ -318,19 +358,20 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                       href: cta.href,
                     })
                   }
-                  className={`ml-1 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] whitespace-nowrap ${isScrolled
-                    ? "bg-primary text-primary-foreground hover:opacity-90"
-                    : "bg-muted hover:bg-muted/80 text-foreground"
-                    }`}
+                  className={`ml-1 inline-flex items-center justify-center px-4 py-1.5 rounded-full text-[13.5px] font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] whitespace-nowrap motion-reduce:transition-none ${
+                    isScrolled
+                      ? "bg-primary text-primary-foreground hover:opacity-90"
+                      : "bg-muted hover:bg-muted/80 text-foreground"
+                  }`}
                 >
                   {cta.label}
                 </a>
 
-                {isLoggedIn && showAlwaysOpenTooltip && (
+                {isLoggedIn && showAlwaysOpenTooltip ? (
                   <div
                     role="dialog"
                     aria-label="Always open KeilHQ"
-                    className="absolute right-0 top-[calc(100%+10px)] w-[240px] rounded-xl border border-border bg-background p-4 shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-95 duration-150 text-left z-50"
+                    className="absolute right-0 top-[calc(100%+10px)] w-[240px] rounded-xl border border-border bg-background p-4 animate-in fade-in zoom-in-[0.97] duration-150 motion-reduce:animate-none text-left z-50"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-[13px] text-muted-foreground leading-snug">
@@ -355,7 +396,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                       <ArrowRight className="size-3.5" />
                     </button>
                   </div>
-                )}
+                ) : null}
               </div>
             </div>
           </nav>
@@ -384,36 +425,44 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                     href: cta.href,
                   })
                 }
-                className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] ${isScrolled
-                  ? "bg-primary text-primary-foreground hover:opacity-90"
-                  : "bg-muted hover:bg-muted/80 text-foreground"
-                  }`}
+                className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] motion-reduce:transition-none ${
+                  isScrolled
+                    ? "bg-primary text-primary-foreground hover:opacity-90"
+                    : "bg-muted hover:bg-muted/80 text-foreground"
+                }`}
               >
                 {cta.label}
               </a>
 
               <button
                 type="button"
-                onClick={() => setIsMobileMenuOpen(true)}
+                onClick={() => {
+                  if (isMobileMenuOpen) {
+                    closeMenu();
+                  } else {
+                    setIsMobileMenuOpen(true);
+                  }
+                }}
                 className="p-1.5 text-foreground hover:text-muted-foreground transition-colors cursor-pointer rounded-md active:scale-[0.95]"
-                aria-label="Open Navigation Menu"
+                aria-label={isMobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
+                aria-expanded={isMobileMenuOpen}
               >
-                <Menu className="size-5" />
+                {isMobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
               </button>
             </div>
           </nav>
 
           {/* ── FLOATING MEGAMENU POPOVER (Desktop) ── */}
-          {isMenuOpen && (
+          {isMenuOpen ? (
             <div
               onMouseEnter={handleCancelClose}
               style={{
                 transformOrigin: "top left",
                 transitionTimingFunction: "cubic-bezier(0.23, 1, 0.32, 1)",
               }}
-              className="hidden md:block absolute left-6 sm:left-8 lg:left-12 top-[calc(100%-2px)] w-[min(780px,calc(100vw-4rem))] rounded-xl border border-border bg-background shadow-[0_12px_32px_rgba(0,0,0,0.08)] dark:shadow-[0_16px_40px_rgba(0,0,0,0.45)] animate-in fade-in zoom-in-[0.97] duration-150"
+              className="hidden md:block absolute left-6 sm:left-8 lg:left-12 top-[calc(100%-2px)] w-[min(780px,calc(100vw-4rem))] rounded-xl border border-border bg-background animate-in fade-in zoom-in-[0.97] duration-150 motion-reduce:animate-none"
             >
-              {activeMenu === "features" && (
+              {activeMenu === "features" ? (
                 <div className="p-7">
                   <div className="grid grid-cols-3 gap-8 text-left">
                     {featureNavColumns.map((col) => (
@@ -421,7 +470,7 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                         <span className="text-[12px] font-medium text-muted-foreground mb-3">
                           {col.title}
                         </span>
-                        <div className="flex flex-col gap-2">
+                        <div className="flex flex-col gap-1">
                           {col.items.map((item) => (
                             <Link
                               key={item.id}
@@ -437,248 +486,267 @@ export function NavbarClient({ navigation, siteSettings }: NavbarClientProps) {
                     ))}
                   </div>
                 </div>
-              )}
+              ) : null}
 
-              {activeMenu === "resources" && (
+              {activeMenu === "resources" ? (
                 <div className="p-7">
-                  <div className="grid grid-cols-3 gap-8 text-left">
-                    <div className="flex flex-col">
-                      <span className="text-[12px] font-medium text-muted-foreground mb-3">
-                        KeilHQ for
-                      </span>
-                      <div className="flex flex-col gap-2">
-                        {RESOURCES_AUDIENCES.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeMenu}
-                            className="text-[13.5px] font-medium text-foreground/85 hover:text-foreground py-0.5 transition-colors duration-150"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col">
-                      <span className="text-[12px] font-medium text-muted-foreground mb-3">
-                        Discover
-                      </span>
-                      <div className="flex flex-col gap-2">
-                        {RESOURCES_DISCOVER.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeMenu}
-                            className="text-[13.5px] font-medium text-foreground/85 hover:text-foreground py-0.5 transition-colors duration-150"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col">
-                      <span className="text-[12px] font-medium text-muted-foreground mb-3">
-                        Company
-                      </span>
-                      <div className="flex flex-col gap-2">
-                        {RESOURCES_COMPANY.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeMenu}
-                            className="text-[13.5px] font-medium text-foreground/85 hover:text-foreground py-0.5 transition-colors duration-150"
-                          >
-                            {item.label}
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </header>
-
-      {/* ── MOBILE FULL-SCREEN HIERARCHICAL DRAWER ── */}
-      {mounted &&
-        isMobileMenuOpen &&
-        createPortal(
-          <div
-            data-lenis-prevent="true"
-            data-lenis-prevent-touch="true"
-            data-lenis-prevent-wheel="true"
-            className="fixed inset-0 z-[60] bg-background flex flex-col md:hidden h-[100dvh] max-h-[100dvh] overflow-hidden"
-            style={{ touchAction: "pan-y" }}
-            onTouchMove={(e) => e.stopPropagation()}
-            onWheel={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-center justify-between px-5 pt-4 pb-3 border-b border-border/60 shrink-0">
-              <Link href="/home" onClick={closeMenu} className="flex items-center gap-2">
-                <BrandMark logo={logo} siteName={siteName} size={24} />
-                <span className="text-base font-semibold tracking-tight text-foreground font-display">
-                  {siteName}
-                </span>
-              </Link>
-
-              <div className="flex items-center gap-3">
-                <a
-                  href={cta.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-primary text-primary-foreground text-xs font-medium active:scale-[0.97] transition-transform duration-150"
-                >
-                  {cta.label}
-                </a>
-                <button
-                  type="button"
-                  onClick={closeMenu}
-                  className="p-1.5 text-foreground hover:text-muted-foreground transition-colors cursor-pointer rounded-md active:scale-[0.95]"
-                  aria-label="Close menu"
-                >
-                  <X className="size-5" />
-                </button>
-              </div>
-            </div>
-
-            {mobileActiveCategory === null ? (
-              <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-3 pb-20 flex flex-col justify-between animate-in fade-in slide-in-from-left-2 duration-150 touch-pan-y">
-                <div className="flex flex-col divide-y divide-border/50">
-                  <button
-                    type="button"
-                    onClick={() => setMobileActiveCategory("features")}
-                    className="w-full flex items-center justify-between py-4 text-left font-display text-[15px] font-medium text-foreground hover:text-muted-foreground transition-colors cursor-pointer"
-                  >
-                    <span>Features</span>
-                    <ArrowRight className="size-3.5 text-muted-foreground" />
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setMobileActiveCategory("resources")}
-                    className="w-full flex items-center justify-between py-4 text-left font-display text-[15px] font-medium text-foreground hover:text-muted-foreground transition-colors cursor-pointer"
-                  >
-                    <span>Resources</span>
-                    <ArrowRight className="size-3.5 text-muted-foreground" />
-                  </button>
-
-                  {[
-                    { label: "Pricing", href: "/pricing" },
-                    { label: "Now", href: "/now" },
-                    { label: "About", href: "/about" },
-                  ].map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      onClick={closeMenu}
-                      className="w-full flex items-center justify-between py-4 text-left font-display text-[15px] font-medium text-foreground hover:text-muted-foreground transition-colors"
-                    >
-                      <span>{link.label}</span>
-                      <ArrowRight className="size-3.5 text-muted-foreground" />
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="py-6 border-t border-border/40 text-center">
-                  <p className="text-xs text-muted-foreground font-sans">
-                    Questions about KeilHQ?{" "}
-                    <a href="mailto:hello@keilhq.in" onClick={closeMenu} className="text-foreground underline font-medium">
-                      Contact us
-                    </a>
-                  </p>
-                </div>
-              </div>
-            ) : (
-              <div className="flex-1 min-h-0 flex flex-col overflow-hidden animate-in fade-in slide-in-from-right-3 duration-200">
-                <button
-                  type="button"
-                  onClick={() => setMobileActiveCategory(null)}
-                  className="flex items-center gap-2 px-5 py-3 border-b border-border/50 text-muted-foreground hover:text-foreground transition-colors bg-muted/20 cursor-pointer w-full text-left shrink-0"
-                >
-                  <ChevronLeft className="size-4 text-muted-foreground shrink-0" />
-                  <span className="text-xs font-medium text-foreground">
-                    {mobileActiveCategory === "features" ? "Features" : "Resources"}
-                  </span>
-                </button>
-
-                <div
-                  className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-5 py-4 pb-28 space-y-6 touch-pan-y"
-                  style={{ WebkitOverflowScrolling: "touch" }}
-                >
-                  {mobileActiveCategory === "features" &&
-                    featureNavColumns.map((col) => (
-                      <div key={col.id} className="flex flex-col gap-2">
-                        <span className="text-xs font-medium text-muted-foreground pb-1 border-b border-border/40">
+                  <div className="grid grid-cols-4 gap-8 text-left">
+                    {RESOURCES_COLUMNS.map((col) => (
+                      <div key={col.id} className="flex flex-col">
+                        <span className="text-[12px] font-medium text-muted-foreground mb-3">
                           {col.title}
                         </span>
                         <div className="flex flex-col gap-1">
                           {col.items.map((item) => (
                             <Link
-                              key={item.id}
+                              key={item.label}
                               href={item.href}
                               onClick={closeMenu}
-                              className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/40 transition-colors"
+                              className="text-[13.5px] font-medium text-foreground/85 hover:text-foreground py-0.5 transition-colors duration-150"
                             >
-                              <div className="flex flex-col min-w-0 pr-2">
-                                <span className="text-sm font-medium text-foreground font-display truncate">
-                                  {item.title}
-                                </span>
-                                <span className="text-xs text-muted-foreground leading-tight line-clamp-1">
-                                  {item.desc}
-                                </span>
-                              </div>
-                              <ArrowRight className="size-3.5 text-muted-foreground shrink-0" />
+                              {item.label}
                             </Link>
                           ))}
                         </div>
                       </div>
                     ))}
-
-                  {mobileActiveCategory === "resources" && (
-                    <div className="flex flex-col gap-6">
-                      <div className="flex flex-col gap-2">
-                        <span className="text-xs font-medium text-muted-foreground pb-1 border-b border-border/40">
-                          KeilHQ for
-                        </span>
-                        {RESOURCES_AUDIENCES.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeMenu}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/40 text-sm font-medium text-foreground"
-                          >
-                            <span>{item.label}</span>
-                            <ArrowRight className="size-3.5 text-muted-foreground" />
-                          </Link>
-                        ))}
-                      </div>
-                      <div className="flex flex-col gap-2">
-                        <span className="text-xs font-medium text-muted-foreground pb-1 border-b border-border/40">
-                          Company
-                        </span>
-                        {RESOURCES_COMPANY.map((item) => (
-                          <Link
-                            key={item.label}
-                            href={item.href}
-                            onClick={closeMenu}
-                            className="flex items-center justify-between p-2 rounded-lg hover:bg-muted/40 text-sm font-medium text-foreground"
-                          >
-                            <span>{item.label}</span>
-                            <ArrowRight className="size-3.5 text-muted-foreground" />
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>,
-          document.body
-        )}
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </header>
+
+      {/* ── MOBILE FULL-SCREEN HIERARCHICAL DRAWER (slides from top below identical header) ── */}
+      {mounted
+        ? createPortal(
+            <AnimatePresence>
+              {isMobileMenuOpen ? (
+                <motion.div
+                  key="mobile-drawer"
+                  data-lenis-prevent="true"
+                  data-lenis-prevent-touch="true"
+                  data-lenis-prevent-wheel="true"
+                  initial={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { transform: "translateY(-100%)", opacity: 0.96 }
+                  }
+                  animate={
+                    prefersReducedMotion
+                      ? { opacity: 1 }
+                      : { transform: "translateY(0%)", opacity: 1 }
+                  }
+                  exit={
+                    prefersReducedMotion
+                      ? { opacity: 0 }
+                      : { transform: "translateY(-100%)", opacity: 0.96 }
+                  }
+                  transition={{
+                    duration: prefersReducedMotion ? 0.15 : 0.28,
+                    ease: [0.32, 0.72, 0, 1],
+                  }}
+                  className="fixed inset-x-0 top-14 bottom-0 z-[60] bg-background flex flex-col md:hidden overflow-hidden will-change-transform"
+                  style={{ touchAction: "pan-y" }}
+                  onTouchMove={(e) => e.stopPropagation()}
+                  onWheel={(e) => e.stopPropagation()}
+                >
+                  <div className="relative flex-1 min-h-0 overflow-hidden">
+                    <AnimatePresence mode="popLayout" initial={false}>
+                      {mobileActiveCategory === null ? (
+                        <motion.div
+                          key="mobile-root"
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { transform: "translateX(-28px)", opacity: 0 }
+                          }
+                          animate={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { transform: "translateX(0px)", opacity: 1 }
+                          }
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { transform: "translateX(-28px)", opacity: 0 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion ? 0.12 : 0.22,
+                            ease: [0.32, 0.72, 0, 1],
+                          }}
+                          className="h-full overflow-y-auto overscroll-contain px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col justify-between touch-pan-y"
+                        >
+                          <div className="flex flex-col items-start gap-2.5">
+                            {(
+                              [
+                                { id: "features", label: "Features" },
+                                { id: "resources", label: "Resources" },
+                              ] as const
+                            ).map((cat) => (
+                              <button
+                                key={cat.id}
+                                type="button"
+                                onClick={() => setMobileActiveCategory(cat.id)}
+                                className="inline-flex items-center gap-2 py-1 text-left font-display text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-foreground hover:text-foreground/75 transition-colors active:scale-[0.98] cursor-pointer"
+                              >
+                                <span>{cat.label}</span>
+                                <ChevronRight className="size-4 text-muted-foreground mt-0.5" />
+                              </button>
+                            ))}
+
+                            {MOBILE_TOP_LINKS.map((link) => (
+                              <Link
+                                key={link.href}
+                                href={link.href}
+                                onClick={closeMenu}
+                                className="py-1 text-left font-display text-[26px] font-semibold tracking-[-0.02em] leading-[1.25] text-foreground hover:text-foreground/75 transition-colors active:scale-[0.98]"
+                              >
+                                {link.label}
+                              </Link>
+                            ))}
+                          </div>
+
+                          <div className="flex flex-col gap-2.5 pt-8">
+                            <a
+                              href={cta.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => {
+                                trackStartFreeClick({
+                                  location: "navbar_mobile_drawer",
+                                  label: cta.label,
+                                  href: cta.href,
+                                });
+                                closeMenu();
+                              }}
+                              className="w-full inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground py-3 text-[15px] font-medium hover:opacity-90 transition-opacity active:scale-[0.98]"
+                            >
+                              {cta.label}
+                            </a>
+                            <a
+                              href="mailto:hello@keilhq.in"
+                              onClick={closeMenu}
+                              className="w-full inline-flex items-center justify-center rounded-full bg-muted text-foreground py-3 text-[15px] font-medium hover:bg-muted/80 transition-colors active:scale-[0.98]"
+                            >
+                              Contact us
+                            </a>
+                          </div>
+                        </motion.div>
+                      ) : (
+                        <motion.div
+                          key={`mobile-sub-${mobileActiveCategory}`}
+                          initial={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { transform: "translateX(100%)", opacity: 0.9 }
+                          }
+                          animate={
+                            prefersReducedMotion
+                              ? { opacity: 1 }
+                              : { transform: "translateX(0%)", opacity: 1 }
+                          }
+                          exit={
+                            prefersReducedMotion
+                              ? { opacity: 0 }
+                              : { transform: "translateX(100%)", opacity: 0.9 }
+                          }
+                          transition={{
+                            duration: prefersReducedMotion ? 0.12 : 0.24,
+                            ease: [0.32, 0.72, 0, 1],
+                          }}
+                          className="h-full overflow-y-auto overscroll-contain px-6 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] flex flex-col justify-between bg-background touch-pan-y will-change-transform"
+                          style={{ WebkitOverflowScrolling: "touch" }}
+                        >
+                          <div className="flex flex-col items-start">
+                            <button
+                              type="button"
+                              onClick={() => setMobileActiveCategory(null)}
+                              className="inline-flex items-center gap-1.5 pb-4 text-[13.5px] font-medium text-muted-foreground hover:text-foreground transition-colors active:scale-[0.98] cursor-pointer"
+                            >
+                              <ChevronLeft className="size-4 shrink-0" />
+                              <span>{mobileCategoryTitle}</span>
+                            </button>
+
+                            <div className="w-full flex flex-col gap-6">
+                              {mobileActiveCategory === "features"
+                                ? featureNavColumns.map((col) => (
+                                    <div key={col.id} className="flex flex-col items-start gap-1.5">
+                                      <span className="text-[12px] font-medium text-muted-foreground mb-0.5">
+                                        {col.title}
+                                      </span>
+                                      {col.items.map((item) => (
+                                        <Link
+                                          key={item.id}
+                                          href={item.href}
+                                          onClick={closeMenu}
+                                          className="py-0.5 text-left font-display text-[24px] font-semibold tracking-[-0.02em] leading-[1.25] text-foreground hover:text-foreground/75 transition-colors active:scale-[0.98]"
+                                        >
+                                          {item.title}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  ))
+                                : null}
+
+                              {mobileActiveCategory === "resources"
+                                ? RESOURCES_COLUMNS.map((col) => (
+                                    <div key={col.id} className="flex flex-col items-start gap-1.5">
+                                      <span className="text-[12px] font-medium text-muted-foreground mb-0.5">
+                                        {col.title}
+                                      </span>
+                                      {col.items.map((item) => (
+                                        <Link
+                                          key={item.label}
+                                          href={item.href}
+                                          onClick={closeMenu}
+                                          className="py-0.5 text-left font-display text-[24px] font-semibold tracking-[-0.02em] leading-[1.25] text-foreground hover:text-foreground/75 transition-colors active:scale-[0.98]"
+                                        >
+                                          {item.label}
+                                        </Link>
+                                      ))}
+                                    </div>
+                                  ))
+                                : null}
+                            </div>
+                          </div>
+
+                          <div className="flex flex-col gap-2.5 pt-8">
+                            <a
+                              href={cta.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => {
+                                trackStartFreeClick({
+                                  location: "navbar_mobile_drawer",
+                                  label: cta.label,
+                                  href: cta.href,
+                                });
+                                closeMenu();
+                              }}
+                              className="w-full inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground py-3 text-[15px] font-medium hover:opacity-90 transition-opacity active:scale-[0.98]"
+                            >
+                              {cta.label}
+                            </a>
+                            <a
+                              href="mailto:hello@keilhq.in"
+                              onClick={closeMenu}
+                              className="w-full inline-flex items-center justify-center rounded-full bg-muted text-foreground py-3 text-[15px] font-medium hover:bg-muted/80 transition-colors active:scale-[0.98]"
+                            >
+                              Contact us
+                            </a>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
+              ) : null}
+            </AnimatePresence>,
+            document.body
+          )
+        : null}
     </>
   );
 }

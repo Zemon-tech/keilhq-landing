@@ -104,7 +104,7 @@ export default async function NowPage({
   return (
     <>
       <CollectionPageJsonLd />
-      <NowClient items={items} initialTab={initialTab} />
+      <NowClient key={initialTab} items={items} initialTab={initialTab} />
     </>
   );
 }

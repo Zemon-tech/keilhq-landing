@@ -1,0 +1,121 @@
+{
+  "title": "ai-intelligence",
+  "eyebrowIndex": "2.0",
+  "eyebrowText": "AI and Intelligence",
+  "heroTitle": "An autonomous AI layer grounded in your live workspace.",
+  "subHeroTitle": "Seven specialist agents, one hybrid context engine, zero copy-pasting.",
+  "subHeroDesc": "KeilHQ AI is not a generic chatbot bolted onto a sidebar. Powered by Mastra and a real-time pgvector + BM25 context engine, it reads your tasks, docs, CRM, meetings, emails, and finances, and takes action with your approval.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try KeilHQ AI",
+  "secondaryCtaText": "See how it works",
+  "secondaryCtaLink": "#what-it-is",
+  "lightImage": "/mockups/dashboard/dashboard-snapshot-light.png",
+  "darkImage": "/mockups/dashboard/dashboard-snapshot-dark.png",
+  "richSections": [
+    {
+      "variant": "bento",
+      "title": "Intelligence that actually knows your work.",
+      "description": "From morning planning to meeting-to-task extraction and CRM research, KeilHQ coordinates specialized agents across your entire workspace.",
+      "cards": [
+        {
+          "id": "hybrid-context-engine",
+          "colSpan": 2,
+          "title": "Hybrid Context Engine (pgvector + BM25)",
+          "description": "Every prompt is grounded in your live PostgreSQL workspace graph using semantic vector search and exact keyword matching, so the AI always has the right project, deal, or document context.",
+          "badge": "Real-time RRF search · Zero prompt-stuffing",
+          "visualKey": "morning-clarity"
+        },
+        {
+          "id": "seven-specialist-agents",
+          "colSpan": 1,
+          "title": "7 Specialist Agents",
+          "description": "A central supervisor routes work to dedicated specialists for Tasks, CRM, Finance, Meetings, Motion Docs, Mailbox, and Research.",
+          "visualKey": "prompt-questions"
+        },
+        {
+          "id": "generative-ui-cards",
+          "colSpan": 1,
+          "title": "Generative UI & Memory",
+          "description": "Responses render as interactive cards you can edit directly, while past conversations and workspace memory persist across sessions.",
+          "visualKey": "dashboard-saved-threads"
+        },
+        {
+          "id": "human-in-the-loop",
+          "colSpan": 2,
+          "title": "Approval-gated execution",
+          "description": "Agents can draft emails, reschedule sprints, and update CRM pipelines, while pausing for your explicit confirmation before any destructive or external write.",
+          "badge": "RBAC-scoped · Explicit approval cards",
+          "visualKey": "stay-in-control"
+        }
+      ]
+    },
+    {
+      "variant": "visual-grid",
+      "title": "Built for trust, speed, and full workspace governance",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
+        {
+          "id": "grounded-context",
+          "tone": "slate",
+          "title": "Grounded in workspace truth",
+          "description": "Reads directly from your spaces, meeting transcripts, file OCR, and ledgers instead of guessing.",
+          "visualKey": "trust-grounded",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
+        },
+        {
+          "id": "rbac-respected",
+          "tone": "neutral",
+          "title": "Respects every permission",
+          "description": "Agents inherit your exact RBAC role, so private books, restricted spaces, and client portals stay isolated.",
+          "visualKey": "trust-permissions",
+          "linkLabel": "Org & RBAC",
+          "linkHref": "/features/workspace"
+        },
+        {
+          "id": "mcp-ready",
+          "tone": "sand",
+          "title": "Connected via MCP",
+          "description": "Extend intelligence to external tools and AI IDEs using the KeilHQ MCP server and org connectors.",
+          "visualKey": "trust-control",
+          "linkLabel": "MCP & Integrations",
+          "linkHref": "/features/integrations"
+        }
+      ]
+    }
+  ],
+  "capabilitiesTitle": "Everything inside AI and Intelligence",
+  "capabilitiesDesc": "Deeply integrated across every module in KeilHQ.",
+  "capabilitiesGrid": [
+    {
+      "iconName": "Brain",
+      "title": "Mastra Supervisor",
+      "desc": "Orchestrates multi-step plans across tasks, docs, CRM, and finance in one turn."
+    },
+    {
+      "iconName": "Sparkles",
+      "title": "Inline /brainstorm",
+      "desc": "Draft PRDs, SOPs, and proposals directly inside Motion documents."
+    },
+    {
+      "iconName": "Mic",
+      "title": "Meeting Memory",
+      "desc": "Automatic transcription, summaries, and one-click task proposals from calls."
+    },
+    {
+      "iconName": "FileSearch",
+      "title": "File Intelligence",
+      "desc": "AI OCR for PDFs, spreadsheets, and bank statements with instant Q&A."
+    }
+  ],
+  "checklistTitle": "Designed for real teams",
+  "checklistDesc": "Enterprise-grade AI safeguards built in from day one.",
+  "checklistItems": [
+    "Customer workspace data is never used to train foundation models",
+    "Every external write requires explicit user confirmation",
+    "Full audit trail for agent actions and MCP tool calls",
+    "Scoped strictly to each member's workspace permissions"
+  ]
+}
+

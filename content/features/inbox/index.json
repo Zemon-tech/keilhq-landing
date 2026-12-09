@@ -1,0 +1,146 @@
+{
+  "title": "inbox",
+  "eyebrowIndex": "6.0",
+  "eyebrowText": "Inbox · Notifications, Chat & Mailbox",
+  "heroTitle": "Notifications, team chat, and unified email in one calm inbox.",
+  "subHeroTitle": "Every conversation and alert, connected to the work it belongs to.",
+  "subHeroDesc": "KeilHQ Inbox brings together real-time workspace notifications, project chat channels and DMs, and your connected Gmail and Zoho Mail accounts, so nothing slips between tabs.",
+  "subHeroLink": "https://app.keilhq.in/login",
+  "subHeroLinkText": "Try KeilHQ Inbox",
+  "lightImage": "/mockups/messages/message-light.png",
+  "darkImage": "/mockups/messages/message-dark.png",
+  "richSections": [
+    {
+      "variant": "segmented",
+      "headline": "Three communication streams, unified without the noise.",
+      "tabs": [
+        {
+          "id": "mailbox",
+          "label": "Mailbox",
+          "title": "Unified Gmail & Zoho Mail.",
+          "description": "Connect multiple Google Mail and Zoho Mail accounts via secure OAuth REST APIs. Smart category sorting separates Important threads from Newsletters, Alerts, and Cold Outreach.",
+          "visualKey": "chat-talk-in-context"
+        },
+        {
+          "id": "chats",
+          "label": "Chat",
+          "title": "Project channels & 1-on-1 DMs.",
+          "description": "Discuss sprints, deliverables, and docs right inside their project space with threaded replies, file sharing, and real-time updates.",
+          "visualKey": "chat-channels-dms"
+        },
+        {
+          "id": "notifications",
+          "label": "Notifications",
+          "title": "Smart, actionable alerts.",
+          "description": "Instant alerts when a task is assigned, a doc is shared, an approval is requested, or a teammate mentions you, with one-click mark-read.",
+          "visualKey": "chat-smart-alerts"
+        }
+      ]
+    },
+    {
+      "variant": "bento",
+      "title": "Built to keep signal high and context intact.",
+      "description": "Stop switching between Slack, Gmail, and notification bells. KeilHQ Inbox keeps every thread linked to your projects and CRM.",
+      "cards": [
+        {
+          "id": "floating-composer",
+          "colSpan": 2,
+          "title": "Floating 3-State Email Composer",
+          "description": "Write emails while reading docs or CRM records. Toggle between docked, minimized, or maximized states with TipTap rich text, slash commands, and dynamic /meet or /followup snippets.",
+          "badge": "Gmail & Zoho REST · Auto-saved drafts",
+          "visualKey": "chat-talk-in-context"
+        },
+        {
+          "id": "waiting-replies",
+          "colSpan": 1,
+          "title": "See who's waiting on you",
+          "description": "Unread messages, email threads, and urgent mentions surface cleanly on your Dashboard so you can reply without hunting.",
+          "visualKey": "chat-waiting-replies"
+        },
+        {
+          "id": "threads-and-files",
+          "colSpan": 1,
+          "title": "Threads, files & CRM sync",
+          "description": "Attach project files, link email threads to CRM deals, and keep team decisions searchable.",
+          "visualKey": "chat-threads-files"
+        },
+        {
+          "id": "quiet-notifications",
+          "colSpan": 2,
+          "title": "Calm notifications with full control",
+          "description": "Choose exactly which project events, mentions, and deadlines notify you, and clear or triage updates in one click.",
+          "badge": "Real-time sync · One-click triage",
+          "visualKey": "chat-one-click-read"
+        }
+      ]
+    },
+    {
+      "variant": "visual-grid",
+      "title": "Never lose a client email or team decision in a disconnected app",
+      "ctaLabel": "Explore platform",
+      "ctaHref": "/features",
+      "cards": [
+        {
+          "id": "less-noise",
+          "tone": "slate",
+          "title": "Smart category sorting",
+          "description": "Automatically separates high-priority conversations from newsletters, receipts, and cold outreach.",
+          "visualKey": "chat-less-noise",
+          "linkLabel": "Smart Dashboard",
+          "linkHref": "/features/smart-dashboard"
+        },
+        {
+          "id": "crm-linked",
+          "tone": "neutral",
+          "title": "Connected to CRM & Projects",
+          "description": "Email conversations and team threads stay linked to the exact client record or project space.",
+          "visualKey": "chat-work-linked",
+          "linkLabel": "CRM & CRM Agent",
+          "linkHref": "/features/crm"
+        },
+        {
+          "id": "secure-oauth",
+          "tone": "sand",
+          "title": "Encrypted OAuth sync",
+          "description": "Official Google and Zoho REST APIs with AES-256-GCM token encryption, with no fragile IMAP credentials.",
+          "visualKey": "trust-permissions",
+          "linkLabel": "MCP & Integrations",
+          "linkHref": "/features/integrations"
+        }
+      ]
+    }
+  ],
+  "capabilitiesTitle": "Everything inside Inbox",
+  "capabilitiesDesc": "Notifications, team messaging, and multi-account email in one place.",
+  "capabilitiesGrid": [
+    {
+      "iconName": "Mail",
+      "title": "Multi-Account Mailbox",
+      "desc": "Manage Gmail and Zoho Mail accounts in one unified feed or per-account view."
+    },
+    {
+      "iconName": "MessageSquare",
+      "title": "Channels & DMs",
+      "desc": "Real-time project channels and 1-on-1 direct messages with threaded replies."
+    },
+    {
+      "iconName": "Bell",
+      "title": "Smart Notifications",
+      "desc": "Targeted alerts for assignments, approvals, mentions, and due dates."
+    },
+    {
+      "iconName": "Sparkles",
+      "title": "AI Drafts & Templates",
+      "desc": "Generate contextual replies and insert reusable snippets with / commands."
+    }
+  ],
+  "checklistTitle": "Communication without chaos",
+  "checklistDesc": "Every message stays connected to your team's work.",
+  "checklistItems": [
+    "Two-way Gmail and Zoho Mail sync via official REST APIs",
+    "Smart category sorting for Important, Conversations, Newsletters & Alerts",
+    "Project-scoped chat channels with file sharing and threads",
+    "Granular notification preferences and one-click mark-all-read"
+  ]
+}
+

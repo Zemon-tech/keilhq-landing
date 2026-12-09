@@ -9,8 +9,10 @@ import { WAITLIST_URL } from "@/lib/waitlist";
 /* ── Fallback hero titles ── */
 const FALLBACK_TITLES: Record<string, string> = {
   "smart-dashboard":      "Your daily command center.",
+  "ai-intelligence":      "An autonomous AI layer grounded in your live workspace.",
   "task-management":      "Projects where work and context stay together.",
   "docs-notes":           "Docs, files, forms, and meeting memory, all in one place.",
+  "inbox":                "Notifications, team chat, and unified email in one calm inbox.",
   "team-chat":            "Conversations and alerts that stay connected to your work.",
   "integrations":         "Connected to the tools you already use, and ready for what's next.",
   "workspace":            "Enterprise-grade control, without the enterprise complexity.",
@@ -20,11 +22,13 @@ const FALLBACK_TITLES: Record<string, string> = {
 
 /* ── Descriptive SEO titles (template: "%s | KeilHQ") ── */
 const SEO_TITLES: Record<string, string> = {
-  "smart-dashboard":  "Smart Dashboard & AI, Your Daily Command Center",
-  "task-management":  "Project Management, Work & Context Together",
+  "smart-dashboard":  "Smart Dashboard, Your Daily Command Center",
+  "ai-intelligence":  "AI and Intelligence, Multi-Agent Workspace Copilot",
+  "task-management":  "Project, Work & Context Together",
   "docs-notes":       "Motion, Shared Knowledge & File Hub",
+  "inbox":            "Inbox, Notifications, Team Chat & Unified Mailbox",
   "team-chat":        "Chats & Notifications, Workspace Messaging & Smart Alerts",
-  "integrations":     "Integrations & MCP Connectors, Connected Stack & AI Tools",
+  "integrations":     "MCP & Integrations, Connected Stack & AI Tools",
   "workspace":        "Organisations, Permissions & Settings, Full Control",
   "crm":              "CRM & CRM Agent, Flexible Pipelines & AI Sales Partner",
   "finance":          "Finance, Invoices, Cash Flow & Private Books",
@@ -33,13 +37,15 @@ const SEO_TITLES: Record<string, string> = {
 /* ── Feature index map (for bottom nav in FeatureLayout) ── */
 const FEATURE_INDEX: Record<string, number> = {
   "smart-dashboard":      0,
-  "task-management":      1,
-  "docs-notes":           2,
-  "team-chat":            3,
-  "integrations":         4,
-  "workspace":            5,
-  "crm":                  6,
-  "finance":              7,
+  "ai-intelligence":      1,
+  "integrations":         2,
+  "docs-notes":           3,
+  "task-management":      4,
+  "crm":                  5,
+  "finance":              6,
+  "inbox":                7,
+  "team-chat":            7,
+  "workspace":            8,
 };
 
 export async function generateStaticParams() {

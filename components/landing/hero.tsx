@@ -44,7 +44,7 @@ function RollingWord() {
       <span
         ref={measureRef}
         aria-hidden="true"
-        className="pointer-events-none fixed -top-[9999px] left-0 whitespace-nowrap font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] invisible"
+        className="pointer-events-none fixed -top-[9999px] left-0 whitespace-nowrap font-display text-[clamp(1.875rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] invisible"
       >
         {currentWord}
       </span>
@@ -106,7 +106,7 @@ export function Hero({
       <div className="relative z-10 w-full max-w-[1000px] mx-auto px-6 text-center flex flex-col items-center gap-5">
         <h1
           data-speakable="hero"
-          className="font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance"
+          className="font-display text-[clamp(1.875rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance"
         >
           {heroTitle.includes(" build ") ? (
             <>
@@ -122,7 +122,7 @@ export function Hero({
           )}
         </h1>
 
-        <p className="text-[16px] sm:text-[17px] font-normal text-muted-foreground leading-[1.5] max-w-[66ch] text-pretty">
+        <p className="text-[15px] sm:text-[17px] font-normal text-muted-foreground leading-[1.5] max-w-[66ch] text-pretty">
           {heroSubtitle}
         </p>
 
