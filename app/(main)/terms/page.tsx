@@ -29,7 +29,7 @@ export default function TermsPage() {
           </div>
 
           {/* Terms Body */}
-          <div className="flex flex-col gap-10 text-[15px] leading-relaxed text-muted-foreground border-t border-border pt-10">
+          <div className="flex flex-col gap-10 text-[15px] leading-relaxed text-justify hyphens-auto text-muted-foreground border-t border-border pt-10">
             <section className="flex flex-col gap-3">
               <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
                 1. Acceptance of Terms

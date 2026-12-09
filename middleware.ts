@@ -4,7 +4,7 @@ import type { NextRequest } from "next/server";
 // ── Auth-redirect middleware ──────────────────────────────────────────────────
 // When a visitor already has an active Supabase session (written to a shared
 // .Keilhq.in cookie by the Vite app at app.Keilhq.in) we redirect them to the
-// app before the landing page ever renders — zero content flash.
+// app before the landing page ever renders, zero content flash.
 //
 // How it works:
 //   1. The Vite app stores the Supabase session in a cookie named
@@ -41,7 +41,7 @@ export function middleware(request: NextRequest) {
     const sessionMarker = request.cookies.get("keilhq_session")?.value;
 
     if (sessionMarker === "1") {
-      // Active user session detected — redirect straight to web app (<5ms)
+      // Active user session detected, redirect straight to web app (<5ms)
       return NextResponse.redirect(new URL(APP_URL));
     }
 

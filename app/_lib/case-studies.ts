@@ -46,7 +46,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "guardex-ai-unified-operations",
     title: "How Guardex AI runs security engineering and client delivery in one workspace",
     summary:
-      "Guardex AI replaced four disconnected trackers with KeilHQ—cutting weekly status overhead in half while keeping client handoffs and incident docs in one place.",
+      "Guardex AI replaced four disconnected trackers with KeilHQ, cutting weekly status overhead in half while keeping client handoffs and incident docs in one place.",
     category: "Workspace",
     date: "Nov 18, 2026",
     dateIso: "2026-11-18",
@@ -76,7 +76,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     sections: [
       {
         heading: "Security delivery without tool sprawl",
-        lead: "Scaling an enterprise AI security team meant juggling audit specs, client calls, and engineering sprints—with decisions getting lost between tools.",
+        lead: "Scaling an enterprise AI security team meant juggling audit specs, client calls, and engineering sprints, with decisions getting lost between tools.",
         paragraphs: [
           "Before moving to KeilHQ, Guardex AI kept client onboarding docs in Drive, sprint tasks in a separate tracker, and meeting follow-ups in chat threads. Whenever an enterprise customer asked for a timeline update, engineers had to piece together context from three tabs.",
           "By consolidating projects, Motion docs, and call transcripts into one connected workspace, every deliverable now carries its specification, audit trail, and owner comments directly on the task.",
@@ -186,7 +186,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     sections: [
       {
         heading: "AI grounded in real customer conversations",
-        lead: "Generic chatbots don't know what your customers asked for yesterday—KeilHQ Intelligence does.",
+        lead: "Generic chatbots don't know what your customers asked for yesterday. KeilHQ Intelligence does.",
         paragraphs: [
           "Visomni AI's product team records discovery calls directly in KeilHQ. After every session, Intelligence links the transcript to the customer's CRM record and proposes scoped roadmap tasks.",
           "Because every write action waits for human approval, product leads review and confirm new tasks in seconds without risking noisy backlogs.",

@@ -16,10 +16,12 @@ const FOOTER_COLUMNS = [
   {
     title: "Features",
     links: [
-      { label: "Dashboard", href: "/features/smart-dashboard" },
-      { label: "Project Management", href: "/features/task-management" },
+      { label: "Smart Dashboard", href: "/features/smart-dashboard" },
+      { label: "AI & Intelligence", href: "/features/ai-intelligence" },
+      { label: "MCP & Integrations", href: "/features/integrations" },
       { label: "Motion", href: "/features/docs-notes" },
-      { label: "Chats & Notifications", href: "/features/team-chat" },
+      { label: "Project Management", href: "/features/task-management" },
+      { label: "Inbox", href: "/features/inbox" },
       { label: "CRM & CRM Agent", href: "/features/crm" },
       { label: "Finance", href: "/features/finance" },
     ],
@@ -35,10 +37,20 @@ const FOOTER_COLUMNS = [
     ],
   },
   {
+    title: "Resources",
+    links: [
+      { label: "Use Cases", href: "/use-cases" },
+      { label: "Case Studies", href: "/case-studies" },
+      { label: "Academy & Support", href: "/support" },
+      { label: "Manifesto", href: "/manifesto" },
+      { label: "Brand", href: "/brand" },
+    ],
+  },
+  {
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Brand", href: "/brand" },
+      { label: "Legal & Trust", href: "/legal" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ],
@@ -88,8 +100,8 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Links Grid (3 Columns: Features, Product, Company) */}
-        <div className="w-full md:w-3/4 grid grid-cols-2 md:grid-cols-3 gap-10 md:gap-8">
+        {/* Links Grid (Features, Use Cases, Product, Resources, Company) */}
+        <div className="w-full md:w-3/4 grid grid-cols-2 md:grid-cols-4 gap-x-6 gap-y-10 md:gap-x-8">
           {FOOTER_COLUMNS.map((column) => (
             <div key={column.title} className="flex flex-col gap-4 text-left">
               <span className="text-[11px] font-sans tracking-widest text-muted-foreground uppercase">

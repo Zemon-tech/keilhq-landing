@@ -3,8 +3,9 @@ import Link from "next/link";
 import Image from "next/image";
 import { CASE_STUDIES } from "@/_lib/case-studies";
 import { FinalCta } from "@/_components/landing/final-cta";
+import { AppWindowShot } from "./app-window-shot";
 
-const PAGE_TITLE = "Enterprise — Connected AI Workspace at Scale";
+const PAGE_TITLE = "Enterprise: Connected AI Workspace at Scale";
 const PAGE_DESCRIPTION =
   "KeilHQ gives enterprises a single connected workspace for projects, knowledge, CRM, and governed multi-agent AI.";
 
@@ -65,58 +66,27 @@ const LEAD =
 const PILL =
   "inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-6 py-2.5 text-[14px] font-medium hover:opacity-90 transition-[transform,opacity] duration-150 active:scale-[0.97] whitespace-nowrap";
 
-/** Light/dark screenshot pair that follows the site theme. */
-function ThemedShot({
-  name,
-  alt,
-  className = "",
-  priority = false,
-}: {
-  name: string;
-  alt: string;
-  className?: string;
-  priority?: boolean;
-}) {
-  return (
-    <>
-      <Image
-        src={`/mockups/${name}-light.png`}
-        alt={alt}
-        width={1600}
-        height={1000}
-        priority={priority}
-        className={`${className} dark:hidden`}
-      />
-      <Image
-        src={`/mockups/${name}-dark.png`}
-        alt={alt}
-        width={1600}
-        height={1000}
-        priority={priority}
-        className={`${className} hidden dark:block`}
-      />
-    </>
-  );
-}
-
 const PILLARS = [
   {
     title: "Connected workspace intelligence",
     description:
       "Bring multi-agent AI into live projects, CRM pipelines, and docs so teams can delegate high-value work.",
-    shot: "home-crm",
+    light: "/mockups/crm/crm-records-light.png",
+    dark: "/mockups/crm/crm-records-dark.png",
   },
   {
     title: "Guidance from rollout to scale",
     description:
       "Separate Personal and Company Organisations with role-based boundaries, active session control, and scoped guests.",
-    shot: "home-project",
+    light: "/mockups/project-tasks-events/tasks-calendarview-light.png",
+    dark: "/mockups/project-tasks-events/tasks-calendarview-dark.png",
   },
   {
     title: "Built for governed ROI",
     description:
       "Keep every external reply, CRM update, and financial action behind human-in-the-loop approval.",
-    shot: "home-finance",
+    light: "/mockups/finance/finance-overview-light.png",
+    dark: "/mockups/finance/finance-overview-dark.png",
   },
 ] as const;
 
@@ -126,7 +96,7 @@ export default function EnterprisePage() {
   return (
     <main className="flex-1 flex flex-col bg-background text-foreground">
       {/* 1. Hero */}
-      <section className="text-center pt-28 sm:pt-36 pb-20">
+      <section className="text-center pt-28 sm:pt-36 pb-24">
         <div className={WRAP}>
           <h1
             className="font-display text-[clamp(1.875rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance mx-auto max-w-[20ch]"
@@ -159,25 +129,19 @@ export default function EnterprisePage() {
             ))}
           </div>
 
-          <div className="relative mt-16 rounded-[4px] p-3 sm:p-4 text-left">
-            <div className="relative overflow-hidden rounded-[2px]">
-              <ThemedShot
-                name="home-hero"
-                alt="KeilHQ workspace in use"
-                priority
-                className="w-full h-auto object-cover object-top"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-              />
-            </div>
+          <div className="mt-16 rounded-[4px] border border-border bg-card overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)]">
+            <AppWindowShot
+              light="/mockups/home-hero-light.png"
+              dark="/mockups/home-hero-dark.png"
+              alt="KeilHQ workspace in use"
+              priority
+            />
           </div>
         </div>
       </section>
 
       {/* 2. Built for business */}
-      <section className={`${WRAP} pt-12 pb-24 text-center`}>
+      <section className={`${WRAP} pb-24 text-center`}>
         <h2 className={H2}>Built for business. Backed by intelligence.</h2>
         <p className={LEAD}>
           KeilHQ combines projects, knowledge, CRM, and enterprise permissions
@@ -187,22 +151,24 @@ export default function EnterprisePage() {
           {PILLARS.map((p) => (
             <div
               key={p.title}
-              className="rounded-[4px] border border-border bg-card overflow-hidden"
+              className="rounded-[4px] border border-border bg-card overflow-hidden flex flex-col"
             >
-              <div className="p-6 pb-0">
+              <div className="p-6 sm:p-7 min-h-[150px]">
                 <h3 className="font-display text-lg font-semibold tracking-tight leading-snug text-foreground">
                   {p.title}
                 </h3>
-                <p className="mt-3 text-[14px] leading-[1.55] text-muted-foreground">
+                <p className="mt-3 text-[14px] leading-[1.55] text-muted-foreground text-pretty">
                   {p.description}
                 </p>
               </div>
-              <div className="relative mt-8 h-[300px] overflow-hidden">
-                <div className="absolute left-8 top-4 w-[125%] rounded-tl-md border border-border overflow-hidden shadow-sm">
-                  <ThemedShot
-                    name={p.shot}
+              {/* Fixed-height viewport; screenshot bleeds off right + bottom */}
+              <div className="relative mt-auto h-[240px] sm:h-[280px] overflow-hidden pl-6 sm:pl-7">
+                <div className="w-[135%] rounded-tl-md border-l border-t border-border overflow-hidden shadow-sm">
+                  <AppWindowShot
+                    light={p.light}
+                    dark={p.dark}
                     alt={p.title}
-                    className="w-full h-auto object-cover object-left-top"
+                    sizes="(min-width: 768px) 600px, 100vw"
                   />
                 </div>
               </div>
@@ -270,9 +236,7 @@ export default function EnterprisePage() {
       <section className={`${WRAP} pb-28`}>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-5 lg:pl-10 flex flex-col gap-4">
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.4rem)] font-medium tracking-tight leading-[1.12] text-foreground">
-              Deployment: Make AI part of everyday work
-            </h2>
+            <h2 className={H2}>Deployment: Make AI part of everyday work</h2>
             <p className="text-[15px] sm:text-[17px] leading-[1.5] text-muted-foreground max-w-[44ch] text-pretty">
               We work alongside your team to configure role permissions, connect
               MCP data sources, and roll out governed workflows with confidence.

@@ -26,21 +26,21 @@ const PRINCIPLES = [
   {
     heading: "One connected workspace",
     paragraphs: [
-      "Modern teams don't fail because they lack tools—they fail because their context is fragmented across half a dozen disconnected tabs. Decisions happen in chat, specs live in one drive, tasks sit in another tracker, and customer promises vanish into meeting recordings.",
+      "Modern teams don't fail because they lack tools, they fail because their context is fragmented across half a dozen disconnected tabs. Decisions happen in chat, specs live in one drive, tasks sit in another tracker, and customer promises vanish into meeting recordings.",
       "We build KeilHQ so projects, knowledge, CRM, conversations, and financial ledgers share one underlying graph. When a decision is made, the work, the owner, and the timeline stay connected automatically.",
     ],
   },
   {
     heading: "Human-in-the-loop intelligence",
     paragraphs: [
-      "AI should remove mechanical busywork—not take agency away from the people responsible for the outcome. Agents inside KeilHQ synthesize calls, research accounts, and draft follow-ups grounded in your live workspace.",
+      "AI should remove mechanical busywork, not take agency away from the people responsible for the outcome. Agents inside KeilHQ synthesize calls, research accounts, and draft follow-ups grounded in your live workspace.",
       "Read-only research is instant, while every meaningful write or external message waits for your explicit sign-off. You stay in command of what ships to your team and your customers.",
     ],
   },
   {
     heading: "Calm over notification noise",
     paragraphs: [
-      "Software built for engagement optimizes for interruptions. Software built for execution optimizes for clarity. We design every surface—from Kanban boards and Motion docs to our unified inbox—to surface signal and suppress low-value chatter.",
+      "Software built for engagement optimizes for interruptions. Software built for execution optimizes for clarity. We design every surface, from Kanban boards and Motion docs to our unified inbox, to surface signal and suppress low-value chatter.",
       "Asynchronous activity streams, explicit blockers, and structured meeting memory replace unnecessary status meetings so builders have uninterrupted space to do their best work.",
     ],
   },
@@ -77,12 +77,12 @@ export default function ManifestoPage() {
       <article className="w-full max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 pb-24 sm:pb-32 text-left">
         {/* Intro */}
         <div className="flex flex-col gap-5 pb-16 sm:pb-20">
-          <p className="text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-pretty">
+          <p className="text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-justify hyphens-auto">
             This document reflects the convictions we&apos;ve refined building
             KeilHQ alongside engineering, operations, and product teams. Software
-            shapes how a company thinks—and when tools fragment, teams slow down.
+            shapes how a company thinks, and when tools fragment, teams slow down.
           </p>
-          <p className="text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-pretty">
+          <p className="text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-justify hyphens-auto">
             KeilHQ&apos;s mission is to give modern teams a single, calm workspace
             where human judgment and autonomous AI work together without
             friction. To that end, we commit to the following principles:
@@ -100,7 +100,7 @@ export default function ManifestoPage() {
                 {item.paragraphs.map((p, idx) => (
                   <p
                     key={idx}
-                    className="text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-pretty"
+                    className="text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-justify hyphens-auto"
                   >
                     {p}
                   </p>

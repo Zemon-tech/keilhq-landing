@@ -28,6 +28,8 @@ import {
   Users,
 } from "lucide-react";
 
+import { USE_CASE_VISUALS } from "./use-case-visuals";
+
 function DaySnapshotVisual() {
   return (
     <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3.5 text-left">
@@ -2124,7 +2126,7 @@ const VISUAL_MAP: Record<string, () => React.ReactNode> = {
 };
 
 export function FeatureVisual({ visualKey }: { visualKey: string }) {
-  const render = VISUAL_MAP[visualKey];
+  const render = VISUAL_MAP[visualKey] ?? USE_CASE_VISUALS[visualKey];
   if (!render) return null;
   return <>{render()}</>;
 }

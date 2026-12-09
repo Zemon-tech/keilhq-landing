@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useId, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import type { SegmentedShowcaseData } from "./types";
 import { FeatureVisual } from "./dashboard-visuals";
 import {
@@ -21,10 +21,6 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
     data.tabs.findIndex((t) => t.id === activeId)
   );
   const activeTab = data.tabs[activeIndex] ?? data.tabs[0];
-  const activeBg = pickSectionBackground(
-    SEGMENTED_SHOWCASE_BACKGROUNDS,
-    activeIndex
-  );
   if (!activeTab) return null;
 
   return (
@@ -81,45 +77,59 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
           })}
         </div>
 
-        {/* Split Showcase Panel */}
-        <div className="w-full mt-2 rounded-sm border border-border bg-card/65 p-6 sm:p-10 lg:p-14 text-left overflow-hidden">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={activeTab.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -4 }}
-              transition={{ duration: 0.22, ease: EASE_OUT_QUINT }}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
-            >
-              <div className="lg:col-span-5 flex flex-col gap-3.5">
-                <h3
-                  className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium tracking-[-0.025em] leading-[1.12] text-foreground"
-                  style={{ textWrap: "balance" }}
-                >
-                  {activeTab.title}
-                </h3>
-                <p className="text-[15px] sm:text-[16px] leading-[1.6] text-muted-foreground max-w-[44ch]">
-                  {activeTab.description}
-                </p>
-              </div>
+        {/* Split Showcase Panel.
+            Every tab is rendered in the same grid cell and only the active one
+            is visible, so the panel is always as tall as the tallest tab and
+            never changes height when you switch. */}
+        <div className="w-full mt-2 rounded-sm border border-border bg-card/65 p-6 sm:p-10 lg:p-14 text-left overflow-hidden grid">
+          {data.tabs.map((tab, i) => {
+            const isActive = tab.id === activeTab.id;
+            const bg = pickSectionBackground(SEGMENTED_SHOWCASE_BACKGROUNDS, i);
+            return (
+              <motion.div
+                key={tab.id}
+                role="tabpanel"
+                aria-hidden={!isActive}
+                initial={false}
+                animate={{ opacity: isActive ? 1 : 0, y: isActive ? 0 : 6 }}
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : { duration: 0.22, ease: EASE_OUT_QUINT }
+                }
+                className={`col-start-1 row-start-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${
+                  isActive ? "" : "invisible pointer-events-none"
+                }`}
+              >
+                <div className="lg:col-span-5 flex flex-col gap-3.5">
+                  <h3
+                    className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium tracking-[-0.025em] leading-[1.12] text-foreground"
+                    style={{ textWrap: "balance" }}
+                  >
+                    {tab.title}
+                  </h3>
+                  <p className="text-[15px] sm:text-[16px] leading-[1.6] text-muted-foreground max-w-[44ch]">
+                    {tab.description}
+                  </p>
+                </div>
 
-              <div className="lg:col-span-7 flex items-center justify-center">
-                <div
-                  className="relative w-full max-w-[540px] rounded-sm overflow-hidden p-5 sm:p-7 bg-cover bg-center"
-                  style={{ backgroundImage: `url('${activeBg}')` }}
-                >
+                <div className="lg:col-span-7 flex items-center justify-center">
                   <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-black/15"
-                  />
-                  <div className="relative z-10 w-full">
-                    <FeatureVisual visualKey={activeTab.visualKey} />
+                    className="relative w-full max-w-[540px] rounded-sm overflow-hidden p-5 sm:p-7 bg-cover bg-center"
+                    style={{ backgroundImage: `url('${bg}')` }}
+                  >
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-black/15"
+                    />
+                    <div className="relative z-10 w-full">
+                      <FeatureVisual visualKey={tab.visualKey} />
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

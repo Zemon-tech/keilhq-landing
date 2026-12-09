@@ -23,15 +23,15 @@ const nextConfig: NextConfig = {
         // Apply security headers to all routes
         source: "/(.*)",
         headers: [
-          // Prevent MIME-type sniffing — Google bot respects this
+          // Prevent MIME-type sniffing, Google bot respects this
           { key: "X-Content-Type-Options", value: "nosniff" },
-          // Prevent clickjacking — also improves Core Web Vitals trust
+          // Prevent clickjacking, also improves Core Web Vitals trust
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           // Legacy XSS protection for older crawlers
           { key: "X-XSS-Protection", value: "1; mode=block" },
           // Controls referrer info passed to external links
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          // Restrict browser feature access — reduces attack surface
+          // Restrict browser feature access, reduces attack surface
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Long-term caching for hashed Next.js static chunks — immutable
+        // Long-term caching for hashed Next.js static chunks, immutable
         source: "/_next/static/(.*)",
         headers: [
           {
@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Brand and public images — cache for 7 days, revalidate
+        // Brand and public images, cache for 7 days, revalidate
         source: "/(brand|images|integrations|mockups)/(.*)",
         headers: [
           {

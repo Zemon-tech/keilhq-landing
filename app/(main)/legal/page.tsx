@@ -126,7 +126,7 @@ export default function LegalPage() {
         </h1>
         <p className="mt-5 text-[15.5px] sm:text-[17px] leading-[1.65] text-muted-foreground max-w-[60ch] mx-auto text-pretty">
           KeilHQ supports your organization&apos;s compliance with global privacy
-          laws—including GDPR, CCPA, and India&apos;s DPDP Act—and provides clear
+          laws, including GDPR, CCPA, and India&apos;s DPDP Act, and provides clear
           Terms of Service, Regional Service Agreements (RSA), Data Processing
           Addendums, and independent audit documentation.
         </p>

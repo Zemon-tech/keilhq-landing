@@ -3,7 +3,7 @@
  *
  * Pure fetching lives in app/_lib/unfurl.ts (edge-safe, reused by press runtime helpers). This module adds the persistent file cache in
  * app/_content/unfurl-cache.json (committed, 7-day TTL) so builds stay fast and
- * don't hammer source sites. A single failed fetch never fails the build —
+ * don't hammer source sites. A single failed fetch never fails the build,
  * the entry falls back to CMS values.
  */
 import fs from 'node:fs/promises';
@@ -34,7 +34,7 @@ async function saveCache(cache: UnfurlCache): Promise<void> {
 
 /**
  * Unfurl many URLs: fresh entries are fetched in parallel, stale/failed
- * ones reuse the persisted cache. Always resolves — never throws.
+ * ones reuse the persisted cache. Always resolves, never throws.
  */
 export async function unfurlMany(urls: string[]): Promise<Record<string, UnfurledLink | null>> {
   const cache = await loadCache();

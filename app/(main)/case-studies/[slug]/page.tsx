@@ -17,7 +17,7 @@ export async function generateMetadata({
   const story = getCaseStudyBySlug(slug);
   if (!story) return {};
 
-  const title = `${story.title} — Case Study`;
+  const title = `${story.title} | Case Study`;
   const canonicalUrl = `https://keilhq.in/case-studies/${story.slug}`;
 
   return {
