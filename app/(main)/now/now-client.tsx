@@ -65,7 +65,7 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
               <AllSections items={tabItems} onViewAll={handleViewAll} />
             )
           ) : (
-            <div className="py-24 px-6 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-lg bg-card/50">
+            <div className="py-24 px-6 text-center flex flex-col items-center justify-center border border-dashed border-border rounded-sm bg-card/50">
               <p className="font-display text-xl font-medium text-foreground">
                 A quiet shelf, nothing here yet.
               </p>

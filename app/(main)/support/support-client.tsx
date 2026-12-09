@@ -241,7 +241,7 @@ export function SupportClient() {
 
           {/* Search, carved app input */}
           <div className="w-full max-w-[640px]">
-            <div className="flex items-center gap-2 w-full pl-4 pr-2 py-2 rounded-lg bg-card border border-border/70 shadow-sm focus-within:border-foreground/30 transition-colors">
+            <div className="flex items-center gap-2 w-full pl-4 pr-2 py-2 rounded-sm bg-card border border-border/70 shadow-sm focus-within:border-foreground/30 transition-colors">
               <Search className="size-4 text-muted-foreground shrink-0" aria-hidden="true" />
               <input
                 value={query}
@@ -287,7 +287,7 @@ export function SupportClient() {
                 else trackCtaClick(props);
               }}
               {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="group p-6 rounded-lg border border-border/50 bg-secondary/20 hover:border-foreground/20 transition-colors flex flex-col gap-1.5 text-left"
+              className="group p-6 rounded-sm border border-border/50 bg-secondary/20 hover:border-foreground/20 transition-colors flex flex-col gap-1.5 text-left"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-foreground font-display">
@@ -321,7 +321,7 @@ export function SupportClient() {
                 <Link
                   key={c.title}
                   href={c.href}
-                  className="group p-6 rounded-lg border border-border/50 bg-secondary/20 hover:border-foreground/20 transition-colors flex flex-col gap-4 text-left"
+                  className="group p-6 rounded-sm border border-border/50 bg-secondary/20 hover:border-foreground/20 transition-colors flex flex-col gap-4 text-left"
                 >
                   <span
                     className={`size-9 rounded-md flex items-center justify-center shrink-0 border ${c.ai

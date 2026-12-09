@@ -12,7 +12,7 @@ import {
 import { BlogTocDesktop, BlogTocMobile, type TocEntry } from "@/_components/now/blog-toc";
 
 const ChatMockup1 = () => (
-  <div className="w-full max-w-lg my-6 border border-border bg-card rounded-lg p-6 flex flex-col gap-4 font-sans select-none text-left">
+  <div className="w-full max-w-lg my-6 border border-border bg-card rounded-sm p-6 flex flex-col gap-4 font-sans select-none text-left">
     <div className="flex items-center justify-between pb-3 border-b border-border">
       <div className="flex items-center gap-2">
         <div className="size-6 rounded-full bg-[var(--color-copper)]/10 text-[var(--color-copper)] flex items-center justify-center">
@@ -26,10 +26,10 @@ const ChatMockup1 = () => (
     </div>
 
     <div className="flex flex-col gap-3">
-      <div className="self-end max-w-[85%] bg-primary text-primary-foreground rounded-lg px-3 py-2 text-[13px]">
+      <div className="self-end max-w-[85%] bg-primary text-primary-foreground rounded-sm px-3 py-2 text-[13px]">
         Hey KeilHQ! Help me plan for the marathon I registered for please!
       </div>
-      <div className="self-start max-w-[85%] bg-secondary text-secondary-foreground rounded-lg px-3 py-2 text-[13px] border border-border flex flex-col gap-1">
+      <div className="self-start max-w-[85%] bg-secondary text-secondary-foreground rounded-sm px-3 py-2 text-[13px] border border-border flex flex-col gap-1">
         <span className="font-semibold text-foreground text-[11px] uppercase tracking-wider block font-display">
           KeilHQ
         </span>
@@ -40,7 +40,7 @@ const ChatMockup1 = () => (
 );
 
 const ChatMockup2 = () => (
-  <div className="w-full max-w-lg my-6 border border-border bg-card rounded-lg p-6 flex flex-col gap-4 font-sans select-none text-left">
+  <div className="w-full max-w-lg my-6 border border-border bg-card rounded-sm p-6 flex flex-col gap-4 font-sans select-none text-left">
     <div className="flex items-center justify-between pb-3 border-b border-border">
       <div className="flex items-center gap-2">
         <div className="size-6 rounded-full bg-[var(--color-copper)]/10 text-[var(--color-copper)] flex items-center justify-center">
@@ -54,11 +54,11 @@ const ChatMockup2 = () => (
     </div>
 
     <div className="flex flex-col gap-3">
-      <div className="self-end max-w-[85%] bg-primary text-primary-foreground rounded-lg px-3 py-2 text-[13px]">
+      <div className="self-end max-w-[85%] bg-primary text-primary-foreground rounded-sm px-3 py-2 text-[13px]">
         My goal is 3:15. Can you map out my mile by mile splits?
       </div>
 
-      <div className="self-start max-w-[90%] bg-secondary text-secondary-foreground rounded-lg px-3.5 py-3.5 text-[13px] border border-border flex flex-col gap-3">
+      <div className="self-start max-w-[90%] bg-secondary text-secondary-foreground rounded-sm px-3.5 py-3.5 text-[13px] border border-border flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <span className="font-semibold text-foreground text-[11px] uppercase tracking-wider block font-display">
             KeilHQ
@@ -203,7 +203,7 @@ export async function BlogArticle({ slug }: { slug: string }) {
             {/* Mobile Collapsible "In this guide" */}
             <BlogTocMobile items={toc} />
             {/* Hero Media */}
-            <div className="w-full relative rounded-xl overflow-hidden border border-border bg-card aspect-[16/9] mb-10">
+            <div className="w-full relative rounded-sm overflow-hidden border border-border bg-card aspect-[16/9] mb-10">
               {slug === "the-plan-behind-the-315" ? (
                 <video
                   src="/launch.webm"
@@ -292,7 +292,7 @@ export async function BlogArticle({ slug }: { slug: string }) {
                     href={`/now/${item.slug}`}
                     className="group flex flex-col text-left"
                   >
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-border bg-card mb-4">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-sm border border-border bg-card mb-4">
                       {coverImage ? (
                         <Image
                           src={coverImage}

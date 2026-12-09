@@ -6,12 +6,14 @@ import { CornerDownRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { TabbedStageData } from "./types";
 import { FeatureVisual } from "./dashboard-visuals";
+import { TABBED_STAGE_BACKGROUNDS } from "./backgrounds";
 
 const EASE_OUT_QUINT = [0.22, 1, 0.36, 1] as const;
 
 export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
   const [activeId, setActiveId] = useState(data.tabs[0]?.id ?? "");
   const prefersReducedMotion = useReducedMotion();
+  const stageBg = TABBED_STAGE_BACKGROUNDS[0];
 
   const activeTab = data.tabs.find((t) => t.id === activeId) ?? data.tabs[0];
   if (!activeTab) return null;
@@ -45,17 +47,16 @@ export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
         </div>
       </div>
 
-      {/* Bordered Tabbed Stage Frame */}
-      <div className="w-full rounded-xl border border-border bg-background overflow-hidden">
+      {/* Tabbed Stage Frame */}
+      <div className="w-full rounded-sm bg-background overflow-hidden">
         {/* Top Tab Strip */}
         <div
           role="tablist"
           aria-label={data.title}
-          className={`grid grid-cols-2 ${
-            data.tabs.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"
-          } border-b border-border`}
+          className={`grid grid-cols-2 ${data.tabs.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-4"
+            } border-b border-border`}
         >
-          {data.tabs.map((tab, idx) => {
+          {data.tabs.map((tab) => {
             const isActive = tab.id === activeTab.id;
             return (
               <button
@@ -64,13 +65,10 @@ export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveId(tab.id)}
-                className={`px-4 py-3.5 text-[13px] font-medium text-center transition-colors duration-150 cursor-pointer ${
-                  idx > 0 ? "border-l border-border/70" : ""
-                } ${
-                  isActive
-                    ? "bg-card text-foreground font-semibold"
-                    : "bg-background text-muted-foreground hover:text-foreground hover:bg-card/40"
-                }`}
+                className={`px-4 py-3.5 text-[13px] font-medium text-center transition-colors duration-150 cursor-pointer bg-background ${isActive
+                  ? "text-foreground font-semibold"
+                  : "text-muted-foreground hover:text-foreground"
+                  }`}
               >
                 {tab.label}
               </button>
@@ -82,7 +80,7 @@ export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
         <div
           className="relative w-full min-h-[380px] sm:min-h-[460px] lg:min-h-[520px] flex items-center justify-center px-5 py-12 sm:px-12 sm:py-16 overflow-hidden bg-cover bg-center"
           style={{
-            backgroundImage: "url('/backgrounds/surreal-graden.png')",
+            backgroundImage: `url('${stageBg}')`,
           }}
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-black/20" />
@@ -103,13 +101,13 @@ export function FeatureTabbedStage({ data }: { data: TabbedStageData }) {
         </div>
 
         {/* Bottom 2-Column Summary Strip */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border-t border-border bg-background">
-          <div className="p-6 sm:p-8 md:border-r border-border">
+        <div className="grid grid-cols-1 md:grid-cols-2 border-border bg-background">
+          <div className="p-6 border-border">
             <h3 className="font-display text-[17px] sm:text-[18px] font-medium tracking-tight text-foreground leading-snug max-w-[28ch]">
               {activeTab.footerTitle}
             </h3>
           </div>
-          <div className="p-6 sm:p-8 border-t md:border-t-0 border-border">
+          <div className="p-6 border-border">
             <p className="text-[14px] sm:text-[14.5px] leading-[1.6] text-muted-foreground max-w-[48ch] text-pretty">
               {activeTab.footerDescription}
             </p>

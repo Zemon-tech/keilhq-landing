@@ -23,6 +23,17 @@ const APP_URL = "https://app.Keilhq.in";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // 0. Block internal gradient playground in production
+  if (
+    pathname.startsWith("/gradient-playground") &&
+    process.env.NODE_ENV === "production"
+  ) {
+    return new NextResponse(null, {
+      status: 404,
+      headers: { "X-Robots-Tag": "noindex, nofollow" },
+    });
+  }
+
   // 1. Apply auth redirection for homepage visitors
   if (pathname === "/") {
     // Check for the shared non-sensitive session marker cookie ("keilhq_session=1")
@@ -61,5 +72,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/"],
+  matcher: ["/", "/gradient-playground/:path*"],
 };

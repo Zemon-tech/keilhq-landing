@@ -3,6 +3,7 @@
 import React from "react";
 import type { BentoShowcaseData } from "./types";
 import { FeatureVisual } from "./dashboard-visuals";
+import { BENTO_SHOWCASE_BACKGROUNDS, pickSectionBackground } from "./backgrounds";
 
 export function FeatureBentoShowcase({ data }: { data: BentoShowcaseData }) {
   return (
@@ -25,21 +26,29 @@ export function FeatureBentoShowcase({ data }: { data: BentoShowcaseData }) {
 
       {/* Asymmetric 3-Column Bento Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
-        {data.cards.map((card) => {
+        {data.cards.map((card, idx) => {
           const spanClass =
             card.colSpan === 3
               ? "md:col-span-2 lg:col-span-3"
               : card.colSpan === 2
                 ? "md:col-span-2"
                 : "col-span-1";
+          const bgImage = pickSectionBackground(BENTO_SHOWCASE_BACKGROUNDS, idx);
           return (
             <div
               key={card.id}
-              className={`rounded-xl border border-border bg-background overflow-hidden flex flex-col transition-colors duration-150 hover:border-foreground/20 ${spanClass}`}
+              className={`rounded-sm border border-border bg-background overflow-hidden flex flex-col ${spanClass}`}
             >
               {/* Visual Stage */}
-              <div className="w-full bg-card/75 p-5 sm:p-6 h-[230px] sm:h-[260px] shrink-0 flex items-center justify-center overflow-hidden">
-                <div className="w-full">
+              <div
+                className="relative w-full bg-card/75 bg-cover bg-center p-5 sm:p-6 h-[230px] sm:h-[260px] shrink-0 flex items-center justify-center overflow-hidden"
+                style={{ backgroundImage: `url('${bgImage}')` }}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-black/15"
+                />
+                <div className="relative z-10 w-full">
                   <FeatureVisual visualKey={card.visualKey} />
                 </div>
               </div>

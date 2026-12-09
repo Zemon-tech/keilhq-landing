@@ -221,7 +221,7 @@ export default function AboutPage() {
           </div>
 
           {/* Launch product video preview */}
-          <div className="relative w-full rounded-lg overflow-hidden border border-border shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] aspect-[16/9] bg-card">
+          <div className="relative w-full rounded-sm overflow-hidden border border-border shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] aspect-[16/9] bg-card">
             <video
               src="/launch.webm"
               width={1920}
@@ -267,7 +267,7 @@ export default function AboutPage() {
               </h2>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-8 gap-y-12 w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 w-full">
               {advisors.map((mentor: any) => (
                 <div key={mentor.name} className="flex flex-col gap-3 group">
                   <div className="w-full aspect-square relative rounded-sm overflow-hidden border border-border bg-card">
@@ -336,7 +336,7 @@ export default function AboutPage() {
                 const firm = investors.find((inv: any) => inv.firmName === firmName);
                 if (!firm) return null;
                 return (
-                  <div key={idx} className="w-full aspect-[2/1] rounded-lg bg-card border border-border flex items-center justify-center p-6">
+                  <div key={idx} className="w-full aspect-[2/1] rounded-sm bg-card border border-border flex items-center justify-center p-6">
                     {firm.logo ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img

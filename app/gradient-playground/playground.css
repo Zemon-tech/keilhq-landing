@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #06050a;
+  color: #f7f8f8;
+  font-family: var(--font-sans), Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom sleek range slider */
+input[type="range"].gp-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].gp-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f7f8f8;
+  border: 2px solid #111214;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  cursor: grab;
+  transition: transform 120ms ease, background-color 120ms ease;
+}
+
+input[type="range"].gp-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+input[type="range"].gp-slider::-webkit-slider-thumb:active {
+  cursor: grabbing;
+  transform: scale(1.05);
+}
+
+input[type="range"].gp-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f7f8f8;
+  border: 2px solid #111214;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  cursor: grab;
+}
+
+/* Custom subtle scrollbar inside floating panel */
+.gp-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.gp-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gp-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+}
+
+.gp-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+

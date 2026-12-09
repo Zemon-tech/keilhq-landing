@@ -171,7 +171,7 @@ export function IntegrationCloud() {
                           }}
                         >
                           <div
-                            className={`size-full rounded-lg bg-background border border-border flex items-center justify-center p-2 sm:p-2.5 ${tileAnimationClass}`}
+                            className={`size-full rounded-sm bg-background border border-border flex items-center justify-center p-2 sm:p-2.5 ${tileAnimationClass}`}
                             style={{
                               animationDuration: ring.duration,
                               animationPlayState: shouldAnimate ? "running" : "paused",

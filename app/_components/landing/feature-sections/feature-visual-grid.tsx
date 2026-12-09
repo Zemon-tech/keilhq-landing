@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { VisualGridData, VisualTone } from "./types";
 import { FeatureVisual } from "./dashboard-visuals";
+import { VISUAL_GRID_BACKGROUNDS, pickSectionBackground } from "./backgrounds";
 
 const TONE_SURFACE: Record<VisualTone, string> = {
   slate: "bg-indigo/[0.08] dark:bg-indigo/[0.22]",
@@ -12,15 +13,6 @@ const TONE_SURFACE: Record<VisualTone, string> = {
   sage: "bg-copper/[0.09] dark:bg-copper/[0.16]",
   sand: "bg-sandstone/[0.13] dark:bg-sandstone/[0.15]",
 };
-
-const CARD_BACKGROUNDS = [
-  "/backgrounds/courtyard-painting.png",
-  "/backgrounds/mountain-valley.png",
-  "/backgrounds/open-garden.png",
-  "/backgrounds/surreal-court.png",
-  "/backgrounds/lib-gate.png",
-  "/backgrounds/stairs-to-knowledge.png",
-] as const;
 
 export function FeatureVisualGrid({ data }: { data: VisualGridData }) {
   return (
@@ -50,11 +42,12 @@ export function FeatureVisualGrid({ data }: { data: VisualGridData }) {
         {data.cards.map((card, idx) => {
           const surfaceClass = TONE_SURFACE[card.tone ?? "neutral"];
           const bgImage =
-            card.backgroundImage ?? CARD_BACKGROUNDS[idx % CARD_BACKGROUNDS.length];
+            card.backgroundImage ??
+            pickSectionBackground(VISUAL_GRID_BACKGROUNDS, idx);
           return (
             <div
               key={card.id}
-              className="rounded-xl border border-border bg-background overflow-hidden flex flex-col transition-colors duration-150 hover:border-foreground/20"
+              className="rounded-sm border border-border bg-background overflow-hidden flex flex-col"
             >
               <div
                 className={`relative w-full ${surfaceClass} px-6 py-8 h-[260px] sm:h-[280px] shrink-0 flex items-center justify-center bg-cover bg-center overflow-hidden`}
@@ -69,7 +62,11 @@ export function FeatureVisualGrid({ data }: { data: VisualGridData }) {
                 </div>
               </div>
 
-              <div className="flex-1 flex flex-col p-6 sm:p-7 min-h-[210px]">
+              <div
+                className={`flex-1 flex flex-col p-5 sm:p-6 ${
+                  card.linkLabel && card.linkHref ? "min-h-[180px]" : ""
+                }`}
+              >
                 <h3 className="font-display text-[16px] font-semibold tracking-tight text-foreground">
                   {card.title}
                 </h3>

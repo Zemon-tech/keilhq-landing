@@ -81,7 +81,7 @@ export default function BrandPage() {
               alt="KeilHQ Brand Identity Hero"
               width={1600}
               height={1000}
-              className="w-full h-auto object-cover object-top rounded-lg"
+              className="w-full h-auto object-cover object-top rounded-sm"
               priority
             />
           </div>
@@ -119,7 +119,7 @@ export default function BrandPage() {
               alt="KeilHQ Billboard Vision"
               width={1600}
               height={900}
-              className="w-full h-auto object-contain rounded-lg"
+              className="w-full h-auto object-contain rounded-sm"
             />
           </div>
         </section>
@@ -143,7 +143,7 @@ export default function BrandPage() {
               alt="KeilHQ Atmospheric Design Principles"
               width={1600}
               height={900}
-              className="w-full h-auto object-contain rounded-lg"
+              className="w-full h-auto object-contain rounded-sm"
             />
           </div>
         </section>
@@ -172,7 +172,7 @@ export default function BrandPage() {
               alt="KeilHQ Enterprise Material Harmony"
               width={1600}
               height={900}
-              className="w-full h-auto object-contain rounded-lg"
+              className="w-full h-auto object-contain rounded-sm"
             />
           </div>
         </section>

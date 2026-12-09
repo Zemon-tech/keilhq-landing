@@ -143,7 +143,7 @@ function renderNode(
 
     case "code":
       return (
-        <pre key={key} className="rounded-lg border border-border bg-card p-4 overflow-x-auto font-mono text-[13px]">
+        <pre key={key} className="rounded-sm border border-border bg-card p-4 overflow-x-auto font-mono text-[13px]">
           <code>{children}</code>
         </pre>
       );

@@ -90,7 +90,7 @@ export function BrandAssetDownload() {
       {/* 2 Side-by-Side Clean Logo Boxes */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Card 1: Light Box with Ink Logo */}
-        <div className="group relative rounded-xl bg-[#FFFFFF] p-12 sm:p-20 flex items-center justify-center min-h-[260px] sm:min-h-[340px] overflow-hidden transition-all shadow-xs">
+        <div className="group relative rounded-sm bg-[#FFFFFF] p-12 sm:p-20 flex items-center justify-center min-h-[260px] sm:min-h-[340px] overflow-hidden transition-all shadow-xs">
           <img
             src="/keilhq.svg"
             alt="KeilHQ Logo - Ink Version"
@@ -133,7 +133,7 @@ export function BrandAssetDownload() {
         </div>
 
         {/* Card 2: Dark Box with Paper Logo */}
-        <div className="group relative rounded-xl bg-[#0C0D0E] p-12 sm:p-20 flex items-center justify-center min-h-[260px] sm:min-h-[340px] overflow-hidden transition-all shadow-xs">
+        <div className="group relative rounded-sm bg-[#0C0D0E] p-12 sm:p-20 flex items-center justify-center min-h-[260px] sm:min-h-[340px] overflow-hidden transition-all shadow-xs">
           <img
             src="/keilhq-white.svg"
             alt="KeilHQ Logo - Inverted Version"

@@ -4,6 +4,10 @@ import React, { useId, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { SegmentedShowcaseData } from "./types";
 import { FeatureVisual } from "./dashboard-visuals";
+import {
+  SEGMENTED_SHOWCASE_BACKGROUNDS,
+  pickSectionBackground,
+} from "./backgrounds";
 
 const EASE_OUT_QUINT = [0.22, 1, 0.36, 1] as const;
 
@@ -12,7 +16,15 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
   const prefersReducedMotion = useReducedMotion();
   const pillGroupId = useId();
 
-  const activeTab = data.tabs.find((t) => t.id === activeId) ?? data.tabs[0];
+  const activeIndex = Math.max(
+    0,
+    data.tabs.findIndex((t) => t.id === activeId)
+  );
+  const activeTab = data.tabs[activeIndex] ?? data.tabs[0];
+  const activeBg = pickSectionBackground(
+    SEGMENTED_SHOWCASE_BACKGROUNDS,
+    activeIndex
+  );
   if (!activeTab) return null;
 
   return (
@@ -70,7 +82,7 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
         </div>
 
         {/* Split Showcase Panel */}
-        <div className="w-full mt-2 rounded-2xl border border-border bg-card/65 p-6 sm:p-10 lg:p-14 text-left overflow-hidden">
+        <div className="w-full mt-2 rounded-sm border border-border bg-card/65 p-6 sm:p-10 lg:p-14 text-left overflow-hidden">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={activeTab.id}
@@ -93,8 +105,17 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
               </div>
 
               <div className="lg:col-span-7 flex items-center justify-center">
-                <div className="w-full max-w-[540px]">
-                  <FeatureVisual visualKey={activeTab.visualKey} />
+                <div
+                  className="relative w-full max-w-[540px] rounded-sm overflow-hidden p-5 sm:p-7 bg-cover bg-center"
+                  style={{ backgroundImage: `url('${activeBg}')` }}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-black/15"
+                  />
+                  <div className="relative z-10 w-full">
+                    <FeatureVisual visualKey={activeTab.visualKey} />
+                  </div>
                 </div>
               </div>
             </motion.div>

@@ -113,7 +113,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         alt={(feature as any).eyebrowText || slug}
         width={1600}
         height={1000}
-        className="w-full h-auto object-cover object-top dark:hidden rounded-lg"
+        className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
         priority
       />
       <Image
@@ -121,7 +121,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         alt={(feature as any).eyebrowText || slug}
         width={1600}
         height={1000}
-        className="w-full h-auto object-cover object-top hidden dark:block rounded-lg"
+        className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
         priority
       />
     </>

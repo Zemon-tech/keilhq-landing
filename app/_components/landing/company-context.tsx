@@ -70,7 +70,7 @@ const SANDSTONE = "#A98563";
 
 function NodeIcon({ Icon, bg }: { Icon: LucideIcon; bg: string }) {
   return (
-    <span className="flex size-7 shrink-0 items-center justify-center rounded-lg" style={{ background: bg }}>
+    <span className="flex size-7 shrink-0 items-center justify-center rounded-sm" style={{ background: bg }}>
       <Icon className="size-3.5 text-white" />
     </span>
   );
@@ -152,7 +152,7 @@ export function CompanyContext() {
     transition: { duration: reduce ? 0 : 0.5, delay: inView ? delay : 0, ease: EASE_BREATHE },
   });
 
-  const card = "rounded-xl border border-border bg-card p-3 shadow-sm";
+  const card = "rounded-sm border border-border bg-card p-3 shadow-sm";
 
   return (
     <section
@@ -264,7 +264,7 @@ export function CompanyContext() {
 
                 {/* ── CONTEXT hub (entrance only, no pulse) ── */}
                 <motion.div
-                  className="absolute flex flex-col items-center justify-center gap-2 rounded-xl bg-foreground shadow-lg"
+                  className="absolute flex flex-col items-center justify-center gap-2 rounded-sm bg-foreground shadow-lg"
                   style={{ left: 204, top: 130, width: 110, height: 96 }}
                   initial={{ opacity: 0, scale: 0.88 }}
                   animate={{ opacity: inView ? 1 : 0, scale: inView ? 1 : 0.88 }}
@@ -360,7 +360,7 @@ export function CompanyContext() {
         >
           {STATS.map(({ Icon, label, desc }) => (
             <div key={label} className="flex items-start gap-3">
-              <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/60">
+              <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-sm border border-border bg-muted/60">
                 <Icon className="size-3.5 text-muted-foreground" />
               </span>
               <div className="flex flex-col gap-0.5">

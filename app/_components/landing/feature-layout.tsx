@@ -207,11 +207,11 @@ export function FeatureLayout({
           </div>
 
           {/* Massive Mockup area - containerless aspect with bottom shadow blend */}
-          <div className="w-full relative rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] mt-8">
+          <div className="w-full relative rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] mt-8">
             <div className="w-full relative">
               {mockup}
               {/* Subtle hairline edge-lit boundary */}
-              <div className="absolute inset-0 rounded-lg border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
+              <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
               
               {/* Bottom shadow blend */}
               <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
@@ -248,7 +248,7 @@ export function FeatureLayout({
                   {/* 2-Column Row: Left reduced image, Right subtext & tags */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     {/* Left Column: Reduced Size Image */}
-                    <div className="lg:col-span-7 relative w-full rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
+                    <div className="lg:col-span-7 relative w-full rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
                       <div className="w-full relative">
                         {sec.lightImage && (
                           <Image
@@ -256,7 +256,7 @@ export function FeatureLayout({
                             alt={sec.title}
                             width={1600}
                             height={1000}
-                            className="w-full h-auto object-cover object-top dark:hidden rounded-xl"
+                            className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
                           />
                         )}
                         {sec.darkImage && (
@@ -265,10 +265,10 @@ export function FeatureLayout({
                             alt={sec.title}
                             width={1600}
                             height={1000}
-                            className="w-full h-auto object-cover object-top hidden dark:block rounded-xl"
+                            className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                           />
                         )}
-                        <div className="absolute inset-0 rounded-xl border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
+                        <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
                         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
                       </div>
                     </div>
@@ -327,7 +327,7 @@ export function FeatureLayout({
                     </div>
 
                     {/* Right Column: Reduced Size Image */}
-                    <div className="lg:col-span-7 relative w-full rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
+                    <div className="lg:col-span-7 relative w-full rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
                       <div className="w-full relative">
                         {sec.lightImage && (
                           <Image
@@ -335,7 +335,7 @@ export function FeatureLayout({
                             alt={sec.title}
                             width={1600}
                             height={1000}
-                            className="w-full h-auto object-cover object-top dark:hidden rounded-xl"
+                            className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
                           />
                         )}
                         {sec.darkImage && (
@@ -344,10 +344,10 @@ export function FeatureLayout({
                             alt={sec.title}
                             width={1600}
                             height={1000}
-                            className="w-full h-auto object-cover object-top hidden dark:block rounded-xl"
+                            className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                           />
                         )}
-                        <div className="absolute inset-0 rounded-xl border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
+                        <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
                         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
                       </div>
                     </div>
@@ -391,7 +391,7 @@ export function FeatureLayout({
                     <InteractiveViewShowcase />
                   ) : (
                     (sec.lightImage || sec.darkImage) && (
-                      <div className="w-full relative rounded-lg overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] mt-4">
+                      <div className="w-full relative rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] mt-4">
                         <div className="w-full relative">
                           {sec.lightImage && (
                             <Image
@@ -399,7 +399,7 @@ export function FeatureLayout({
                               alt={sec.title}
                               width={1600}
                               height={1000}
-                              className="w-full h-auto object-cover object-top dark:hidden rounded-lg"
+                              className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
                             />
                           )}
                           {sec.darkImage && (
@@ -408,10 +408,10 @@ export function FeatureLayout({
                               alt={sec.title}
                               width={1600}
                               height={1000}
-                              className="w-full h-auto object-cover object-top hidden dark:block rounded-lg"
+                              className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                             />
                           )}
-                          <div className="absolute inset-0 rounded-lg border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
+                          <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
                           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
                         </div>
                       </div>

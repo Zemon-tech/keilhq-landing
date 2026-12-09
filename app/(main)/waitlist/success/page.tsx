@@ -53,7 +53,7 @@ export default function WaitlistSuccessPage() {
           </p>
 
           {/* What happens next */}
-          <div className="w-full mt-14 flex flex-col gap-px bg-border/60 border border-border/60 rounded-xl overflow-hidden text-left">
+          <div className="w-full mt-14 flex flex-col gap-px bg-border/60 border border-border/60 rounded-sm overflow-hidden text-left">
             {steps.map((step, i) => (
               <div
                 key={step.title}

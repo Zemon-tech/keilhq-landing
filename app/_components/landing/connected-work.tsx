@@ -76,7 +76,7 @@ function Satellite({ children, className }: { children: React.ReactNode; classNa
   return (
     <div
       className={cn(
-        "rounded-xl border border-border bg-card px-3 py-2.5 text-[11px] leading-snug text-muted-foreground shadow-sm",
+        "rounded-sm border border-border bg-card px-3 py-2.5 text-[11px] leading-snug text-muted-foreground shadow-sm",
         className
       )}
     >
@@ -661,7 +661,7 @@ export function ConnectedWorkSection() {
                     onBlur={() => setFocused(null)}
                     onClick={() => setPinned((p) => (p === i ? null : i))}
                     className={cn(
-                      "w-full cursor-pointer rounded-xl border bg-card p-3.5 text-left shadow-sm outline-none transition-[border-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring/60 xl:p-4",
+                      "w-full cursor-pointer rounded-sm border bg-card p-3.5 text-left shadow-sm outline-none transition-[border-color] duration-300 focus-visible:ring-2 focus-visible:ring-ring/60 xl:p-4",
                       active === i ? "border-foreground/40" : "border-border hover:border-foreground/20"
                     )}
                   >
@@ -672,7 +672,7 @@ export function ConnectedWorkSection() {
                       <span className="flex min-w-0 items-center gap-2.5">
                         {/* Brand-coloured icon badge */}
                         <span
-                          className="flex size-7 shrink-0 items-center justify-center rounded-lg"
+                          className="flex size-7 shrink-0 items-center justify-center rounded-sm"
                           style={{ background: `${n.iconColor}22` }}
                         >
                           <n.Icon className="size-3.5" style={{ color: n.iconColor }} />

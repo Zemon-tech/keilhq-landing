@@ -51,7 +51,7 @@ export async function ChangelogArticle({ slug }: { slug: string }) {
               {entry.title}
             </h1>
             {entry.mockup && (
-              <div className="mt-8 aspect-[16/9] w-full overflow-hidden rounded-lg border border-border bg-card">
+              <div className="mt-8 aspect-[16/9] w-full overflow-hidden rounded-sm border border-border bg-card">
                 <Image
                   src={entry.mockup}
                   alt={entry.title}

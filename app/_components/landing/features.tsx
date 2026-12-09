@@ -173,7 +173,7 @@ export function Features({ data }: FeaturesProps) {
 
           {/* Double-Bezel Mockup Container with layered crossfade */}
           <div className="w-full relative bg-muted/20 dark:bg-card/40 p-1.5 sm:p-2">
-            <div className="w-full relative rounded-lg overflow-hidden bg-background">
+            <div className="w-full relative rounded-sm overflow-hidden bg-background">
               <div className="relative w-full aspect-[16/10] sm:aspect-[16/9] md:aspect-[16/10] overflow-hidden">
                 <AnimatePresence initial={false}>
                   <motion.div

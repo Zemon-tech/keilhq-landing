@@ -174,7 +174,7 @@ export function Hero({
 
       {/* Hero Product Mockup */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 mt-10 sm:mt-14">
-        <div className="relative w-full rounded-lg overflow-hidden">
+        <div className="relative w-full rounded-sm overflow-hidden">
           {heroLightImage && heroDarkImage && heroLightImage !== heroDarkImage ? (
             <>
               <Image
@@ -182,7 +182,7 @@ export function Hero({
                 alt={`${heroTitle} - AI-powered workspace`}
                 width={1600}
                 height={1000}
-                className="w-full h-auto object-cover object-top dark:hidden rounded-lg"
+                className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
                 priority
               />
               <Image
@@ -190,7 +190,7 @@ export function Hero({
                 alt={`${heroTitle} - AI-powered workspace`}
                 width={1600}
                 height={1000}
-                className="w-full h-auto object-cover object-top hidden dark:block rounded-lg"
+                className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                 priority
               />
             </>
@@ -200,7 +200,7 @@ export function Hero({
               alt={`${heroTitle} - AI-powered workspace`}
               width={1600}
               height={1000}
-              className="w-full h-auto object-cover object-top rounded-lg"
+              className="w-full h-auto object-cover object-top rounded-sm"
               priority
             />
           )}

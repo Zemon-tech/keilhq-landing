@@ -28,6 +28,7 @@ const FOOTER_COLUMNS = [
     title: "Product",
     links: [
       { label: "Pricing", href: "/pricing" },
+      { label: "Enterprise", href: "/enterprise" },
       { label: "Now", href: "/now" },
       { label: "Changelog", href: "/now?tab=changelog" },
       { label: "Press", href: "/now?tab=press" },

@@ -30,7 +30,7 @@ import {
 
 function DaySnapshotVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3.5 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-3">
         <div className="flex items-center gap-2">
           <span className="size-2 rounded-full bg-copper" />
@@ -44,7 +44,7 @@ function DaySnapshotVisual() {
       </div>
 
       <div className="grid grid-cols-2 gap-2.5">
-        <div className="rounded-lg border border-border/80 bg-card/60 p-3 flex flex-col gap-1">
+        <div className="rounded-sm border border-border/80 bg-card/60 p-3 flex flex-col gap-1">
           <span className="text-[10.5px] font-medium text-muted-foreground">Current Focus</span>
           <span className="text-[12.5px] font-semibold text-foreground leading-snug">
             Finalize Q4 release spec
@@ -53,7 +53,7 @@ function DaySnapshotVisual() {
             Due 2:00 PM · Deep work
           </span>
         </div>
-        <div className="rounded-lg border border-border/80 bg-card/60 p-3 flex flex-col gap-1">
+        <div className="rounded-sm border border-border/80 bg-card/60 p-3 flex flex-col gap-1">
           <span className="text-[10.5px] font-medium text-muted-foreground">Urgent Blockers</span>
           <span className="text-[12.5px] font-semibold text-foreground leading-snug">
             2 tasks waiting on review
@@ -64,7 +64,7 @@ function DaySnapshotVisual() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-border/80 bg-card/40 p-3 flex flex-col gap-2">
+      <div className="rounded-sm border border-border/80 bg-card/40 p-3 flex flex-col gap-2">
         <div className="flex items-center justify-between text-[11px]">
           <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
             <MessageSquare className="size-3.5 text-indigo dark:text-sandstone" />
@@ -103,8 +103,8 @@ function DaySnapshotVisual() {
 
 function WorkspaceAiVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
-      <div className="rounded-lg border border-border bg-card/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+      <div className="rounded-sm border border-border bg-card/70 px-3.5 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Sparkles className="size-3.5 text-copper shrink-0" />
           <span className="text-[12px] text-foreground font-medium truncate">
@@ -116,7 +116,7 @@ function WorkspaceAiVisual() {
         </span>
       </div>
 
-      <div className="rounded-lg border border-border/80 bg-card/40 p-3.5 flex flex-col gap-2.5">
+      <div className="rounded-sm border border-border/80 bg-card/40 p-3.5 flex flex-col gap-2.5">
         <p className="text-[12px] leading-relaxed text-foreground/90">
           From <span className="font-semibold text-foreground">Acme Q4 Sync</span>, Maya approved
           the onboarding timeline. One blocker remains: API key rotation needs sign-off before Friday.
@@ -135,7 +135,7 @@ function WorkspaceAiVisual() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between rounded-lg border border-copper/25 bg-copper/[0.06] px-3 py-2 text-[11px]">
+      <div className="flex items-center justify-between rounded-sm border border-copper/25 bg-copper/[0.06] px-3 py-2 text-[11px]">
         <span className="font-medium text-foreground">Drafted 2 follow-up tasks for Friday</span>
         <span className="px-2.5 py-1 rounded-md bg-primary text-primary-foreground font-medium text-[10.5px]">
           Review &amp; create
@@ -147,15 +147,15 @@ function WorkspaceAiVisual() {
 
 function AskBusinessVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
-      <div className="rounded-lg border border-border bg-card/70 px-3 py-2 flex items-center gap-2">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+      <div className="rounded-sm border border-border bg-card/70 px-3 py-2 flex items-center gap-2">
         <Sparkles className="size-3.5 text-copper shrink-0" />
         <span className="text-[11.5px] text-foreground font-medium">
           Which retainers have an overdue invoice and a call this week?
         </span>
       </div>
 
-      <div className="flex flex-col divide-y divide-border/70 rounded-lg border border-border/80 bg-card/30 overflow-hidden">
+      <div className="flex flex-col divide-y divide-border/70 rounded-sm border border-border/80 bg-card/30 overflow-hidden">
         {[
           {
             client: "Northstar Studio",
@@ -188,7 +188,7 @@ function AskBusinessVisual() {
 
 function StayInControlVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
       <div className="flex items-center justify-between">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-copper">
           <ShieldCheck className="size-3.5" /> Confirmation required
@@ -196,7 +196,7 @@ function StayInControlVisual() {
         <span className="text-[10.5px] text-muted-foreground">3 proposed changes</span>
       </div>
 
-      <div className="rounded-lg border border-border bg-card/50 p-3 flex flex-col gap-2 text-[11.5px]">
+      <div className="rounded-sm border border-border bg-card/50 p-3 flex flex-col gap-2 text-[11.5px]">
         <div className="flex items-center justify-between">
           <span className="text-foreground font-medium">Move Q4 Spec Review → Thu 10:00 AM</span>
           <span className="text-[10.5px] text-muted-foreground">Calendar</span>
@@ -222,7 +222,7 @@ function StayInControlVisual() {
 function MorningClarityVisual() {
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-2">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-2">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-clay dark:text-sandstone">
           <AlertCircle className="size-3.5" /> Blocked (2)
         </span>
@@ -234,7 +234,7 @@ function MorningClarityVisual() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-2">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-2">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-indigo dark:text-sandstone">
           <MessageSquare className="size-3.5" /> Waiting reply (2)
         </span>
@@ -246,7 +246,7 @@ function MorningClarityVisual() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-2">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-2">
         <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-copper">
           <Clock className="size-3.5" /> Due next (2)
         </span>
@@ -263,7 +263,7 @@ function MorningClarityVisual() {
 
 function DashboardSavedThreadsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[10.5px] text-muted-foreground">
         <span>Saved AI threads</span>
         <span className="text-copper font-medium">@tagged</span>
@@ -286,7 +286,7 @@ function DashboardSavedThreadsVisual() {
 
 function WorkspacePulseVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       {[
         { icon: FileText, label: "Docs", meta: "Q4 Spec edited 12m ago", badge: "Doc" },
         { icon: Mic, label: "Meetings", meta: "Client sync summary ready", badge: "AI" },
@@ -323,7 +323,7 @@ function PromptQuestionsVisual() {
       ].map((q, idx) => (
         <div
           key={q}
-          className={`rounded-lg border px-3 py-2 text-[11px] flex items-center justify-between gap-2 ${
+          className={`rounded-sm border px-3 py-2 text-[11px] flex items-center justify-between gap-2 ${
             idx === 0
               ? "border-copper/40 bg-background text-foreground font-medium shadow-xs"
               : "border-border/80 bg-background/80 text-muted-foreground"
@@ -339,7 +339,7 @@ function PromptQuestionsVisual() {
 
 function ContextPullVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[10.5px] text-muted-foreground">
         <span>Matched workspace sources</span>
         <span className="text-copper font-medium">3 verified</span>
@@ -360,7 +360,7 @@ function ContextPullVisual() {
 
 function ConversationActionVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
       <div className="flex-1 rounded-md border border-border bg-card/70 px-3 py-2.5 flex items-center gap-2">
         <Sparkles className="size-3.5 text-copper shrink-0" />
         <span className="text-[11.5px] font-medium text-foreground">
@@ -391,7 +391,7 @@ function ConversationActionVisual() {
 
 function TrustGroundedVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="text-[11px] font-medium text-foreground bg-card/80 rounded-md px-2.5 py-1.5 border border-border/70">
         Reading live workspace context
       </div>
@@ -420,7 +420,7 @@ function TrustGroundedVisual() {
 
 function TrustPermissionsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span className="inline-flex items-center gap-1.5">
           <Lock className="size-3.5 text-copper" /> Role-scoped access
@@ -443,7 +443,7 @@ function TrustPermissionsVisual() {
 
 function TrustControlVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="flex items-center justify-between text-[11px]">
         <span className="font-semibold text-foreground">Proposed update</span>
         <span className="px-1.5 py-0.5 rounded bg-marigold/15 text-marigold text-[10px] font-medium">
@@ -477,7 +477,7 @@ function StageApprovalCard({
   actionLabel: string;
 }) {
   return (
-    <div className="w-full max-w-[680px] mx-auto rounded-xl border border-border bg-background p-5 sm:p-6 shadow-[0_8px_24px_rgba(23,21,20,0.12)] text-left flex flex-col gap-4">
+    <div className="w-full max-w-[680px] mx-auto rounded-sm border border-border bg-background p-5 sm:p-6 shadow-[0_8px_24px_rgba(23,21,20,0.12)] text-left flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-3.5">
         <div>
           <h4 className="font-display text-[15px] sm:text-[16px] font-semibold text-foreground tracking-tight">
@@ -494,7 +494,7 @@ function StageApprovalCard({
         {items.map((item) => (
           <div
             key={item.title}
-            className="flex items-center justify-between gap-3 rounded-lg border border-border/80 bg-card/60 px-3.5 py-2.5"
+            className="flex items-center justify-between gap-3 rounded-sm border border-border/80 bg-card/60 px-3.5 py-2.5"
           >
             <div className="flex flex-col min-w-0">
               <span className="text-[12.5px] font-medium text-foreground truncate">
@@ -514,7 +514,7 @@ function StageApprovalCard({
 
 function PmViewsSwitcherVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col gap-3 text-left">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2.5">
         <span className="text-[11.5px] font-semibold text-foreground">Q4 Client Portal Sprint</span>
         <div className="inline-flex items-center gap-1 rounded-md bg-muted/80 p-0.5 text-[10.5px]">
@@ -555,7 +555,7 @@ function PmViewsSwitcherVisual() {
 
 function PmAttachedContextVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground pb-1 border-b border-border/60">
         <span>Task #148 · Auth handoff</span>
         <span className="text-[10px] text-copper font-medium">3 linked</span>
@@ -585,7 +585,7 @@ function PmAttachedContextVisual() {
 
 function PmBlockersApprovalVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
       <div className="flex-1 rounded-md border border-clay/30 bg-clay/[0.06] dark:border-sandstone/30 dark:bg-sandstone/[0.08] px-3 py-2.5 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <AlertCircle className="size-3.5 text-clay dark:text-sandstone shrink-0" />
@@ -612,7 +612,7 @@ function PmBlockersApprovalVisual() {
 
 function PmNoBrokenHandoffsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="rounded-md bg-card/80 border border-border/70 px-2.5 py-1.5 text-[11px] font-medium text-foreground flex items-center gap-1.5">
         <Mic className="size-3 text-copper shrink-0" />
         <span>Discovery Call · Acme</span>
@@ -630,7 +630,7 @@ function PmNoBrokenHandoffsVisual() {
 
 function PmFewerMeetingsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Project Pulse</span>
         <span className="text-[10px] text-copper font-medium">78% on track</span>
@@ -648,7 +648,7 @@ function PmFewerMeetingsVisual() {
 
 function PmClearBoundariesVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between rounded-md bg-card/70 px-2.5 py-1.5 text-[11px]">
         <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
           <Users className="size-3 text-copper" /> Company Sprint
@@ -677,7 +677,7 @@ function PmStageCard({
   rows: { left: string; middle: string; right: string }[];
 }) {
   return (
-    <div className="w-full max-w-[680px] mx-auto rounded-xl border border-border bg-background p-5 sm:p-6 shadow-[0_8px_24px_rgba(23,21,20,0.12)] text-left flex flex-col gap-4">
+    <div className="w-full max-w-[680px] mx-auto rounded-sm border border-border bg-background p-5 sm:p-6 shadow-[0_8px_24px_rgba(23,21,20,0.12)] text-left flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 pb-3.5">
         <div>
           <h4 className="font-display text-[15px] sm:text-[16px] font-semibold text-foreground tracking-tight">
@@ -694,7 +694,7 @@ function PmStageCard({
         {rows.map((row) => (
           <div
             key={row.left}
-            className="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_auto] items-center gap-3 rounded-lg border border-border/80 bg-card/60 px-3.5 py-2.5 text-[12px]"
+            className="grid grid-cols-[1fr_auto] sm:grid-cols-[1fr_auto_auto] items-center gap-3 rounded-sm border border-border/80 bg-card/60 px-3.5 py-2.5 text-[12px]"
           >
             <span className="font-medium text-foreground truncate">{row.left}</span>
             <span className="hidden sm:inline text-[11px] text-muted-foreground">{row.middle}</span>
@@ -711,7 +711,7 @@ function PmStageCard({
 function MotionPagesFoldersVisual() {
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5">
         <span className="text-[10.5px] font-medium text-muted-foreground pb-1 border-b border-border/60">
           Acme Portal · Knowledge Base
         </span>
@@ -736,7 +736,7 @@ function MotionPagesFoldersVisual() {
         })}
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col justify-between gap-2">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col justify-between gap-2">
         <div className="flex flex-col gap-1.5">
           <span className="inline-flex items-center gap-1 text-[10.5px] font-semibold text-copper">
             <Sparkles className="size-3" /> AI Writing Help
@@ -760,7 +760,7 @@ function MotionPagesFoldersVisual() {
 
 function MotionFilesVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       {[
         { name: "Q4-Architecture.pdf", size: "2.4 MB", tag: "PDF" },
         { name: "Retainer-Model.xlsx", size: "480 KB", tag: "Sheet" },
@@ -785,7 +785,7 @@ function MotionFilesVisual() {
 
 function MotionFormsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between border-b border-border/60 pb-1.5">
         <span className="text-[11px] font-semibold text-foreground">Client Intake Form</span>
         <span className="text-[10px] text-copper font-medium">Live in Motion</span>
@@ -807,7 +807,7 @@ function MotionFormsVisual() {
 
 function MotionMeetingRecorderVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px]">
         <span className="inline-flex items-center gap-1.5 font-semibold text-foreground">
           <Mic className="size-3.5 text-copper" /> Client Sync · 24m
@@ -831,7 +831,7 @@ function MotionMeetingRecorderVisual() {
 
 function MotionConnectedToolsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       {[
         { name: "Google Drive", status: "Linked · No copies" },
         { name: "Microsoft 365 / OneDrive", status: "Edit Word & Excel" },
@@ -854,7 +854,7 @@ function MotionConnectedToolsVisual() {
 
 function MotionTrustFindVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground border-b border-border/60 pb-1.5">
         Tied to Acme Retainer
       </div>
@@ -875,7 +875,7 @@ function MotionTrustFindVisual() {
 
 function MotionTrustAccessVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span className="inline-flex items-center gap-1.5">
           <Globe className="size-3.5 text-copper" /> Client Read-Only
@@ -898,7 +898,7 @@ function MotionTrustAccessVisual() {
 
 function MotionTrustMeetingsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Call → Next Steps</span>
         <span className="text-[10px] text-copper font-medium">Ready in 4s</span>
@@ -917,14 +917,14 @@ function MotionTrustMeetingsVisual() {
 
 function ChatChannelsDmsVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
         <span className="text-[12px] font-semibold text-foreground"># acme-q4-launch</span>
         <span className="text-[10.5px] text-copper font-medium">Project channel · 5 members</span>
       </div>
 
       <div className="flex flex-col gap-2">
-        <div className="rounded-lg border border-border/80 bg-card/60 p-3 flex flex-col gap-1">
+        <div className="rounded-sm border border-border/80 bg-card/60 p-3 flex flex-col gap-1">
           <div className="flex items-center justify-between text-[10.5px]">
             <span className="font-semibold text-foreground">Maya</span>
             <span className="text-muted-foreground">10:14 AM</span>
@@ -934,7 +934,7 @@ function ChatChannelsDmsVisual() {
           </p>
         </div>
 
-        <div className="rounded-lg border border-border/80 bg-card/40 p-3 flex items-center justify-between gap-2 text-[11px]">
+        <div className="rounded-sm border border-border/80 bg-card/40 p-3 flex items-center justify-between gap-2 text-[11px]">
           <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
             <FileText className="size-3.5 text-copper" /> Onboarding-Spec-v3.md
           </span>
@@ -947,7 +947,7 @@ function ChatChannelsDmsVisual() {
 
 function ChatSmartAlertsVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
         <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-foreground">
           <Bell className="size-3.5 text-copper" /> Inbox Alerts
@@ -962,7 +962,7 @@ function ChatSmartAlertsVisual() {
       ].map((alert) => (
         <div
           key={alert.label}
-          className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-card/60 px-3 py-2 text-[11px]"
+          className="flex items-center justify-between gap-2 rounded-sm border border-border/80 bg-card/60 px-3 py-2 text-[11px]"
         >
           <span className="font-medium text-foreground truncate">{alert.label}</span>
           <span className="px-1.5 py-0.5 rounded bg-muted text-muted-foreground text-[10px] shrink-0">
@@ -977,7 +977,7 @@ function ChatSmartAlertsVisual() {
 function ChatTalkInContextVisual() {
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5">
         <span className="text-[10.5px] font-medium text-muted-foreground">Project Spaces</span>
         {[
           { name: "# sprint-v2-release", unread: "2" },
@@ -998,7 +998,7 @@ function ChatTalkInContextVisual() {
         ))}
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col justify-between gap-2">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col justify-between gap-2">
         <div className="flex flex-col gap-1">
           <span className="text-[10.5px] font-semibold text-copper">Linked to Deliverable</span>
           <p className="text-[11px] text-foreground/90 leading-snug">
@@ -1013,7 +1013,7 @@ function ChatTalkInContextVisual() {
 
 function ChatWaitingRepliesVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[10.5px] text-muted-foreground">
         <span>Waiting on your reply</span>
         <span className="text-copper font-medium">2 direct</span>
@@ -1033,7 +1033,7 @@ function ChatWaitingRepliesVisual() {
 
 function ChatThreadsFilesVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
         <MessageSquare className="size-3.5 text-copper" />
         <span>4 threaded replies</span>
@@ -1048,7 +1048,7 @@ function ChatThreadsFilesVisual() {
 
 function ChatOneClickReadVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
       <div className="flex flex-col gap-1">
         <span className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-foreground">
           <Bell className="size-3.5 text-copper" /> 3 new updates across your projects
@@ -1066,7 +1066,7 @@ function ChatOneClickReadVisual() {
 
 function ChatTrustSignalVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground">Alert preferences</div>
       {[
         { label: "Assigned tasks & mentions", on: true },
@@ -1089,7 +1089,7 @@ function ChatTrustSignalVisual() {
 
 function ChatTrustTiedVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground">Unified delivery</div>
       <div className="rounded-md bg-card/70 px-2.5 py-2 text-[11px] text-foreground/90">
         Chat → Task #148 → Notification
@@ -1101,7 +1101,7 @@ function ChatTrustTiedVisual() {
 
 function ChatTrustPrivateVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span className="inline-flex items-center gap-1.5">
           <Lock className="size-3.5 text-copper" /> Private DM &amp; Groups
@@ -1119,7 +1119,7 @@ function ChatTrustPrivateVisual() {
 
 function IntEverydayToolsVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
         <span className="text-[12px] font-semibold text-foreground">Inbound Stack Sync</span>
         <span className="text-[10.5px] text-copper font-medium">6 active sources</span>
@@ -1135,7 +1135,7 @@ function IntEverydayToolsVisual() {
           return (
             <div
               key={item.label}
-              className="rounded-lg border border-border/80 bg-card/60 px-2.5 py-2 flex items-center gap-2 font-medium text-foreground"
+              className="rounded-sm border border-border/80 bg-card/60 px-2.5 py-2 flex items-center gap-2 font-medium text-foreground"
             >
               <Icon className="size-3.5 text-copper shrink-0" />
               <span className="truncate">{item.label}</span>
@@ -1149,8 +1149,8 @@ function IntEverydayToolsVisual() {
 
 function IntMcpTwoWayVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
-      <div className="rounded-lg border border-border/80 bg-card/60 p-3 flex items-center justify-between gap-2">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+      <div className="rounded-sm border border-border/80 bg-card/60 p-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Terminal className="size-3.5 text-copper shrink-0" />
           <span className="text-[11.5px] font-medium text-foreground truncate">
@@ -1160,7 +1160,7 @@ function IntMcpTwoWayVisual() {
         <span className="text-[10px] text-copper font-medium shrink-0">Status updated</span>
       </div>
 
-      <div className="rounded-lg border border-copper/25 bg-copper/[0.06] p-3 flex items-center justify-between gap-2">
+      <div className="rounded-sm border border-copper/25 bg-copper/[0.06] p-3 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
           <Sparkles className="size-3.5 text-copper shrink-0" />
           <span className="text-[11.5px] font-medium text-foreground truncate">
@@ -1185,7 +1185,7 @@ function IntGoogleMsEmailVisual() {
       ].map((col) => (
         <div
           key={col.title}
-          className="rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5"
+          className="rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5"
         >
           <span className="text-[11px] font-semibold text-foreground">{col.title}</span>
           <span className="text-[10.5px] text-muted-foreground leading-snug">{col.meta}</span>
@@ -1197,7 +1197,7 @@ function IntGoogleMsEmailVisual() {
 
 function IntProductDocsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between rounded-md bg-card/70 px-2.5 py-1.5 text-[11px]">
         <span className="inline-flex items-center gap-1.5 font-medium text-foreground">
           <GitPullRequest className="size-3.5 text-copper" /> GitHub PR #219
@@ -1216,7 +1216,7 @@ function IntProductDocsVisual() {
 
 function IntLeadsCallsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       {["Web Forms & Tally", "Meta Lead Ads & WhatsApp", "Meeting Bots"].map((src) => (
         <div
           key={src}
@@ -1232,7 +1232,7 @@ function IntLeadsCallsVisual() {
 
 function IntKeilMcpVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span className="inline-flex items-center gap-1.5">
           <Terminal className="size-3.5 text-copper" /> KeilHQ MCP
@@ -1248,7 +1248,7 @@ function IntKeilMcpVisual() {
 
 function IntAiConnectorsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span className="inline-flex items-center gap-1.5">
           <Plug className="size-3.5 text-copper" /> Gamma Connector
@@ -1264,7 +1264,7 @@ function IntAiConnectorsVisual() {
 
 function IntTrustAccountVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
         <Lock className="size-3.5 text-copper" /> Per-user OAuth
       </div>
@@ -1278,7 +1278,7 @@ function IntTrustAccountVisual() {
 
 function IntTrustAdminVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground">Admin Connector Policy</div>
       <div className="flex items-center justify-between rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px]">
         <span className="text-foreground font-medium">Gamma MCP</span>
@@ -1294,7 +1294,7 @@ function IntTrustAdminVisual() {
 
 function IntTrustApprovalVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Gamma wants to create a deck</span>
       </div>
@@ -1313,7 +1313,7 @@ function IntTrustApprovalVisual() {
 
 function CrmShapePipelineVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col gap-2.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col gap-2.5 text-left">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 pb-2">
         <span className="text-[11.5px] font-semibold text-foreground">Deals &amp; Onboarding</span>
         <div className="inline-flex items-center gap-1 rounded-md bg-muted/80 p-0.5 text-[10px]">
@@ -1350,7 +1350,7 @@ function CrmShapePipelineVisual() {
 
 function CrmCaptureLeadsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       {[
         { src: "Tally & Web Forms", tag: "Auto" },
         { src: "Meta Lead Ads & WhatsApp", tag: "Live" },
@@ -1370,7 +1370,7 @@ function CrmCaptureLeadsVisual() {
 
 function CrmAgentEnrichMiniVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Acme Corp</span>
         <span className="px-2 py-0.5 rounded bg-primary text-primary-foreground text-[10px]">
@@ -1386,7 +1386,7 @@ function CrmAgentEnrichMiniVisual() {
 
 function CrmSalesToDeliveryVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
       <div className="rounded-md border border-copper/30 bg-copper/[0.06] px-3 py-2 flex flex-col gap-0.5">
         <span className="text-[10px] font-semibold text-copper">Deal Won · $32,000</span>
         <span className="text-[11.5px] font-semibold text-foreground">Acme Q4 Retainer</span>
@@ -1410,7 +1410,7 @@ function CrmSalesToDeliveryVisual() {
 
 function CrmTrustHandoffsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground">Connected Workspace</div>
       {["Deal record & promises", "Discovery call notes", "Delivery project"].map((item) => (
         <div
@@ -1427,7 +1427,7 @@ function CrmTrustHandoffsVisual() {
 
 function CrmTrustApprovalVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="text-[11px] font-semibold text-foreground">Confirm record deletion</div>
       <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px] text-muted-foreground">
         Remove 2 duplicate archived contacts?
@@ -1446,7 +1446,7 @@ function CrmTrustApprovalVisual() {
 
 function CrmTrustPermissionsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
         <Lock className="size-3.5 text-copper" /> Deal Database Access
       </div>
@@ -1464,7 +1464,7 @@ function CrmTrustPermissionsVisual() {
 
 function FinInvoicesRetainersVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-2.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-2.5 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
         <span className="text-[12px] font-semibold text-foreground">Invoice #1042 · Acme Corp</span>
         <span className="px-2 py-0.5 rounded bg-copper/12 text-copper text-[10.5px] font-medium">
@@ -1478,7 +1478,7 @@ function FinInvoicesRetainersVisual() {
       ].map((inv) => (
         <div
           key={inv.label}
-          className="flex items-center justify-between gap-2 rounded-lg border border-border/80 bg-card/60 px-3 py-2 text-[11px]"
+          className="flex items-center justify-between gap-2 rounded-sm border border-border/80 bg-card/60 px-3 py-2 text-[11px]"
         >
           <span className="font-medium text-foreground truncate">{inv.label}</span>
           <div className="flex items-center gap-2 shrink-0">
@@ -1493,7 +1493,7 @@ function FinInvoicesRetainersVisual() {
 
 function FinBankImportVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
         <span className="text-[12px] font-semibold text-foreground">Statement_Nov.pdf</span>
         <span className="text-[10.5px] text-copper font-medium">PDF · Image · CSV · Excel</span>
@@ -1522,7 +1522,7 @@ function FinBankImportVisual() {
 
 function FinCashFlowVisual() {
   return (
-    <div className="w-full rounded-xl border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-4 sm:p-5 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none flex flex-col gap-3 text-left">
       <div className="flex items-center justify-between border-b border-border/70 pb-2.5">
         <span className="text-[12px] font-semibold text-foreground">Operating Book · Cash Flow</span>
         <span className="text-[10.5px] text-copper font-medium">Live on Dashboard</span>
@@ -1535,7 +1535,7 @@ function FinCashFlowVisual() {
         ].map((kpi) => (
           <div
             key={kpi.label}
-            className="rounded-lg border border-border/80 bg-card/60 p-2.5 flex flex-col gap-0.5"
+            className="rounded-sm border border-border/80 bg-card/60 p-2.5 flex flex-col gap-0.5"
           >
             <span className="text-[10px] text-muted-foreground">{kpi.label}</span>
             <span className={`text-[12.5px] font-semibold ${kpi.tone}`}>{kpi.val}</span>
@@ -1549,14 +1549,14 @@ function FinCashFlowVisual() {
 function FinBentoInvoicesVisual() {
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5">
         <span className="text-[10.5px] font-semibold text-copper">Pulled from CRM</span>
         <span className="text-[11.5px] font-semibold text-foreground">Acme Corp · Billing</span>
         <span className="text-[10.5px] text-muted-foreground">
           GST/Tax ID, address &amp; retainer terms pre-filled
         </span>
       </div>
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col justify-between gap-2">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col justify-between gap-2">
         <div className="flex items-center justify-between text-[11px]">
           <span className="font-semibold text-foreground">Invoice #1042</span>
           <span className="text-copper font-medium">Sent by email</span>
@@ -1575,7 +1575,7 @@ function FinBentoInvoicesVisual() {
 
 function FinBentoStatementsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Bank Statement Import</span>
         <span className="text-[10px] text-copper">Auto-categorized</span>
@@ -1593,7 +1593,7 @@ function FinBentoStatementsVisual() {
 
 function FinBentoPulseVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-2 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px]">
         <span className="font-semibold text-foreground">Monthly Cash Flow</span>
         <span className="text-copper font-semibold">+$29.2k</span>
@@ -1607,7 +1607,7 @@ function FinBentoPulseVisual() {
 
 function FinBentoConnectWorkVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3.5 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-left">
       <div className="rounded-md border border-border bg-card/70 px-3 py-2 flex flex-col gap-0.5">
         <span className="text-[10px] font-medium text-muted-foreground">Client Book</span>
         <span className="text-[11.5px] font-semibold text-foreground">Acme Portal Ledger</span>
@@ -1631,7 +1631,7 @@ function FinBentoConnectWorkVisual() {
 
 function FinTrustPrivacyVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
         <Lock className="size-3.5 text-copper" /> Book Permissions
       </div>
@@ -1649,7 +1649,7 @@ function FinTrustPrivacyVisual() {
 
 function FinTrustCollectionsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Northstar Studio</span>
         <span className="text-clay dark:text-sandstone text-[10px]">Invoice Overdue</span>
@@ -1663,7 +1663,7 @@ function FinTrustCollectionsVisual() {
 
 function FinTrustOpsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
         <Receipt className="size-3.5 text-copper" /> Built for Daily Ops
       </div>
@@ -1677,7 +1677,7 @@ function FinTrustOpsVisual() {
 function OrgBentoRbacVisual() {
   return (
     <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-left">
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5">
         <span className="text-[10.5px] font-semibold text-copper">Isolated Workspaces</span>
         <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[11px] font-medium text-foreground">
           Personal Workspace · Private
@@ -1687,7 +1687,7 @@ function OrgBentoRbacVisual() {
         </div>
       </div>
 
-      <div className="rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5">
+      <div className="rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5">
         <span className="text-[10.5px] font-medium text-muted-foreground">Team Roles (RBAC)</span>
         <div className="flex flex-wrap gap-1 text-[10px] font-medium">
           {["Owner", "Admin", "Manager", "Member", "Guest"].map((role, idx) => (
@@ -1710,7 +1710,7 @@ function OrgBentoRbacVisual() {
 
 function OrgBentoSessionsVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>MacBook Pro · Chrome</span>
         <span className="text-[10px] text-copper">Current</span>
@@ -1725,7 +1725,7 @@ function OrgBentoSessionsVisual() {
 
 function OrgBentoTokensVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Agent API Tokens</span>
         <span className="text-[10px] text-copper">Active</span>
@@ -1739,7 +1739,7 @@ function OrgBentoTokensVisual() {
 
 function OrgBentoPersonalizeVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Theme &amp; Dashboard</span>
         <span className="text-[10px] text-muted-foreground">Light / Dark</span>
@@ -1753,7 +1753,7 @@ function OrgBentoPersonalizeVisual() {
 
 function OrgBentoBillingVisual() {
   return (
-    <div className="w-full rounded-lg border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
+    <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-1.5 text-left">
       <div className="flex items-center justify-between text-[11px] font-semibold text-foreground">
         <span>Plan &amp; Data Export</span>
         <span className="text-[10px] text-copper">14 / 20 seats</span>
@@ -1767,7 +1767,7 @@ function OrgBentoBillingVisual() {
 
 function OrgTrustBoundariesVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
         <Lock className="size-3.5 text-copper" /> Guest Scope
       </div>
@@ -1785,7 +1785,7 @@ function OrgTrustBoundariesVisual() {
 
 function OrgTrustLoginsVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground">Individual Accounts</div>
       <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px] text-foreground/90">
         Own login · Own OAuth · Instant revoke
@@ -1796,7 +1796,7 @@ function OrgTrustLoginsVisual() {
 
 function OrgTrustExportVisual() {
   return (
-    <div className="w-full max-w-[260px] rounded-xl border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
+    <div className="w-full max-w-[260px] rounded-sm border border-border bg-background p-3.5 shadow-[0_2px_10px_rgba(23,21,20,0.06)] dark:shadow-none flex flex-col gap-2 text-left">
       <div className="text-[11px] font-semibold text-foreground">Full Data Ownership</div>
       <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px] text-copper font-medium">
         Transparent billing · 1-click export

@@ -66,7 +66,7 @@ export function InteractiveViewShowcase() {
               <button
                 key={view.id}
                 onClick={() => setActiveIndex(idx)}
-                className={`text-left p-4 rounded-xl transition-all duration-300 border ${
+                className={`text-left p-4 rounded-sm transition-all duration-300 border ${
                   isActive
                     ? "border-zinc-300 dark:border-white/15 bg-zinc-100/80 dark:bg-white/[0.04] shadow-sm"
                     : "border-transparent hover:bg-zinc-100/50 dark:hover:bg-white/[0.02] text-zinc-500 dark:text-zinc-400"
@@ -102,7 +102,7 @@ export function InteractiveViewShowcase() {
         </div>
 
         {/* Right Column: Reduced Mockup Container with cross-fade */}
-        <div className="lg:col-span-7 relative w-full rounded-xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
+        <div className="lg:col-span-7 relative w-full rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
           <div className="w-full relative aspect-[16/10] overflow-hidden">
             {viewsData.map((view, idx) => {
               const isActive = idx === activeIndex;
@@ -117,14 +117,14 @@ export function InteractiveViewShowcase() {
                     src={view.lightImage}
                     alt={view.title}
                     fill
-                    className="object-cover object-top dark:hidden rounded-xl"
+                    className="object-cover object-top dark:hidden rounded-sm"
                     priority={idx === 0}
                   />
                   <Image
                     src={view.darkImage}
                     alt={view.title}
                     fill
-                    className="object-cover object-top hidden dark:block rounded-xl"
+                    className="object-cover object-top hidden dark:block rounded-sm"
                     priority={idx === 0}
                   />
                 </div>

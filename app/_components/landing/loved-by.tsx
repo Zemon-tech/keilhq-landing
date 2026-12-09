@@ -80,7 +80,7 @@ export function LovedBy({ data }: { data?: any } = {}) {
             {testimonials.map((t: any, idx: number) => {
               if (t.isHighlighted) {
                 return (
-                  <div key={idx} className="flex flex-col justify-between p-8 rounded-lg min-h-[300px] border border-[var(--color-marigold)]/40 bg-[var(--color-marigold)] text-[#171514]">
+                  <div key={idx} className="flex flex-col justify-between p-8 rounded-sm min-h-[300px] border border-[var(--color-marigold)]/40 bg-[var(--color-marigold)] text-[#171514]">
                     <p className="text-[15px] sm:text-[16px] font-medium leading-[1.6] tracking-[0.01em] text-[#171514]">
                       &ldquo;{t.quote}&rdquo;
                     </p>
@@ -106,7 +106,7 @@ export function LovedBy({ data }: { data?: any } = {}) {
               }
 
               return (
-                <div key={idx} className="flex flex-col justify-between p-8 rounded-lg min-h-[300px] border border-border bg-card shadow-sm">
+                <div key={idx} className="flex flex-col justify-between p-8 rounded-sm min-h-[300px] border border-border bg-card shadow-sm">
                   <p className="text-[15px] sm:text-[16px] font-normal leading-[1.6] tracking-[0.01em] text-muted-foreground">
                     &ldquo;{t.quote}&rdquo;
                   </p>

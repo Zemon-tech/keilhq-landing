@@ -89,7 +89,7 @@ export default function PrivacyPage() {
                 <li>Authenticating user access and managing organizations, spaces, and subscriptions.</li>
                 <li>Detecting, preventing, and responding to technical bugs, security threats, or unauthorized access.</li>
               </ul>
-              <div className="p-5 rounded-lg border border-border bg-card text-foreground text-[14px] leading-relaxed my-2">
+              <div className="p-5 rounded-sm border border-border bg-card text-foreground text-[14px] leading-relaxed my-2">
                 <strong className="font-semibold block mb-1">AI Privacy Guarantee:</strong>
                 KeilHQ offers AI-assisted workflows and smart scheduling. <span className="underline decoration-muted-foreground/40">We do not use your private workspace data, documents, tasks, team chats, or third-party integration data to train generalized AI/ML foundation models.</span> Processing for AI features occurs ephemerally over encrypted channels solely to serve your specific in-app requests.
               </div>
@@ -130,7 +130,7 @@ export default function PrivacyPage() {
               </div>
 
               {/* Mandatory Google Limited Use Statement */}
-              <div className="p-5 rounded-lg border border-primary/20 bg-primary/5 text-foreground text-[14px] leading-relaxed my-2">
+              <div className="p-5 rounded-sm border border-primary/20 bg-primary/5 text-foreground text-[14px] leading-relaxed my-2">
                 <strong className="font-semibold block mb-1">Google API Limited Use Disclosure:</strong>
                 KeilHQ&apos;s use and transfer to any other app of information received from Google APIs will adhere to the{" "}
                 <a
