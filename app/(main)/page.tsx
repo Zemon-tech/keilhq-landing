@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Hero } from "@/components/landing/hero";
-import { IntegrationCloud } from "@/components/landing/integration-cloud";
-import { ConnectedWorkSection } from "@/components/landing/connected-work";
-import { Features, StickyScrollSection } from "@/components/landing/features";
-import { LovedBy } from "@/components/landing/loved-by";
-import { Blogs } from "@/components/landing/blogs";
-import { FinalCta } from "@/components/landing/final-cta";
-import { getNowFeed } from "@/lib/now";
-import { HOMEPAGE } from "@/lib/site-content";
+import { Hero } from "@/_components/landing/hero";
+import { IntegrationCloud } from "@/_components/landing/integration-cloud";
+import { ConnectedWorkSection } from "@/_components/landing/connected-work";
+import { Features, StickyScrollSection } from "@/_components/landing/features";
+import { LovedBy } from "@/_components/landing/loved-by";
+import { Blogs } from "@/_components/landing/blogs";
+import { FinalCta } from "@/_components/landing/final-cta";
+import { getNowFeed } from "@/_lib/now";
+import { HOMEPAGE } from "@/_lib/site-content";
 
 const PAGE_TITLE = "KeilHQ - Your team's work, all in one place";
 const PAGE_DESCRIPTION =

@@ -1,8 +1,7 @@
 import { MetadataRoute } from "next";
-import { getManualFeatures, getManualFeature, FEATURE_FALLBACK_IMAGES } from "@/lib/features";
-import { getBlogPosts } from "@/cms/helpers/blog";
-import { getChangelogs } from "@/cms/helpers/changelog";
-import { HOMEPAGE } from "@/lib/site-content";
+import { getManualFeatures, getManualFeature, FEATURE_FALLBACK_IMAGES } from "@/_lib/features";
+import { getBlogPosts, getChangelogs } from "@/_lib/content";
+import { HOMEPAGE } from "@/_lib/site-content";
 
 /* ─── Sitemap ───────────────────────────────────────────────────────────────
    Runs on every build, so CMS content (blog, changelog) is picked up
@@ -42,7 +41,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: "/about",      priority: 0.8, freq: "monthly" },
     { route: "/now",        priority: 0.8, freq: "daily" },
     { route: "/brand",      priority: 0.6, freq: "monthly",  images: brandImages },
-    { route: "/llms.txt",   priority: 0.7, freq: "daily" },
     { route: "/privacy",    priority: 0.4, freq: "yearly" },
     { route: "/terms",      priority: 0.4, freq: "yearly" },
   ];
@@ -72,7 +70,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
   });
 
-  // ── Blog posts (Keystatic, regenerates on build) ──
+  // ── Blog posts (local content, regenerates on build) ──
   const blogPosts = await getBlogPosts();
   const blogEntries: MetadataRoute.Sitemap = blogPosts.map((post) => ({
     url: `${baseUrl}/now/${post.slug}`,
@@ -84,7 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : {}),
   }));
 
-  // ── Changelog entries (Keystatic, regenerates on build) ──
+  // ── Changelog entries (local content, regenerates on build) ──
   const changelogs = await getChangelogs();
   const changelogEntries: MetadataRoute.Sitemap = changelogs.map((entry: any) => ({
     url: `${baseUrl}/now/${entry.slug}`,

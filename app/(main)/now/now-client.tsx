@@ -1,11 +1,11 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { type NowItem, type NowTab } from "@/lib/now";
-import { NowTabs } from "@/components/now/now-tabs";
-import { AllSections, NowGrid } from "@/components/now/now-grids";
-import { FinalCta } from "@/components/landing/final-cta";
-import { HOMEPAGE } from "@/lib/site-content";
+import { type NowItem, type NowTab } from "@/_lib/now";
+import { NowTabs } from "@/_components/now/now-tabs";
+import { AllSections, NowGrid } from "@/_components/now/now-grids";
+import { FinalCta } from "@/_components/landing/final-cta";
+import { HOMEPAGE } from "@/_lib/site-content";
 
 function matchesQuery(item: NowItem, q: string): boolean {
   return (

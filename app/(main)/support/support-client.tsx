@@ -25,9 +25,9 @@ import {
   LifeBuoy,
   Zap,
 } from "lucide-react";
-import { FAQ_SECTION } from "@/lib/site-content";
-import { WAITLIST_URL } from "@/lib/waitlist";
-import { trackStartFreeClick, trackCtaClick } from "@/lib/analytics";
+import { FAQ_SECTION } from "@/_lib/site-content";
+import { WAITLIST_URL } from "@/_lib/site-content";
+import { trackStartFreeClick, trackCtaClick } from "@/_lib/analytics";
 
 const SUPPORT_EMAIL = "hello@keilhq.in";
 const SUPPORT_SUBJECT = "Support%20request";

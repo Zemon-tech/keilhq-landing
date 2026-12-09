@@ -9,7 +9,7 @@ import { MetadataRoute } from "next";
    AEO reference: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide */
 
 export default function robots(): MetadataRoute.Robots {
-  const disallowedPaths = ["/api/", "/_next/", "/admin/", "/keystatic/"];
+  const disallowedPaths = ["/api/", "/_next/"];
 
   return {
     rules: [

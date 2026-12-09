@@ -23,46 +23,7 @@ const APP_URL = "https://app.Keilhq.in";
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Apply Basic Authentication to Keystatic admin + admin tools (not API routes)
-  if (pathname.startsWith("/keystatic") || pathname.startsWith("/admin")) {
-    const adminUser = process.env.KEYSTATIC_ADMIN_USER;
-    const adminPass = process.env.KEYSTATIC_ADMIN_PASS;
-
-    // Enforce basic auth if administrative credentials are configured
-    if (adminUser && adminPass) {
-      const authHeader = request.headers.get("authorization");
-
-      if (authHeader) {
-        try {
-          const authValue = authHeader.split(" ")[1];
-          const decoded = atob(authValue);
-          const colonIndex = decoded.indexOf(":");
-          
-          if (colonIndex !== -1) {
-            const user = decoded.substring(0, colonIndex);
-            const password = decoded.substring(colonIndex + 1);
-
-            if (user === adminUser && password === adminPass) {
-              return NextResponse.next();
-            }
-          }
-        } catch {
-          // If decoding fails, fall through to prompt credentials again
-        }
-      }
-
-      return new NextResponse("Unauthorized", {
-        status: 401,
-        headers: {
-          "WWW-Authenticate": 'Basic realm="Keystatic CMS Admin Panel"',
-        },
-      });
-    }
-
-    return NextResponse.next();
-  }
-
-  // 2. Apply auth redirection for homepage visitors
+  // 1. Apply auth redirection for homepage visitors
   if (pathname === "/") {
     // Check for the shared non-sensitive session marker cookie ("keilhq_session=1")
     // written to .keilhq.in by the Vite web application at app.keilhq.in
@@ -100,9 +61,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: [
-    "/",
-    "/keystatic/:path*",
-    "/admin/:path*",
-  ],
+  matcher: ["/"],
 };

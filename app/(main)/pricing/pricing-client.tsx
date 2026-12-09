@@ -7,9 +7,9 @@ import {
   Check,
   ChevronDown,
 } from "lucide-react";
-import { WAITLIST_URL } from "@/lib/waitlist";
-import { trackStartFreeClick } from "@/lib/analytics";
-import { FinalCta } from "@/components/landing/final-cta";
+import { WAITLIST_URL } from "@/_lib/site-content";
+import { trackStartFreeClick } from "@/_lib/analytics";
+import { FinalCta } from "@/_components/landing/final-cta";
 
 /* ─── Detailed KeilHQ vs Alternatives Comparison Data ─────────────────────── */
 interface ComparisonRow {

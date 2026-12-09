@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { DM_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { cn } from "@/lib/utils";
-import { ThemeProvider } from "@/components/theme-provider";
-import SmoothScrolling from "@/components/smooth-scrolling";
-import { JsonLd } from "@/components/json-ld";
-import { SITE_SETTINGS } from "@/lib/site-content";
-import { Navbar } from "@/components/landing/navbar";
-import { Footer } from "@/components/landing/footer";
-import { PostHogProvider } from "@/components/posthog-provider";
+import { cn } from "@/_lib/utils";
+import { ThemeProvider } from "@/_components/theme-provider";
+import SmoothScrolling from "@/_components/smooth-scrolling";
+import { JsonLd } from "@/_components/json-ld";
+import { SITE_SETTINGS } from "@/_lib/site-content";
+import { Navbar } from "@/_components/landing/navbar";
+import { Footer } from "@/_components/landing/footer";
+import { PostHogProvider } from "@/_components/posthog-provider";
 
 const dmSans = DM_Sans({
   weight: ["400", "500", "600", "700"],

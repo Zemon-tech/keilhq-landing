@@ -2,9 +2,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { getManualFeature, getManualFeatures, FEATURE_FALLBACK_IMAGES as FALLBACK_IMAGES } from "@/lib/features";
-import { FeatureLayout } from "@/components/landing/feature-layout";
-import { WAITLIST_URL } from "@/lib/waitlist";
+import { getManualFeature, getManualFeatures, FEATURE_FALLBACK_IMAGES as FALLBACK_IMAGES } from "@/_lib/features";
+import { FeatureLayout } from "@/_components/landing/feature-layout";
+import { WAITLIST_URL } from "@/_lib/site-content";
 
 /* ── Fallback hero titles ── */
 const FALLBACK_TITLES: Record<string, string> = {

@@ -1,5 +1,5 @@
 import type { NextRequest } from "next/server";
-import { renderOgCover } from "@/lib/og-cover";
+import { renderOgCover } from "@/_lib/og-cover";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;

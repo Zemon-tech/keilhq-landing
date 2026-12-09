@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { getBlogPost, getBlogPosts } from "@/cms/helpers/blog";
-import { getChangelogs } from "@/cms/helpers/changelog";
-import { BlogArticle } from "@/components/now/blog-article";
-import { ChangelogArticle } from "@/components/now/changelog-article";
+import { getBlogPost, getBlogPosts, getChangelogs } from "@/_lib/content";
+import { BlogArticle } from "@/_components/now/blog-article";
+import { ChangelogArticle } from "@/_components/now/changelog-article";
 
 const BASE_URL = "https://keilhq.in";
 

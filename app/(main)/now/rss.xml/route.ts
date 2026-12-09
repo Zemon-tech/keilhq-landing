@@ -1,4 +1,4 @@
-import { getNowFeed } from "@/lib/now";
+import { getNowFeed } from "@/_lib/now";
 
 // Always serve fresh content, never use the static build cache for the feed.
 export const dynamic = "force-dynamic";

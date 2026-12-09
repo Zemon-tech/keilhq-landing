@@ -47,3 +47,6 @@ cms/__generated__
 *.tsbuildinfo
 next-env.d.ts
 
+
+# generated content
+app/_content/__generated__

@@ -1,4 +1,4 @@
-import { OG_SIZE, renderOgCover } from "@/lib/og-cover";
+import { OG_SIZE, renderOgCover } from "@/_lib/og-cover";
 
 export const size = OG_SIZE;
 export const contentType = "image/png";

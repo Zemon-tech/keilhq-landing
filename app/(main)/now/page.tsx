@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { getNowFeed, NOW_TABS, type NowTab } from "@/lib/now";
-import { getBlogPosts } from "@/cms/helpers/blog";
-import { getChangelogs } from "@/cms/helpers/changelog";
+import { getNowFeed, NOW_TABS, type NowTab } from "@/_lib/now";
+import { getBlogPosts, getChangelogs } from "@/_lib/content";
 import { NowClient } from "./now-client";
 
 const BASE_URL = "https://keilhq.in";

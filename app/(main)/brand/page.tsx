@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { BrandColorPalette } from "@/components/brand/brand-color-palette";
-import { BrandTypographySpecimen } from "@/components/brand/brand-typography-specimen";
-import { BrandAssetDownload } from "@/components/brand/brand-asset-download";
+import { BrandColorPalette } from "@/_components/brand/brand-color-palette";
+import { BrandTypographySpecimen } from "@/_components/brand/brand-typography-specimen";
+import { BrandAssetDownload } from "@/_components/brand/brand-asset-download";
 
 const PAGE_TITLE = "Brand - Visual Identity & Assets";
 const PAGE_DESCRIPTION =
