@@ -154,12 +154,12 @@ export default function EnterprisePage() {
                 key={logo.name}
                 src={logo.src}
                 alt={logo.name}
-                className="h-6 w-auto object-contain grayscale contrast-125 dark:invert"
+                className="h-10 w-auto object-contain grayscale contrast-125 dark:invert"
               />
             ))}
           </div>
 
-          <div className="relative mt-16 rounded-[4px] border border-border bg-card p-3 sm:p-4 text-left">
+          <div className="relative mt-16 rounded-[4px] p-3 sm:p-4 text-left">
             <div className="relative overflow-hidden rounded-[2px]">
               <ThemedShot
                 name="home-hero"
@@ -171,9 +171,6 @@ export default function EnterprisePage() {
                 aria-hidden="true"
                 className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
               />
-              <p className="absolute left-[3%] bottom-[22%] text-[17px] text-white">It&apos;s</p>
-              <p className="absolute left-[12%] bottom-[12%] text-[17px] text-white">helping</p>
-              <p className="absolute left-[24%] bottom-[3%] text-[17px] text-white">Guardex AI</p>
             </div>
           </div>
         </div>
@@ -253,7 +250,7 @@ export default function EnterprisePage() {
                   <img
                     src={s.customerLogo}
                     alt={s.customerName}
-                    className="relative z-10 h-8 w-auto max-w-[70%] object-contain brightness-0 invert"
+                    className="relative z-10 h-10 w-auto max-w-[70%] object-contain brightness-0 invert"
                   />
                 ) : (
                   <span className="relative z-10 font-display text-xl text-white">
