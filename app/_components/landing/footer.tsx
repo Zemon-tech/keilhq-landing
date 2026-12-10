@@ -50,7 +50,7 @@ const FOOTER_COLUMNS = [
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Legal & Trust", href: "/legal" },
+      { label: "Legal", href: "/legal" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },
     ],
