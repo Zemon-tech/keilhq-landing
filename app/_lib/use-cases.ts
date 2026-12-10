@@ -118,7 +118,7 @@ export const USE_CASES: UseCaseData[] = [
     howItWorks: steps("pm-step", [
       ["Create a space", "Give every project its own home", "Invite your team, set roles, and keep the board, docs, and chat for the project in one space."],
       ["Plan", "Write the brief and make the tasks", "Put the goal and owners in a Motion page, then create tasks by hand or by asking the assistant. Give each task an owner and a due date."],
-      ["Work", "Move cards as work happens", "Use the board, list, or calendar. Mark what blocks what with dependencies, and sync dated tasks with Google Calendar."],
+      ["Work", "Move cards as work happens", "Use the board, list, or calendar. Mark what blocks what with dependencies, and sync dated tasks with Google Calendar. Due-soon emails go out on their own."],
       ["Review", "Review weekly, not daily", "Record the weekly review, approve the tasks it proposes, and ask the assistant for a summary of what got done."],
     ]),
     outcomes: outcomes("pm-out", "Fewer status questions, fewer lost decisions, and a calm weekly rhythm.", [
@@ -163,7 +163,7 @@ export const USE_CASES: UseCaseData[] = [
       ["Agree", "Agree what done means", "Make stages, due dates, and done mean the same thing in every space."],
       ["Save views", "Save a few views for the team", "Create Due this week, Overdue, Blocked, and No owner or date, then pin them."],
       ["Automate", "Let the work update itself", "Connect GitHub so a merged pull request completes its task, and record planning calls to capture decisions."],
-      ["Summarize", "Send one weekly summary", "Ask the assistant to draft what finished and what is blocked, edit it, and share it."],
+      ["Summarize", "Send one weekly summary", "Ask the assistant to draft what finished and what is blocked, edit it, and share it. A scheduled report is not built, so use a recurring task as the weekly prompt."],
     ]),
     outcomes: outcomes("tp-out", "A reviewed summary replaces hours of collecting updates.", [
       ["Status in minutes", "A reviewed draft replaces hours of collecting updates by message.", "Time saved", 2],
@@ -206,7 +206,7 @@ export const USE_CASES: UseCaseData[] = [
     howItWorks: steps("cm-step", [
       ["Record", "Set up a Clients database", "Track contract dates, monthly value, owner, and health in one table."],
       ["Space", "Open a space for each client", "Connect it to the record so the work, docs, and meetings sit under the same name."],
-      ["Capture", "Capture requests and calls", "Use one intake form, record client calls, and approve the tasks they create."],
+      ["Capture", "Capture requests and calls", "Use one intake form, let clients book a call from a booking page, record the calls, and approve the tasks they create."],
       ["Update", "Send a weekly update", "Draft it from done work, share it as a view-only page, and see whether the client opened it."],
     ]),
     outcomes: outcomes("cm-out", "Requests, history, and updates stop depending on one person's memory.", [
@@ -306,7 +306,7 @@ export const USE_CASES: UseCaseData[] = [
     goodToKnow: {
       ...grid("lg-know", "Good to know", [
         ["No sequences or dialer", "A person sends every message, so heavy outbound teams will want a sequencing tool alongside."],
-        ["Bookings are not CRM records", "Booking pages create calendar events only."],
+        ["No routing or campaign dashboard", "Assign leads by hand or with a saved view, and group by source to compare campaigns."],
         ["Test links on a phone", "Form links and booking pages show a desktop-only screen on phones."],
       ]),
       ctaLabel: "Explore CRM",
@@ -337,7 +337,7 @@ export const USE_CASES: UseCaseData[] = [
     ]),
     howItWorks: steps("crm-step", [
       ["Shape", "Shape your pipeline", "Create Leads, Companies, and Deals, and edit the stages to match how you sell."],
-      ["Log", "Log every touch", "Add notes, calls, and emails from the record, and set a dated next step."],
+      ["Log", "Log every touch", "Add notes and calls, send email from the record with an AI draft, and set a dated next step."],
       ["Prepare", "Prepare for and record calls", "Ask the assistant for a call brief, then record the call and approve the CRM updates it proposes."],
       ["Review", "Review stalled deals weekly", "Open the Stalled view, check time-in-stage badges, and add up value by stage."],
     ]),
@@ -382,7 +382,7 @@ export const USE_CASES: UseCaseData[] = [
     howItWorks: steps("le-step", [
       ["Fields", "Add the fields to fill", "Industry, size, website, and key people stay empty until research runs."],
       ["Brief", "Describe a good fit", "Write a short research brief in Motion for the assistant to follow."],
-      ["Research", "Run research on a record", "It searches the web, fills empty fields, and adds a dated summary with its sources."],
+      ["Research", "Run research on a record", "It searches the web, fills empty fields, and adds a dated summary with its sources. Cheaper sources come first, and paid lookups come last."],
       ["Draft", "Ask for contacts and draft", "Request a work email or phone for a named person, then edit the drafted message and send it."],
     ]),
     outcomes: outcomes("le-out", "Less time opening tabs, better first messages.", [
@@ -393,7 +393,7 @@ export const USE_CASES: UseCaseData[] = [
     ]),
     goodToKnow: {
       ...grid("le-know", "Good to know", [
-        ["Contact lookups are paid", "Email and phone lookups use a paid provider and run only when you ask. Confirm billing before a large batch."],
+        ["Contact lookups are paid", "Email and phone lookups use a paid provider and run only when you ask, not when a lead arrives. Confirm billing before a large batch."],
         ["A person checks every summary", "AI summaries help you prepare. Verify names and figures before they reach a proposal."],
         ["Public data is still personal data", "Check the data protection rules in the markets you write to."],
       ]),
@@ -427,7 +427,7 @@ export const USE_CASES: UseCaseData[] = [
       ["Intake", "One form for every request", "Sales, support, and customer success log the account, the problem, and a link."],
       ["Triage", "Triage on a board", "Merge duplicates, restate the problem, and move requests from New to Planned."],
       ["Spec", "Write the spec and link the task", "Draft the spec in Motion with live co-editing, and connect it to the task."],
-      ["Ship", "Ship and close the loop", "Connect GitHub so a merged pull request completes the task, then tell the accounts that asked."],
+      ["Ship", "Ship and close the loop", "Connect GitHub so a merged pull request completes the task, then tell the accounts that asked. The assistant or a skill drafts release notes from closed tasks."],
     ]),
     outcomes: outcomes("pd-out", "Build with evidence, and keep customers informed.", [
       ["Demand by account", "See which customers asked, so you can weigh requests by who is asking.", "Evidence", 2],
@@ -520,7 +520,7 @@ export const USE_CASES: UseCaseData[] = [
     outcomes: outcomes("mc-out", "Decisions turn into owned work the same day.", [
       ["Same-day follow-up", "Tasks exist before the next meeting starts.", "Speed", 2],
       ["Decisions you can search", "Ask what was decided in June, and get the answer with its source.", "Memory", 1],
-      ["Fewer follow-up emails", "The summary and the tasks replace the recap message.", "Less admin", 1],
+      ["Fewer follow-up emails", "The summary and the tasks replace the recap message, and due dates trigger due-soon emails.", "Less admin", 1],
       ["Works in place of", "Meeting-bot note takers, follow-up recap emails, and typing action items by hand.", "Replaces", 2],
     ]),
     goodToKnow: {
@@ -689,7 +689,7 @@ export const USE_CASES: UseCaseData[] = [
     ]),
     howItWorks: steps("tc-step", [
       ["Audit", "List every tool", "Write down the owner, seats, monthly cost, and last use. Check bank statements."],
-      ["Decide", "Mark replace, partly, or keep", "Docs, tasks, meeting notes, and a light CRM often overlap. Chat and accounting often stay."],
+      ["Decide", "Mark replace, partly, or keep", "Docs, tasks, meetings, chat, mail, forms, expense tracking, and a light CRM can overlap. Accounting and a help desk usually stay."],
       ["Count", "Run the numbers per seat", "KeilHQ is priced per seat for everyone, so count the whole team against what you would cancel."],
       ["Pilot", "Pilot, run in parallel, then cancel", "Move one workflow, keep the old tool read-only for two weeks, and cancel at renewal."],
     ]),
@@ -697,7 +697,7 @@ export const USE_CASES: UseCaseData[] = [
       ["Fewer logins", "One place to look instead of six.", "Simplicity", 2],
       ["Less copy and paste", "A decision, a task, and a deal no longer get typed into three tools.", "Efficiency", 1],
       ["A clearer bill", "Savings appear when the tools you cancel cost more per seat than KeilHQ does.", "Cost", 1],
-      ["Works in place of", "A wiki and a tracker, a meeting-notes tool, and a light CRM.", "Replaces", 2],
+      ["Works in place of", "A wiki and a tracker, a meeting-notes tool, forms and expense tools, and a light CRM.", "Replaces", 2],
     ]),
     goodToKnow: {
       ...grid("tc-know", "Good to know", [
@@ -751,6 +751,270 @@ export const USE_CASES: UseCaseData[] = [
       ]),
       ctaLabel: "Explore the dashboard",
       ctaHref: "/features/smart-dashboard",
+    },
+  },
+
+  // ── 16. Plan roadmaps, sprints and milestones ────────────────────────────
+  {
+    slug: "roadmap-planning",
+    title: "Turn a goal into a plan with dates",
+    shortTitle: "Planning",
+    headline: "Plan the work, see what is at risk, and hit the date.",
+    subtitle:
+      "Break a goal into milestones, ordered tasks, and dates, then check progress on a calendar and a track view every week.",
+    summary: "Milestones, dependencies, and a calendar view, with the assistant drafting the first plan.",
+    audience: "Project managers, product leads, and founders who plan launches.",
+    feature: { label: "Project Management", href: "/features/task-management" },
+    heroMockup: {
+      light: `${T}/tasks-calendarview-light.png`,
+      dark: `${T}/tasks-calendarview-dark.png`,
+      alt: "KeilHQ calendar view of milestones",
+    },
+    problems: grid("rm-problem", "Sound familiar?", [
+      ["\u201CWe have a launch date but no plan.\u201D", "Draft milestones and tasks from your goal with the assistant."],
+      ["\u201CI can't tell which milestone is late.\u201D", "Check milestone tasks against dates on the Track and Calendar views."],
+      ["\u201CMarketing and engineering use different tools.\u201D", "One task type works for a simple checklist or a plan with dependencies."],
+    ]),
+    howItWorks: steps("rm-step", [
+      ["Space", "Create a space for the project", "Use one space per project, or one shared space with a parent task for each project."],
+      ["Draft", "Write the goal and milestones", "Ask the assistant to draft milestones and tasks from your goal, then edit the draft."],
+      ["Order", "Add milestones and dependencies", "Name each milestone parent task with an outcome and a date, and link handoffs between people or teams only."],
+      ["Review", "Review each cycle", "Keep a saved view for the next 14 days, check Track and Calendar weekly, and record the cycle review."],
+    ]),
+    outcomes: outcomes("rm-out", "Milestones, owners, and dates in one place instead of in someone's head.", [
+      ["A plan people can follow", "Everyone sees the milestones, who owns them, and what leads to the date.", "Clarity", 2],
+      ["Late work seen early", "Milestone tasks against their dates show what is at risk this week.", "Early signal", 1],
+      ["One tool for every team", "Simple checklists and dependency-heavy work use the same tasks.", "Shared tool", 1],
+      ["Works in place of", "A planning spreadsheet, a separate roadmap document, and a second planning tool.", "Replaces", 2],
+    ]),
+    goodToKnow: {
+      ...grid("rm-know", "Good to know", [
+        ["No sprint object", "Backlog-to-sprint planning, burndown, and velocity are not built. Use a two-week due-date window and a saved view."],
+        ["No milestone object", "A milestone is a parent task with a label and subtasks under it."],
+        ["No roadmap page", "Track and Calendar show dated tasks. There are no themes or quarters, so keep Linear or Jira beside it if you need sprints."],
+      ]),
+      ctaLabel: "Explore Project Management",
+      ctaHref: "/features/task-management",
+    },
+  },
+
+  // ── 17. Books, transactions and finance reports ──────────────────────────
+  {
+    slug: "finance-books",
+    title: "Keep your books and cash flow in one place",
+    shortTitle: "Books",
+    headline: "Know what you spend, what renews, and how long your cash lasts.",
+    subtitle:
+      "Record income and expenses across books, import bank statements, track recurring costs, and read profit and runway.",
+    summary: "Books, vendors, recurring costs, statement import, and profit and runway reports.",
+    audience: "Founders and finance leads who run the books themselves.",
+    feature: { label: "Finance", href: "/features/finance" },
+    heroMockup: {
+      light: `${F}/finance-reports-light.png`,
+      dark: `${F}/finance-reports-dark.png`,
+      alt: "KeilHQ finance reports",
+    },
+    problems: grid("bk-problem", "Sound familiar?", [
+      ["\u201CI don't know what we spend on subscriptions.\u201D", "Mark recurring costs with an interval and a next date."],
+      ["\u201CMonth-end reconciliation eats a weekend.\u201D", "Import the statement monthly and set each line's status."],
+      ["\u201CI want a runway number without a model.\u201D", "Read income, spend, and runway on the Finance dashboard."],
+    ]),
+    howItWorks: steps("bk-step", [
+      ["Books", "Create a book for each company", "Set the currency, and keep personal and company money apart."],
+      ["Accounts", "Add accounts and vendors", "Add bank, UPI, and card accounts, plus vendors for every recurring cost."],
+      ["Record", "Record spend and attach receipts", "Add each transaction and attach the receipt file when you record it, not at month end."],
+      ["Reconcile", "Import and reconcile each month", "Upload the statement, check the column mapping, then mark lines matched or reconciled."],
+    ]),
+    outcomes: outcomes("bk-out", "Every cost on one list, and cash you can read.", [
+      ["Every cost in one list", "Expenses, subscriptions, and income across books, accounts, and vendors.", "One place", 2],
+      ["A faster month end", "Receipts are attached and statements imported, so matching is not done from memory.", "Time saved", 1],
+      ["Profit and runway in view", "Reports show income, spend, profit, and runway in months.", "Cash flow", 1],
+      ["Works in place of", "Expense spreadsheets, receipt folders, and subscription trackers.", "Replaces", 2],
+    ]),
+    goodToKnow: {
+      ...grid("bk-know", "Good to know", [
+        ["Statement upload, not a live feed", "Import monthly. Bank and UPI lines come from the file you upload."],
+        ["You set the status", "Matched and reconciled are set by a person. Automatic month-end matching is not confirmed."],
+        ["Not accounting software", "Tax filing, payroll, and statutory books stay with your accountant."],
+      ]),
+      ctaLabel: "Explore Finance",
+      ctaHref: "/features/finance",
+    },
+  },
+
+  // ── 18. Team chat and one triaged inbox ──────────────────────────────────
+  {
+    slug: "inbox-triage",
+    title: "Check one inbox, not three",
+    shortTitle: "Inbox",
+    headline: "One inbox for your mail, with the important messages first.",
+    subtitle:
+      "Connect your email accounts, sort mail into views and rules, and turn requests into tasks without leaving the workspace.",
+    summary: "Several mailboxes, views, and rules in one place, with chat beside the work.",
+    audience: "Account managers, founders, and anyone with several inboxes.",
+    feature: { label: "Inbox & Chat", href: "/features/inbox" },
+    heroMockup: {
+      light: "/mockups/messages/message-light.png",
+      dark: "/mockups/messages/message-dark.png",
+      alt: "KeilHQ inbox and team chat",
+    },
+    problems: grid("ib-problem", "Sound familiar?", [
+      ["\u201CI check three inboxes.\u201D", "Connect your Google and Zoho mailboxes in one place."],
+      ["\u201CImportant mail drowns in newsletters.\u201D", "Mark senders Important and keep promotions out of the main view."],
+      ["\u201CA teammate asked in chat and I forgot.\u201D", "Ask the assistant to create a task from the thread."],
+    ]),
+    howItWorks: steps("ib-step", [
+      ["Connect", "Connect your accounts", "Add each Google or Zoho mailbox."],
+      ["Rules", "Create views and rules", "Make a view for each client or project, and mark the senders that matter as Important."],
+      ["Triage", "Read the Important view first", "Reply with snippets from slash commands, then move on to everything else."],
+      ["Tasks", "Turn requests into tasks", "Ask the assistant to create a task from a thread, and use team chat for the rest."],
+    ]),
+    outcomes: outcomes("ib-out", "One place to look, and requests that do not get forgotten.", [
+      ["One place to look", "Every connected mailbox shows up in one inbox.", "Simplicity", 2],
+      ["Important mail first", "Views and rules put the messages that matter at the top.", "Focus", 1],
+      ["Requests that become tasks", "Anything with an owner and a date moves into a task.", "Follow-through", 1],
+      ["Works in place of", "Several mail tabs, rules set up in each inbox, and forgotten chat requests.", "Replaces", 2],
+    ]),
+    goodToKnow: {
+      ...grid("ib-know", "Good to know", [
+        ["Google and Zoho only", "Titan Mail and generic IMAP are not supported."],
+        ["Rules are yours", "You set Important and category rules. Automatic spam or marketing classification is not built."],
+        ["No one-click email to task", "Inbound mail is not linked to CRM records, so ask the assistant to create the task."],
+      ]),
+      ctaLabel: "Explore Inbox & Chat",
+      ctaHref: "/features/inbox",
+    },
+  },
+
+  // ── 19. Docs, wiki, files, forms and feedback ────────────────────────────
+  {
+    slug: "docs-wiki-forms",
+    title: "Write it down once, share it, and hear back",
+    shortTitle: "Docs & forms",
+    headline: "Docs, a wiki, files, and forms that send feedback where you can act on it.",
+    subtitle:
+      "Write and share pages together, keep a wiki in folders, and collect feedback with forms that land in a CRM database.",
+    summary: "Co-edited docs, wiki folders, files, and forms with analytics.",
+    audience: "Ops leads, product teams, and team leads.",
+    feature: { label: "Motion Docs", href: "/features/docs-notes" },
+    heroMockup: {
+      light: `${M}/motion-page-light.png`,
+      dark: `${M}/motion-page-dark.png`,
+      alt: "KeilHQ Motion docs",
+    },
+    problems: grid("dw-problem", "Sound familiar?", [
+      ["\u201CWhere is the spec?\u201D", "Keep specs and a wiki in Motion folders."],
+      ["\u201CWe collect feedback in three places.\u201D", "One form writes responses into a CRM database."],
+      ["\u201CI shared a doc and don't know if anyone read it.\u201D", "Share links show views and unique visitors."],
+    ]),
+    howItWorks: steps("dw-step", [
+      ["Folders", "Set up your folders", "Use Specs, Meetings, Wiki, and Files, with one owner for each folder."],
+      ["Write", "Write and share together", "Co-edit a page live, then send a share link."],
+      ["Form", "Build a feedback form", "Link it to a CRM database, and add a source to the link with a UTM parameter."],
+      ["Review", "Read analytics and triage", "Check views and completion, then move responses into a triage list."],
+    ]),
+    outcomes: outcomes("dw-out", "Everything findable, and feedback that is counted.", [
+      ["Everything findable", "Pages, files, and meeting notes live in one searchable place.", "Search", 2],
+      ["Feedback that is counted", "Responses land in a database with analytics instead of three inboxes.", "Feedback", 1],
+      ["Docs you can see were read", "Share links show views and visitors.", "Analytics", 1],
+      ["Works in place of", "Docs scattered across drives, a separate form tool, and feedback in email.", "Replaces", 2],
+    ]),
+    goodToKnow: {
+      ...grid("dw-know", "Good to know", [
+        ["Not a drive with sync", "Store reference files. Google Drive is linked by reference, and not every file type is confirmed as indexed."],
+        ["No survey module", "A form with rating or choice questions works as a survey."],
+        ["Forms on a phone", "Forms show the desktop-only screen on phones today."],
+      ]),
+      ctaLabel: "Explore Motion Docs",
+      ctaHref: "/features/docs-notes",
+    },
+  },
+
+  // ── 20. Support ticket to resolution ─────────────────────────────────────
+  {
+    slug: "support-tickets",
+    title: "Take a customer problem from ticket to fix",
+    shortTitle: "Support",
+    headline: "Track every customer problem from the first message to the fix.",
+    subtitle:
+      "A small team does not need a help desk. A form, a Tickets database, and linked bug tasks keep support and engineering on the same page.",
+    summary: "A support form, a Tickets list, linked bug tasks, and replies from the record.",
+    audience: "Support leads, account managers, and engineering managers on small teams.",
+    feature: { label: "CRM", href: "/features/crm" },
+    heroMockup: {
+      light: `${C}/crm-lists-light.png`,
+      dark: `${C}/crm-lists-dark.png`,
+      alt: "KeilHQ tickets list",
+    },
+    problems: grid("st-problem", "Sound familiar?", [
+      ["\u201CA customer wrote in twice and nobody replied.\u201D", "Log every ticket in one list with an owner."],
+      ["\u201CSupport and engineering use different tools.\u201D", "Link a bug task to the ticket, synced with GitHub."],
+      ["\u201CI can't see which customers a bug affects.\u201D", "Each ticket links to its customer record and its task."],
+    ]),
+    howItWorks: steps("st-step", [
+      ["Form", "Add a support form", "It writes each new ticket into a Tickets database."],
+      ["Triage", "Triage on a list", "Move records through New, Triaged, In progress, Waiting on customer, and Resolved."],
+      ["Bug", "Create a linked bug task", "Link the record to a task, which connects to a GitHub issue."],
+      ["Close", "Reply and resolve", "Email the customer from the record and mark the ticket Resolved."],
+    ]),
+    outcomes: outcomes("st-out", "Nothing unanswered, and one view of what is open.", [
+      ["Nothing goes unanswered", "Every ticket has an owner, a status, and a logged first reply.", "Reliability", 2],
+      ["Support and engineering aligned", "Bug tasks link to the tickets they fix.", "Alignment", 1],
+      ["Open tickets in one view", "A saved view shows the oldest open tickets first.", "Visibility", 1],
+      ["Works in place of", "Support in a shared inbox, bug reports in chat, and spreadsheet ticket logs.", "Replaces", 2],
+    ]),
+    goodToKnow: {
+      ...grid("st-know", "Good to know", [
+        ["No help desk", "There are no queues, SLAs, shared inbox, macros, or customer portal. At volume, use Freshdesk, Zendesk, or Intercom beside KeilHQ."],
+        ["Replies are not linked back", "Inbound replies do not attach to the record, so log the key ones as notes."],
+        ["No severity model", "Use task priority and due dates, and your own severity field."],
+      ]),
+      ctaLabel: "Explore CRM",
+      ctaHref: "/features/crm",
+    },
+  },
+
+  // ── 21. AI assistant for research and workspace work ─────────────────────
+  {
+    slug: "ai-research",
+    title: "Let the AI do the research and the legwork",
+    shortTitle: "AI research",
+    headline: "Ask once, and get research, a written doc, and the follow-up tasks.",
+    subtitle:
+      "The assistant reads your tasks, docs, meetings, and CRM, runs web research, and does multi-step work that you approve.",
+    summary: "Questions with sources, web research, and multi-step work with approvals.",
+    audience: "Everyone, from founders to sales and product teams.",
+    feature: { label: "AI & Intelligence", href: "/features/ai-intelligence" },
+    heroMockup: {
+      light: `${D}/ai-chat-light.png`,
+      dark: `${D}/ai-chat-dark.png`,
+      alt: "KeilHQ AI assistant",
+    },
+    problems: grid("ar-problem", "Sound familiar?", [
+      ["\u201CThe chatbot doesn't know our customers.\u201D", "The assistant reads your own tasks, pages, meetings, and CRM."],
+      ["\u201CI paste the same context every time.\u201D", "Your workspace context is already there, with sources."],
+      ["\u201CI want research written up as a doc.\u201D", "Ask for the research and the Motion doc in one request."],
+    ]),
+    howItWorks: steps("ar-step", [
+      ["Ask", "Ask a workspace question", "Get an answer with sources from your own work."],
+      ["Research", "Run web research", "Ask for a researched brief, then open the sources."],
+      ["Do", "Ask for multi-step work", "Research a topic, write a Motion doc, and assign a review task in one request."],
+      ["Approve", "Approve and review", "Writes show approval cards. Edit the doc and tasks, then turn repeat work into a skill."],
+    ]),
+    outcomes: outcomes("ar-out", "Answers from your own data, and chores done in one request.", [
+      ["Answers from your own data", "The assistant cites your tasks, pages, meetings, and CRM records.", "Grounded", 2],
+      ["Research without tab hopping", "Web research and the write-up happen in the same place.", "Research", 1],
+      ["Chores done in one request", "Research, a doc, and a task, each approved by you.", "Legwork", 1],
+      ["Works in place of", "A separate chatbot for work questions, copy and paste into AI chats, and manual research write-ups.", "Replaces", 2],
+    ]),
+    goodToKnow: {
+      ...grid("ar-know", "Good to know", [
+        ["Token use is pooled", "Each seat has a monthly token pool, so check the quota for your plan."],
+        ["Check the research", "Open the sources before you use a finding."],
+        ["No schedules or finished decks", "Agents run when asked, and a finished slide deck is not confirmed."],
+      ]),
+      ctaLabel: "Explore AI & Intelligence",
+      ctaHref: "/features/ai-intelligence",
     },
   },
 ];

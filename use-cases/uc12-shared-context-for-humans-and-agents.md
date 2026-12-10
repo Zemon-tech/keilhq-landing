@@ -113,6 +113,7 @@ Live check needed: step 5 (citation display) and step 8 (what the export contain
 - **Healthtech.** Store de-identified knowledge only, such as payer rules written with synthetic examples ([case study](../case-studies/healthtech-product-development-team.md)).
 - **Regulated work.** Use the data export manifest as an audit aid, not as a compliance claim.
 
+- **Company knowledge base (draft goal).** Wiki folders and files in Motion form the base; see [UC19](uc19-docs-wiki-forms-and-feedback.md). Ask questions through the assistant ([UC21](uc21-ai-assistant-research-and-agentic-work.md)).
 ## 7. Getting started
 
 **Prerequisites.** Decide the rule for what must never be stored; name a context owner; list the ten decisions someone new would ask about.

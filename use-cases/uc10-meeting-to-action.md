@@ -112,6 +112,8 @@ Live check needed: step 3 (extension installation and sign-in), step 6 (wording 
 - **India and multilingual teams.** Strongest differentiator; test on your mix of languages and terms. The agritech case study applies it to farmer interviews.
 - **Regulated work.** Do not record calls that contain restricted personal data (see the healthtech case study).
 
+- **Create a meeting and invite people (draft goal).** Create the event in Calendar with guests and a Meet link; the invite email goes out ([UC03](uc03-client-management-and-collaboration.md)).
+- **Follow-ups from the meeting (draft goal).** Approved proposals become tasks with due dates, which trigger the due-soon emails. Automatic follow-up emails to attendees are not built.
 ## 7. Getting started
 
 **Prerequisites.** A Chromium browser, microphone permission, a paid plan if you need diarization, consent wording, a named approver per meeting.

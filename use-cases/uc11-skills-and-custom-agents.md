@@ -106,6 +106,8 @@ Live check needed: steps 2 and 4 (the frontmatter auto-repair and the `@` picker
 - **Operations.** SOPs from recorded walkthroughs; weekly review summaries.
 - **Regulated work.** Add "never include personal data" to every skill; do not mention clients by name in shared skill text.
 
+- **Schedule an agent and share agents (draft goals).** Neither is built: agents run when someone invokes them and are personal. Skills are the shared unit. Both stay listed as goals; the constraints above still apply.
+- **Everyday use of skills and agents.** See [UC21](uc21-ai-assistant-research-and-agentic-work.md) for how the assistant uses them in daily work.
 ## 7. Getting started
 
 **Prerequisites.** An admin or space manager; a chosen process; a place to collect feedback.

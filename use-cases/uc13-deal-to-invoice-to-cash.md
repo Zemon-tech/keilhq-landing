@@ -110,6 +110,7 @@ Live check needed: step 2 (linkage and who sees the book), step 8 (how well OCR 
 - **Multi-currency.** Six currencies listed in the docs; exchange handling is manual.
 - **Regulated sectors.** Finance data is sensitive; restrict book roles and rely on the export manifest as evidence, not as certification.
 
+- **Books, imports, recurring costs and reports (draft goals).** See [UC17](uc17-finance-books-and-reporting.md). Invoices are created and emailed here; there is no online payment link, and client details are typed in.
 ## 7. Getting started
 
 **Prerequisites.** A finance owner, your invoice details (legal name, address, tax IDs, bank details), a list of recurring clients, and the accountant's requirements.

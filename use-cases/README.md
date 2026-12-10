@@ -25,6 +25,12 @@
 | 13 | Go from deal to invoice to cash | Founder, finance, account manager | [uc13](uc13-deal-to-invoice-to-cash.md) |
 | 14 | Consolidate tools and cut the software bill | Founder, ops, finance | [uc14](uc14-tool-consolidation-and-bill-reduction.md) |
 | 15 | Run a one-person or very small team | Solo founder, freelancer, indie builder | [uc15](uc15-solo-and-micro-team-operating-system.md) |
+| 16 | Plan roadmaps, sprints and milestones | Project manager, product lead, founder | [uc16](uc16-project-planning-roadmap-and-milestones.md) |
+| 17 | Run books, transactions and finance reports | Founder, finance lead | [uc17](uc17-finance-books-and-reporting.md) |
+| 18 | Use team chat and one triaged inbox | Everyone, account managers | [uc18](uc18-team-conversation-and-mailbox-triage.md) |
+| 19 | Keep docs, wiki, files, forms and feedback | Ops lead, product, team leads | [uc19](uc19-docs-wiki-forms-and-feedback.md) |
+| 20 | Take a support ticket to resolution | Support lead, account manager, engineering manager | [uc20](uc20-support-ticket-to-resolution.md) |
+| 21 | Use the AI assistant for research and workspace work | Everyone | [uc21](uc21-ai-assistant-research-and-agentic-work.md) |
 
 Shared copy-paste material (CRM field sets, naming rules, skill and agent templates, checklists): [templates-and-playbooks.md](templates-and-playbooks.md).
 
@@ -86,10 +92,10 @@ Fit ratings: **Strong** (best option or close), **Good** (works well with a know
 | Outbound SDR team at volume | **Partial** | Prospecting and enrichment help; no sending engine | Apollo, Clay and sequencing tools | 5, 7 |
 | Marketing and growth | **Partial** | Briefs, campaign tasks, forms and attribution capture | No email campaigns, social scheduling, SEO or web analytics | 5, 1 |
 | Customer success and account management (B2B) | **Good** | Account records, onboarding lists, meetings, renewals as tasks | Gainsight-type health scoring is not there | 3, 4 |
-| Customer support (tickets, queues, SLAs) | **Not today** | No help desk | Freshdesk, Zendesk, Intercom | none |
+| Customer support (tickets, queues, SLAs) | **Not today** | No help desk | Freshdesk, Zendesk, Intercom | 20 (closest setup) |
 | Design and creative | **Partial** | Briefs, review tasks, client sharing | No design proofing or annotation; Figma stays | 3, 1 |
 | Operations and PMO (single company) | **Good** | Spaces, dependencies, approvals, recurring tasks | No Gantt or resource timesheets; Asana and Monday are stronger for portfolios | 1, 2 |
-| Finance and bookkeeping | **Partial** | Invoices, multi-currency, bank-statement import, runway view | Not accounting, tax filing or payroll; QuickBooks, Tally, Zoho Books stay | 13 |
+| Finance and bookkeeping | **Partial** | Invoices, multi-currency, bank-statement import, runway view | Not accounting, tax filing or payroll; QuickBooks, Tally, Zoho Books stay | 13, 17 |
 | HR, people, recruiting | **Not today** | No ATS, HRIS or payroll. A custom CRM list can track candidates informally | Greenhouse, Lever, Keka, Zoho People | none |
 | Legal and compliance operations | **Partial** | Docs, approvals, data export for evidence | No contract lifecycle or e-signature | 12 |
 | Hardware and deeptech product teams | **Good** | Decisions, tests and suppliers beside firmware and cloud tasks | No PLM, BOM or change orders | 8, 10 (+ case study) |

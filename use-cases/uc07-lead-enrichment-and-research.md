@@ -104,6 +104,10 @@ Live check needed: step 3 (the record-level research button and how long it runs
 - **Services and consulting.** Research the buyer's recent news and hiring.
 - **Regulated or personal-data-heavy markets.** Do not enrich consumer data; confirm legal basis and records of consent.
 
+- **Find and enrich leads; waterfall enrichment (draft goal).** The CRM agent's instructions describe a waterfall order (cheaper sources first, paid lookup after) with web search, `find_contact_info` and `research_crm_record`. Test the order on your own data and check cost per lookup.
+- **ICP match and custom formulas (draft goal).** The agent can find leads that match an ICP you describe. A stored ICP score or formula field is not built.
+- **Inbound lead enrichment (draft goal).** Enrichment runs when you or the agent trigger it; there is no automatic enrich-on-arrival rule.
+- **Brief before the next call (draft goal).** Ask the assistant to summarise a record, its touches and recent meetings, then enrich missing fields.
 ## 7. Getting started
 
 **Prerequisites.** A CRM database with the fields above, an approver for lookups, a decision on consent and data handling, and a monthly budget.

@@ -112,6 +112,7 @@ Live check needed: step 1 (what a one-seat company organisation costs and shows)
 - **Small agencies.** See [UC03](uc03-client-management-and-collaboration.md) and the growth-agency study.
 - **Anyone handling regulated data.** Not recommended without security documents.
 
+- **Solo use of the new pages.** Finance books ([UC17](uc17-finance-books-and-reporting.md)), one inbox ([UC18](uc18-team-conversation-and-mailbox-triage.md)) and assistant research ([UC21](uc21-ai-assistant-research-and-agentic-work.md)) apply with one seat.
 ## 7. Getting started
 
 **Prerequisites.** A Google account for calendar and mail; a GitHub account if you build; a list of products or clients; a decision on personal or company organisation.

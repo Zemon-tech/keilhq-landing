@@ -99,6 +99,10 @@ External context: Atlassian's 2026 report puts finding information (51%) and mee
 - **Software teams.** Add GitHub sync ([UC08](uc08-product-development-tracking.md)).
 - **Regulated work.** Keep restricted data out of tasks and Motion (see the healthtech case study); no e-signatures or validated quality system.
 
+- **Projects for any kind of team (draft goal).** The same task can be a title and a date (marketing checklist, sales follow-up) or carry subtasks, dependencies and linked docs (development). Several projects fit in one space with parent tasks; use one space per project when permissions differ. Planning detail is in [UC16](uc16-project-planning-roadmap-and-milestones.md).
+- **Follow-ups and notifications (draft goal).** Tasks send due-soon emails from the notification worker, and recurring tasks cover rituals. Automatic follow-up nudges for stalled tasks were not found in the code.
+- **Report on a project (draft goal).** Counts by status and due date come from saved views and Analytics ([UC02](uc02-team-progress-and-workload.md)). The assistant can summarise a space on request. There is no one-click project report document.
+- **GitHub (draft goal: commits, PRs, issues, changelog).** See [UC08](uc08-product-development-tracking.md) and [UC09](uc09-engineer-and-ai-agent-tracking.md). Changelog generation is not a built-in action; use a release-notes skill ([UC11](uc11-skills-and-custom-agents.md)).
 ## 7. Getting started
 
 **Prerequisites.** One owner account, a Google account if you want calendar sync, a list of current projects with owners.

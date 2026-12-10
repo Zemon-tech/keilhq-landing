@@ -113,6 +113,7 @@ Live check needed: step 3 for each IDE, and what a reviewer sees when GitHub syn
 - **Regulated software.** Agents must not log secrets or customer data; the steering file should say so, and tokens expire.
 - **Teams on other IDE agents.** Expect to wire MCP by hand; templates cover Kiro and Antigravity.
 
+- **Track IDE agent activity through Keil MCP (draft goal).** This is the page's main flow. Agents call `start_work`, `log_activity`, `update_description` and `set_status`; notes appear on the task as "via agent". Only tasks are exposed, not docs or CRM.
 ## 7. Getting started
 
 **Prerequisites.** Developers on Kiro or Antigravity, a company (non-personal) organisation so the Activity tab is visible, GitHub linked to the space, and an approved convention.

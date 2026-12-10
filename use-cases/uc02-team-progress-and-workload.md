@@ -102,6 +102,8 @@ Live check needed: step 6, the per-person workload prompt, was not tested; the a
 - **Software and hardware.** Add GitHub sync; add cross-space dependencies for hardware-to-firmware handoffs (see the [deeptech case study](../case-studies/deeptech-hardware-product-development-team.md)).
 - **Regulated industries.** Do not put restricted data in task text; keep progress notes de-identified.
 
+- **Track team progress and milestones (draft goal).** Use saved views, counts and due dates; milestones are parent tasks (see [UC16](uc16-project-planning-roadmap-and-milestones.md)). There is no dedicated milestone tracker or sprint report.
+- **Project and team progress report (draft goal).** The AI task summaries and the assistant give a written status on request. A scheduled or one-click report is not built; ask the assistant each week or use a recurring task as the prompt.
 ## 7. Getting started
 
 **Prerequisites.** Tasks with owners and dates in at least one space; GitHub linked if you have code; leads with manager roles.

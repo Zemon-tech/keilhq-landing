@@ -109,6 +109,9 @@ Live check needed: step 8 (what the tracking branch is set to per repo), and wha
 - **Agritech and field products.** Interviews in Indian languages are transcribed; field reports arrive by form ([case study](../case-studies/agritech-product-development-team.md)).
 - **Healthtech.** Keep patient data out; use the pattern for rule knowledge and project work ([case study](../case-studies/healthtech-product-development-team.md)).
 
+- **Bug and issue tracking (draft goal).** GitHub issues sync with tasks; use tasks with priority and assignees as the bug board. There is no severity model or SLA. Support-ticket flow is in [UC20](uc20-support-ticket-to-resolution.md).
+- **Changelog (draft goal).** Release notes are drafted by the assistant or a skill from closed tasks and PRs; there is no automatic changelog page.
+- **Product feedback and surveys (draft goal).** See [UC19](uc19-docs-wiki-forms-and-feedback.md).
 ## 7. Getting started
 
 **Prerequisites.** GitHub access for repo links; a PM or product ops owner; a decision on PR naming; GTM teams willing to use one form.

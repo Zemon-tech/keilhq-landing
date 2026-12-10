@@ -104,6 +104,10 @@ Live check needed: steps 3 and 5 (Meta app setup and webhook verification take r
 - **India-based teams.** WhatsApp and telephony logging fit local practice; the DPDP Rules apply to personal data collected through forms (see UC07).
 - **Regulated sectors.** Do not collect regulated personal data through a public form without confirming where it is stored.
 
+- **Inbound lead integrations (draft goal).** Meta Lead Ads, WhatsApp, Tally, telephony, forms and web embeds are covered above. Routing a lead to an owner automatically was not found in the lead-ingestion code; assign by hand or by a saved view.
+- **Outbound with campaigns and workflows, and cold outreach (draft goal).** The product has prospecting and enrichment but no sequencing, campaign sender or workflow builder (see README section 3). Source leads here and send through your own tool, or send one by one from the record.
+- **Campaign analytics (draft goal).** Source and `utm` attribution are stored on the record and shown in the touch ledger. There is no campaign dashboard with opens, replies or conversion by campaign.
+- **GTM pipeline (draft goal).** A GTM pipeline here means Lists with stages, a Source field and enrichment ([UC07](uc07-lead-enrichment-and-research.md)). Signal enrichment and custom formulas as field types are not built.
 ## 7. Getting started
 
 **Prerequisites.** A Leads database; a forms owner; Meta Business and WhatsApp Business accounts if used; a written ICP; at least one person to respond.

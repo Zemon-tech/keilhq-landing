@@ -129,6 +129,7 @@ The strategy docs claim a 60% to 75% cut in the SaaS bill. These examples are th
 - **Product and engineering.** Savings are small or negative; the value is time ([SaaS study](../case-studies/b2b-saas-product-engineering-team.md)).
 - **Regulated work.** Add the cost of security review and any tool you keep for compliance.
 
+- **Tools the drafts add to the list.** Team chat and mailbox ([UC18](uc18-team-conversation-and-mailbox-triage.md)), docs and forms ([UC19](uc19-docs-wiki-forms-and-feedback.md)), expense tracking ([UC17](uc17-finance-books-and-reporting.md)). No help desk replacement ([UC20](uc20-support-ticket-to-resolution.md)).
 ## 7. Getting started
 
 **Prerequisites.** A list of subscriptions with seats and renewal dates; one owner; a pilot team; time to export data from the tools you will leave.

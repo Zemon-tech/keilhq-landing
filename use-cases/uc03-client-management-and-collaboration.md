@@ -106,6 +106,7 @@ There is no published external benchmark for client-handoff time. Use your own b
 - **Consultancies and professional services.** Add a decisions folder per engagement; export evidence at close.
 - **Regulated clients.** Keep client confidential data out of tasks and shared pages; confirm data handling terms with KeilHQ first.
 
+- **Book meetings and send invites (draft goal).** Booking pages create a Google Calendar event with a Meet link and attendees, and an invite email goes out. Bookings do not create CRM records (README section 7). Create a meeting directly from the Calendar and add guests the same way.
 ## 7. Getting started
 
 **Prerequisites.** A list of active clients with owners and renewal dates; Gmail or Zoho if you want to send from records; Google Calendar for kickoff booking.

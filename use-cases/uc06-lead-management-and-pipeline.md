@@ -107,6 +107,12 @@ Live check needed: step 7 (CRM proposals from meetings, which exist in the code'
 - **Wealth, advisory, long cycles.** The docs' example separates private clients and institutional deals into different databases; follow that.
 - **Regulated data.** Avoid sensitive fields; mask where possible.
 
+- **Prospect data in several databases (draft goal).** CRM supports many databases with custom fields; use one per object type (Leads, Clients, Partners). Lists track deals through stages.
+- **Log conversations and key facts (draft goal).** The touch ledger and the record Activity tab hold logged calls, WhatsApp and email sent from the record. Inbound email is logged by hand.
+- **Send email from CRM (draft goal).** The record has an email modal with AI drafting; the send runs through Gmail or Zoho.
+- **Support tickets linked to tasks (draft goal).** See [UC20](uc20-support-ticket-to-resolution.md).
+- **CRM cleanup and data hygiene (draft goal).** Dedupe review and the AI property consolidation and deduplication dialogs exist for fields. Scheduled hygiene jobs were not found.
+- **Brief before a meeting or call (draft goal).** Ask the assistant for a record brief; see [UC07](uc07-lead-enrichment-and-research.md).
 ## 7. Getting started
 
 **Prerequisites.** Open deals in a CSV; a named pipeline owner; the stage definitions agreed on one page; Gmail or Zoho connected if you want to send from records.
