@@ -3,7 +3,7 @@
 import React, { useId, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { SegmentedShowcaseData } from "./types";
-import { FeatureVisual } from "./dashboard-visuals";
+import { VisualPreview } from "./visual-preview";
 import {
   SEGMENTED_SHOWCASE_BACKGROUNDS,
   pickSectionBackground,
@@ -27,13 +27,13 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
     <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-16 lg:py-24">
       <div className="flex flex-col items-center text-center gap-6">
         <h2
-          className="font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.12] text-foreground max-w-[24ch]"
+          className={`font-display text-[clamp(1.85rem,3.5vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.12] text-foreground ${data.inlineAccent ? "max-w-none" : "max-w-[24ch]"}`}
           style={{ textWrap: "balance" }}
         >
           {data.headline}
           {data.headlineAccent && (
             <>
-              <br />
+              {data.inlineAccent ? " " : <br />}
               <span className="font-semibold">{data.headlineAccent}</span>
             </>
           )}
@@ -101,29 +101,34 @@ export function FeatureSegmentedShowcase({ data }: { data: SegmentedShowcaseData
                   isActive ? "" : "invisible pointer-events-none"
                 }`}
               >
-                <div className="lg:col-span-5 flex flex-col gap-3.5">
+                <div className="lg:col-span-5 flex flex-col gap-4">
                   <h3
-                    className="font-display text-[clamp(1.6rem,2.8vw,2.25rem)] font-medium tracking-[-0.025em] leading-[1.12] text-foreground"
+                    className="font-display text-[clamp(2rem,3.6vw,2.875rem)] font-medium tracking-[-0.03em] leading-[1.08] text-foreground"
                     style={{ textWrap: "balance" }}
                   >
                     {tab.title}
                   </h3>
-                  <p className="text-[15px] sm:text-[16px] leading-[1.6] text-muted-foreground max-w-[44ch]">
+                  <p className="text-[clamp(1.0625rem,1.5vw,1.1875rem)] leading-[1.55] text-muted-foreground max-w-[46ch]">
                     {tab.description}
                   </p>
                 </div>
 
                 <div className="lg:col-span-7 flex items-center justify-center">
                   <div
-                    className="relative w-full max-w-[540px] rounded-sm overflow-hidden p-5 sm:p-7 bg-cover bg-center"
-                    style={{ backgroundImage: `url('${bg}')` }}
+                    className="relative w-full max-w-[600px] min-h-[380px] lg:min-h-[var(--visual-h)] flex items-center rounded-sm overflow-hidden p-5 sm:p-8 bg-cover bg-center"
+                    style={
+                      {
+                        backgroundImage: `url('${bg}')`,
+                        "--visual-h": `${data.visualHeight ?? 520}px`,
+                      } as React.CSSProperties
+                    }
                   >
                     <div
                       aria-hidden="true"
                       className="pointer-events-none absolute inset-0 bg-black/15"
                     />
                     <div className="relative z-10 w-full">
-                      <FeatureVisual visualKey={tab.visualKey} />
+                      <VisualPreview visualKey={tab.visualKey} />
                     </div>
                   </div>
                 </div>

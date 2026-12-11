@@ -31,6 +31,7 @@ export type VisualSpec =
   | { t: "board"; cols: [string, [string, Tone?][]][]; foot?: string }
   | { t: "thread"; title: string; msgs: [string, string][]; note?: string }
   | { t: "form"; title: string; fields: [string, string][]; cta: string }
+  | { t: "activity"; summary: string; entries: { name: string; initials: string; time: string; via?: string; lines: string[] }[] }
   | { t: "ask"; q: string; a: string; chips: string[]; foot?: string }
   | { t: "approve"; title: string; items: [string, string][]; cta: string }
   | { t: "check"; title: string; right?: string; items: [string, boolean][] }
@@ -56,7 +57,7 @@ const replaces = (items: string[]): VisualSpec => ({
 export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
   // ── 1. Projects ──────────────────────────────────────────────────────────
   "pm-problem-1": { t: "thread", title: "# launch-project", msgs: [["Sam", "Where is the latest brief?"], ["Priya", "Drive? Or the old wiki page?"], ["Sam", "I found three versions"]], note: "No single source" },
-  "pm-problem-2": { t: "thread", title: "# redesign", msgs: [["Maya", "Status on the redesign?"], ["Dev", "Almost done"], ["Maya", "Which part? It is due Friday"]], note: "Asking again tomorrow" },
+  "pm-problem-2": { t: "activity", summary: "The redesign is in progress and due Friday. Maya finished the new homepage layout. Dev added checkout tokens. No blockers noted.", entries: [{ name: "Maya", initials: "MR", time: "8 days ago", via: "via agent", lines: ["Homepage layout done"] }, { name: "Dev", initials: "DK", time: "about 2 hours ago", lines: ["Added checkout tokens", "Left: mobile review"] }] },
   "pm-problem-3": { t: "check", title: "Client call notes", right: "Nothing saved", items: [["Decisions written down", false], ["Owners assigned", false], ["Tasks created", false]] },
   "pm-step-1": { t: "list", title: "Spaces", icon: "folder", rows: [["Website redesign", "Space", "ok"], ["Q4 launch", "Space", "ok"], ["Client onboarding", "Space", "ok"]], foot: "+ New space" },
   "pm-step-2": { t: "ask", q: "Create tasks from this project brief", a: "Drafted 5 tasks from the launch brief, each with an owner and a due date.", chips: ["Launch brief", "5 tasks"], foot: "Review and create" },
@@ -66,9 +67,10 @@ export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
   "pm-out-2": { t: "list", title: "Call summary", icon: "mic", rows: [["Ship the redesign Friday", "Decision", "ok"], ["Update pricing page", "Maya", "info"], ["Send the recap", "Sam", "info"]] },
   "pm-out-3": { t: "check", title: "Weekly review", right: "Friday", items: [["Overdue tasks reviewed", true], ["Blocked work cleared", true], ["Next week planned", false]] },
   "pm-out-4": replaces(["Task tracker", "Wiki for briefs", "Status spreadsheets"]),
-  "pm-know-1": limit("clock", "Sprints and estimates", "Not stored", "Plan by due-date windows"),
-  "pm-know-2": limit("calendar", "Gantt and timesheets", "Not available", "Use a portfolio tool"),
-  "pm-know-3": limit("lock", "SSO and SCIM", "Not available today", "Best up to about 50 people"),
+  "pm-out-5": { t: "list", title: "Meeting summary", icon: "mic", rows: [["Ship the redesign Friday", "Decision", "ok"], ["Update pricing page", "Maya", "info"], ["Send the recap", "Sam", "info"]] },
+  "pm-know-1": limit("file", "Tasks and documents", "In the project", "Seen only by its members"),
+  "pm-know-2": limit("receipt", "CRM and finance", "In the project", "Seen only by its members"),
+  "pm-know-3": limit("chat", "Chat and meetings", "In the project", "Seen only by its members"),
 
   // ── 2. Team progress ─────────────────────────────────────────────────────
   "tp-problem-1": { t: "list", title: "Status update draft", icon: "file", rows: [["Pull tasks from the tracker", "Copy", "mute"], ["Check GitHub pull requests", "Copy", "mute"], ["Ask Dev for an update", "Waiting", "warn"]], foot: "Assembled by hand every week" },

@@ -12,6 +12,10 @@ export interface SegmentedShowcaseData {
   variant: "segmented";
   headline: string;
   headlineAccent?: string;
+  /** Put the accent on the same line as the headline. Default is a second line. */
+  inlineAccent?: boolean;
+  /** Height of the image panel in px on desktop. Default 520. */
+  visualHeight?: number;
   tabs: SegmentedShowcaseTab[];
 }
 

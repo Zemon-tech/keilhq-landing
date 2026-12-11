@@ -1,3 +1,6 @@
+import type { BentoGridOptions } from "@/_components/landing/feature-sections/feature-bento-grid";
+import type { FlutedPreset } from "@/_components/landing/feature-sections/fluted-gradient";
+import type { ShowcaseGridData } from "@/_components/landing/feature-sections/feature-showcase-grid";
 import type {
   BentoShowcaseData,
   SegmentedShowcaseData,
@@ -29,10 +32,21 @@ export interface UseCaseData {
   /** Feature page behind this use case. */
   feature: { label: string; href: string };
   heroMockup: { light: string; dark: string; alt: string };
-  problems: VisualGridData;
+  heroBg?: string;
+  /** CSS fluted gradient behind the hero image. Used instead of heroBg. */
+  heroGradient?: FlutedPreset;
+  /** Optional 3-card row shown right below the hero image. */
+  highlights?: ShowcaseGridData;
+  /** Optional 6-card (two connected rows) grid shown further down the page. */
+  showcase?: ShowcaseGridData;
+  /** Optional section that names the problem. Leave out to skip it. */
+  problems?: VisualGridData;
   howItWorks: SegmentedShowcaseData;
   outcomes: BentoShowcaseData;
-  goodToKnow: VisualGridData;
+  /** Optional. When set, the outcomes are also shown as a FeatureBentoGrid with these options. */
+  outcomesGrid?: BentoGridOptions;
+  /** Optional closing section. Leave out to skip it. */
+  goodToKnow?: VisualGridData;
 }
 
 // ── Small builders: turn compact rows into the shared section shapes ────────
@@ -54,10 +68,15 @@ const grid = (id: string, title: string, rows: GridRow[]): VisualGridData => ({
   })),
 });
 
-const steps = (id: string, rows: StepRow[]): SegmentedShowcaseData => ({
+const steps = (
+  id: string,
+  rows: StepRow[],
+  extra: { visualHeight?: number; inlineAccent?: boolean } = {}
+): SegmentedShowcaseData => ({
   variant: "segmented",
   headline: "How it works",
   headlineAccent: "in four steps",
+  ...extra,
   tabs: rows.map(([label, title, description], i) => ({
     id: `${id}-${i + 1}`,
     label,
@@ -99,43 +118,50 @@ export const USE_CASES: UseCaseData[] = [
     slug: "project-management",
     title: "Ship projects without chasing updates",
     shortTitle: "Projects",
-    headline: "Every project in one place, with no more chasing updates.",
+    headline: "A clear view of every project",
     subtitle:
-      "Give each project a space for its tasks, docs, chat, and meetings, so everyone sees the plan and the status without having to ask.",
-    summary: "One space per project, with the board, the brief, and the decisions together.",
-    audience: "Project managers, ops leads, and founders running three or more projects at once.",
+      "Give each project its own space for tasks, documents, CRM, finance and chat. Only the people you add can see it.",
+    summary: "A separate space for each project, with its own tasks, documents, CRM, finance and chat.",
+    audience: "Owners, admins and team leads who run more than one project, like marketing, development and sales.",
     feature: { label: "Project Management", href: "/features/task-management" },
     heroMockup: {
-      light: `${T}/tasks-overviewpage-light.png`,
-      dark: `${T}/tasks-overviewpage-dark.png`,
+      light: "/use-cases-mockups/projec.png",
+      dark: "/use-cases-mockups/projec.png",
       alt: "KeilHQ project overview",
     },
-    problems: grid("pm-problem", "Sound familiar?", [
-      ["\u201CI can't find the latest brief.\u201D", "Keep the brief, tasks, and chat in one project space."],
-      ["\u201CI keep asking for status.\u201D", "Read progress from the board instead of asking for updates."],
-      ["\u201CNobody wrote down what we decided.\u201D", "Record the call and approve the tasks it proposes."],
-    ]),
-    howItWorks: steps("pm-step", [
-      ["Create a space", "Give every project its own home", "Invite your team, set roles, and keep the board, docs, and chat for the project in one space."],
-      ["Plan", "Write the brief and make the tasks", "Put the goal and owners in a Motion page, then create tasks by hand or by asking the assistant. Give each task an owner and a due date."],
-      ["Work", "Move cards as work happens", "Use the board, list, or calendar. Mark what blocks what with dependencies, and sync dated tasks with Google Calendar. Due-soon emails go out on their own."],
-      ["Review", "Review weekly, not daily", "Record the weekly review, approve the tasks it proposes, and ask the assistant for a summary of what got done."],
-    ]),
-    outcomes: outcomes("pm-out", "Fewer status questions, fewer lost decisions, and a calm weekly rhythm.", [
-      ["Fewer status questions", "The brief, tasks, and decisions sit together, so people stop asking where things are.", "Clarity", 2],
-      ["Nothing lost after a call", "Recorded meetings turn decisions into tasks that a person approves.", "Follow-through", 1],
-      ["A calm weekly rhythm", "A short review of overdue and blocked work replaces daily check-ins.", "Rhythm", 1],
-      ["Works in place of", "A separate task tracker, a wiki for briefs, and status spreadsheets.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("pm-know", "Good to know", [
-        ["No sprints or estimates", "Story points and velocity are not stored. Plan with due-date windows instead."],
-        ["No Gantt or timesheets", "Portfolio planning tools are stronger if you need them."],
-        ["Best up to about 50 people", "Larger teams will want SSO, estimates, and portfolio views that are not available today."],
-      ]),
-      ctaLabel: "Explore Project Management",
-      ctaHref: "/features/task-management",
+    heroBg: "/backgrounds/01-arctic-aurora.png",
+    highlights: {
+      title: 'Run every project from one place',
+      panels: [
+        { id: "pm-hl-1", title: "Separate space", description: "Manage many projects from one place. Each project keeps its own tasks, documents and chat.", visualKey: "project-stack" },
+        { id: "pm-hl-2", title: "Track progress", description: "Follow the timeline to see what people and AI agents did. An AI summary tells you where things stand.", visualKey: "activity-timeline" },
+        { id: "pm-hl-3", title: "Multiple views", description: "Switch between calendar, board and list, whichever suits the work.", visualKey: "project-views" },
+      ],
     },
+    showcase: {
+      title: "Tasks, meetings and code in one project",
+      panels: [
+        { id: "pm-sc-1", title: "Tasks as simple or detailed as you need", description: "Start with just a title and a description. Add dates, files, assignees, repeats and categories only when the task needs them.", visualKey: "task-create" },
+        { id: "pm-sc-2", title: "Events with your team and guests", description: "Create an event, add your team and schedule a Google Meet. You can invite people from outside KeilHQ from the same place.", visualKey: "event-create" },
+        { id: "pm-sc-3", title: "Let others book your time", description: "Share your free slots with anyone. They pick a time from your availability, so there is no back and forth.", visualKey: "booking-page" },
+        { id: "pm-sc-4", title: "Your work logs itself", description: "Add the KeilHQ MCP to your AI IDE and keep working as usual. Tasks are created, activity is logged and status is updated for you.", visualKey: "mcp-activity" },
+        { id: "pm-sc-5", title: "Synced with Google Calendar", description: "What you add here shows up in Google Calendar, and changes there show up here. You do not miss a task or event, even when you are away.", visualKey: "calendar-sync" },
+        { id: "pm-sc-6", title: "GitHub inside the project feed", description: "Connect your repo to the project. Pull requests, issues and commits appear in the feed, so no more switching tabs or asking for updates.", visualKey: "github-feed" },
+      ],
+    },
+    howItWorks: steps("pm-step", [
+      ["Create", "Set up a project for each piece of work", "An owner or admin creates it, for example Marketing, Development or Sales, and adds the people who will work on it."],
+      ["Plan", "Let AI plan the project with you", "Tell the AI what the project is about. It creates the tasks, assigns them to your team, and writes the documents. You check the plan and change what you want."],
+      ["Work", "Do the work with everything at hand", "Everything about a task is in one place, so you always have the information you need. Update a status in one click, or ask the AI for anything."],
+      ["Follow", "See how it is going", "Use the board, the timeline or the activity feed. Ask the AI for a summary of what is happening."],
+    ], { inlineAccent: true }),
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("pm-out", "A clear view of each project, with work kept apart.", [
+      ["Know where every project stands", "Open the timeline and read the AI summary. See what is done, what is next and what is stuck, without asking anyone.", "Clarity", 1],
+      ["Stop chasing updates", "People, AI agents, your IDE and GitHub all write to the same project feed. Nobody has to send a status message.", "Visibility", 1],
+      ["Keep each project private", "Only the people you add can see a project’s tasks, documents, CRM, finance and chat.", "Privacy", 1],
+      ["Go from a brief to a plan", "Tell the AI about the project. It creates the tasks, assigns them and writes the documents. You review and change what you want.", "Planning", 1],
+    ]),
   },
 
   // ── 2. Team progress and workload ────────────────────────────────────────
@@ -194,36 +220,33 @@ export const USE_CASES: UseCaseData[] = [
     audience: "Agencies, consultancies, freelancers, and B2B service teams with five or more clients.",
     feature: { label: "CRM", href: "/features/crm" },
     heroMockup: {
-      light: `${C}/crm-record-overview-light.png`,
-      dark: `${C}/crm-record-overview-dark.png`,
+      light: "/use-cases-mockups/crm.png",
+      dark: "/use-cases-mockups/crm.png",
       alt: "KeilHQ client record",
     },
-    problems: grid("cm-problem", "Sound familiar?", [
-      ["\u201CWhat did we promise this client last month?\u201D", "Keep calls, notes, and decisions on the client record."],
-      ["\u201CThe request never became a task.\u201D", "Use one intake form, and turn each request into a task."],
-      ["\u201CEvery client update takes an hour.\u201D", "Draft it from done work, then edit and share."],
-    ]),
-    howItWorks: steps("cm-step", [
-      ["Record", "Set up a Clients database", "Track contract dates, monthly value, owner, and health in one table."],
-      ["Space", "Open a space for each client", "Connect it to the record so the work, docs, and meetings sit under the same name."],
-      ["Capture", "Capture requests and calls", "Use one intake form, let clients book a call from a booking page, record the calls, and approve the tasks they create."],
-      ["Update", "Send a weekly update", "Draft it from done work, share it as a view-only page, and see whether the client opened it."],
-    ]),
-    outcomes: outcomes("cm-out", "Requests, history, and updates stop depending on one person's memory.", [
-      ["Nothing falls through", "Every request has one path and becomes a task within a working day.", "Reliability", 2],
-      ["Easy handoffs", "A new account manager can read one page and know the client.", "Continuity", 1],
-      ["Updates in minutes", "Draft from finished work instead of writing from memory.", "Time saved", 1],
-      ["Works in place of", "Client spreadsheets, request threads in email, and shared update documents.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("cm-know", "Good to know", [
-        ["No client portal", "Clients see what you share by link, or you add them as members, which uses a seat."],
-        ["Email logging is manual", "Inbound email is not linked to records automatically. Log the key emails as notes."],
-        ["No timesheets", "Billable hours stay in your current time tool or a spreadsheet."],
-      ]),
-      ctaLabel: "Explore CRM",
-      ctaHref: "/features/crm",
+    heroBg: "/backgrounds/05-crimson-pulse.png",
+    highlights: {
+      title: "Run every client from one place",
+      gradient: "crimson",
+      panels: [
+        { id: "cm-hl-1", title: "Give each job its own database", description: "Use a database for clients, support tickets or anything else. Each one stays separate and attached to its project.", visualKey: "crm-databases" },
+        { id: "cm-hl-2", title: "Never miss a client conversation", description: "Log every call, email and note on the client record, so anyone on the team can find it.", visualKey: "record-activity" },
+        { id: "cm-hl-3", title: "Be ready before every call", description: "Before a call, the AI reads the logs, emails and meeting transcripts on the record and prepares you.", visualKey: "call-prep" },
+      ],
     },
+    howItWorks: steps("cm-step", [
+      ["Set up", "Set up a database for your clients", "Create a database and attach it to a project. Add the fields you track, such as contract dates, monthly value, owner and health."],
+      ["Capture", "Bring your leads in", "Import a CSV file, or add an integration to bring leads in automatically."],
+      ["Log", "Log everything on the record", "Keep activity, documents and tasks on each record, so anyone on the team can see the full story."],
+      ["AI", "Use AI to find leads and prepare for calls", "AI finds the leads that matter, prepares you before each call, and fills in more details about your leads."],
+    ], { inlineAccent: true }),
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("cm-out", "Requests, history, and updates stop depending on one person's memory.", [
+      ["Send client updates in minutes", "AI drafts the weekly update from finished tasks. Share it as a view-only page and see who opened it.", "Updates", 1],
+      ["Never miss a renewal", "Track renewal dates and account health in one saved view.", "Renewals", 1],
+      ["Share a page, not your workspace", "Send clients a view-only link with an expiry date. Revoke it at any time.", "Sharing", 1],
+      ["Hand over a client in one page", "A new account manager opens one record and sees every call, email, note and document.", "Handover", 1],
+    ]),
   },
 
   // ── 4. Client onboarding with CRM Lists ──────────────────────────────────

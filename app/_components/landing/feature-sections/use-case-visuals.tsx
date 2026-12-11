@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react";
 import { USE_CASE_VISUAL_DATA } from "./use-case-visual-data";
+import { PM_VISUALS } from "./pm-visuals";
 import type { Tone, VisualSpec, IconName } from "./use-case-visual-data";
 
 /**
@@ -172,6 +173,45 @@ function ThreadVisual({ spec }: { spec: Extract<VisualSpec, { t: "thread" }> }) 
         ))}
       </div>
       {spec.note && <Chip tone="warn">{spec.note}</Chip>}
+    </div>
+  );
+}
+
+function ActivityVisual({ spec }: { spec: Extract<VisualSpec, { t: "activity" }> }) {
+  return (
+    <div className="w-full flex flex-col gap-3 text-left">
+      <div className="rounded-lg border border-border bg-background p-3 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none">
+        <div className="flex items-center gap-2 mb-2">
+          <span className="grid size-5 place-items-center rounded-full bg-indigo/15 text-indigo dark:text-sandstone">
+            <Sparkles className="size-3" />
+          </span>
+          <span className="text-[11.5px] font-semibold text-foreground">AI Summary</span>
+        </div>
+        <p className="text-[10.5px] leading-[1.5] text-muted-foreground">{spec.summary}</p>
+      </div>
+      <div className="flex flex-col gap-2.5 rounded-lg border border-border bg-background p-3 shadow-[0_2px_10px_rgba(23,21,20,0.05)] dark:shadow-none">
+        {spec.entries.map((e) => (
+          <div key={e.name} className="flex items-start gap-2">
+            <span className="grid size-5 shrink-0 place-items-center rounded-full bg-muted text-[8px] font-semibold text-foreground">
+              {e.initials}
+            </span>
+            <div className="flex flex-col gap-0.5 min-w-0">
+              <div className="flex items-center gap-1.5">
+                <span className="text-[10.5px] font-semibold text-foreground">{e.name}</span>
+                {e.via && (
+                  <span className="rounded bg-muted px-1 py-px text-[8.5px] text-foreground">{e.via}</span>
+                )}
+                <span className="text-[9px] text-muted-foreground whitespace-nowrap">{e.time}</span>
+              </div>
+              {e.lines.map((l) => (
+                <span key={l} className="text-[11px] leading-snug text-foreground">
+                  {l}
+                </span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -353,6 +393,8 @@ function renderSpec(spec: VisualSpec): React.ReactNode {
       return <BoardVisual spec={spec} />;
     case "thread":
       return <ThreadVisual spec={spec} />;
+    case "activity":
+      return <ActivityVisual spec={spec} />;
     case "form":
       return <FormVisual spec={spec} />;
     case "ask":
@@ -371,6 +413,9 @@ function renderSpec(spec: VisualSpec): React.ReactNode {
 }
 
 /** Visual map for use case cards, keyed by card id. */
-export const USE_CASE_VISUALS: Record<string, () => React.ReactNode> = Object.fromEntries(
-  Object.entries(USE_CASE_VISUAL_DATA).map(([key, spec]) => [key, () => renderSpec(spec)])
-);
+export const USE_CASE_VISUALS: Record<string, () => React.ReactNode> = {
+  ...Object.fromEntries(
+    Object.entries(USE_CASE_VISUAL_DATA).map(([key, spec]) => [key, () => renderSpec(spec)])
+  ),
+  ...PM_VISUALS,
+};

@@ -10,6 +10,9 @@ import {
   FeatureSegmentedShowcase,
   FeatureVisualGrid,
 } from "@/_components/landing/feature-sections";
+import { FlutedBackground } from "@/_components/landing/feature-sections/fluted-gradient";
+import { FeatureBentoGrid } from "@/_components/landing/feature-sections/feature-bento-grid";
+import { FeatureShowcaseGrid } from "@/_components/landing/feature-sections/feature-showcase-grid";
 import { FinalCta } from "@/_components/landing/final-cta";
 
 export function generateStaticParams() {
@@ -94,6 +97,8 @@ export default async function UseCaseDetailPage({
   const useCase = getUseCaseBySlug(slug);
   if (!useCase) notFound();
 
+  const howItWorks = <FeatureSegmentedShowcase data={useCase.howItWorks} />;
+
   return (
     <main className="flex-1 flex flex-col">
       {/* Hero Section */}
@@ -118,10 +123,6 @@ export default async function UseCaseDetailPage({
             <p className="text-[15px] sm:text-[17px] leading-[1.5] text-muted-foreground text-pretty">
               {useCase.subtitle}
             </p>
-            <p className="text-[14px] text-muted-foreground">
-              <span className="font-medium text-foreground">Best for: </span>
-              {useCase.audience}
-            </p>
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href={WAITLIST_URL}
@@ -141,27 +142,69 @@ export default async function UseCaseDetailPage({
         </div>
 
         {/* Hero Mockup Frame */}
-        <div className="w-full rounded-sm border border-border bg-card overflow-hidden shadow-[0_12px_40px_rgba(23,21,20,0.06)] dark:shadow-none">
-          <MockupScreenshot
-            lightSrc={useCase.heroMockup.light}
-            darkSrc={useCase.heroMockup.dark}
-            alt={useCase.heroMockup.alt}
-            priority
-          />
-        </div>
+        {useCase.heroBg || useCase.heroGradient ? (
+          <div className="relative w-full rounded-sm overflow-hidden isolate p-5 sm:p-10 lg:p-14">
+            {/* Oversized so any edge lines baked into the background are cropped */}
+            {useCase.heroGradient ? (
+              <FlutedBackground preset={useCase.heroGradient} className="-inset-3 -z-10" />
+            ) : (
+              <div
+                aria-hidden
+                className="absolute -inset-3 -z-10 bg-cover bg-center"
+                style={{ backgroundImage: `url('${useCase.heroBg}')` }}
+              />
+            )}
+            <div className="mx-auto w-full max-w-[1040px] rounded-sm border border-border bg-card overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
+              <MockupScreenshot
+                lightSrc={useCase.heroMockup.light}
+                darkSrc={useCase.heroMockup.dark}
+                alt={useCase.heroMockup.alt}
+                priority
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="w-full rounded-sm border border-border bg-card overflow-hidden shadow-[0_12px_40px_rgba(23,21,20,0.06)] dark:shadow-none">
+            <MockupScreenshot
+              lightSrc={useCase.heroMockup.light}
+              darkSrc={useCase.heroMockup.dark}
+              alt={useCase.heroMockup.alt}
+              priority
+            />
+          </div>
+        )}
+
+        <p className="mt-6 text-[14px] sm:text-[15px] text-muted-foreground">
+          <span className="font-medium text-foreground">Best for: </span>
+          {useCase.audience}
+        </p>
       </section>
 
-      {/* 1. The problem, in the buyer's words */}
-      <FeatureVisualGrid data={useCase.problems} />
+ 
+      {useCase.highlights && <FeatureShowcaseGrid data={useCase.highlights} />}
 
-      {/* 2. How it works, one step at a time */}
-      <FeatureSegmentedShowcase data={useCase.howItWorks} />
+      {/* 1. How it works, one step at a time (right below the highlights when a page has them) */}
+      {useCase.highlights && howItWorks}
+
+      {/* 1. The problem, in the buyer's words */}
+      {useCase.problems && <FeatureVisualGrid data={useCase.problems} />}
+
+      {useCase.showcase && <FeatureShowcaseGrid data={useCase.showcase} />}
+
+      {!useCase.highlights && howItWorks}
 
       {/* 3. What you get */}
-      <FeatureBentoShowcase data={useCase.outcomes} />
+      {!useCase.outcomesGrid && <FeatureBentoShowcase data={useCase.outcomes} />}
+
+      {useCase.outcomesGrid && (
+        <FeatureBentoGrid data={useCase.outcomes} {...useCase.outcomesGrid} />
+      )}
 
       {/* 4. Honest limits */}
-      <FeatureVisualGrid data={useCase.goodToKnow} />
+      {useCase.goodToKnow && <FeatureVisualGrid data={useCase.goodToKnow} />}
+
+      {/* Extra space before the closing call to action */}
+      <div aria-hidden className="h-16 lg:h-24" />
 
       <FinalCta />
     </main>
