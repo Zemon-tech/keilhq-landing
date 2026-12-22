@@ -251,14 +251,14 @@ export function PricingClient() {
     <main className="min-h-screen bg-background text-foreground selection:bg-[var(--color-copper)]/20 select-text">
 
       {/* ── 1. HEADER HERO ── */}
-      <section className="w-full pt-32 pb-16 lg:pt-40 lg:pb-20">
-        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 flex flex-col items-center text-center">
+      <section className="w-full page-hero">
+        <div className="site-container flex flex-col items-center text-center">
 
-          <h1 className="font-display text-[clamp(2.5rem,5.5vw,4.25rem)] font-medium leading-[1.08] tracking-tight text-foreground text-balance">
+          <h1 className="type-h1">
             Product plans
           </h1>
 
-          <p className="mt-4 text-[16px] sm:text-[17px] text-muted-foreground max-w-[54ch] leading-relaxed font-sans">
+          <p className="mt-4 type-lead max-w-[54ch]">
             We are currently onboarding pilot teams from the waitlist. Join the waitlist and we&apos;ll invite you as slots open.
           </p>
 
@@ -518,8 +518,8 @@ export function PricingClient() {
       </section>
 
       {/* ── 3. DETAILED ALTERNATIVE COMPARISON MATRIX (LINEAR STYLE) ── */}
-      <section className="w-full pb-32 pt-20">
-        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 text-left flex flex-col gap-10">
+      <section className="hidden md:block w-full pb-32 pt-20">
+        <div className="site-container text-left flex flex-col gap-10">
 
           {/* Section Header */}
           <div className="flex flex-col gap-3">

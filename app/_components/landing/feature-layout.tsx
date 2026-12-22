@@ -152,30 +152,27 @@ export function FeatureLayout({
   return (
     <main className="flex-1 flex flex-col items-center">
         {/* ── SECTION 1: HERO & MOCKUP ── */}
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-32 lg:pt-40 pb-16 lg:pb-24 flex flex-col gap-12 text-left">
+        <section className="relative z-10 site-container page-hero flex flex-col gap-10 text-left">
           
           {/* Eyebrow index tag */}
-          <div className="text-[12px] font-mono font-semibold text-zinc-400 dark:text-zinc-600 uppercase tracking-wider">
+          <div className="type-eyebrow font-mono">
             {eyebrowIndex} &nbsp;{eyebrowText}
           </div>
 
           {/* Heading */}
-          <h1
-            className="font-sans text-[clamp(2.5rem,5.5vw,4.25rem)] font-medium tracking-[-0.03em] leading-[1.05] text-zinc-900 dark:text-[#F7F8F8] max-w-[1100px]"
-            style={{ textWrap: "balance" }}
-          >
+          <h1 className="type-h1 max-w-[1100px]">
             {title}
           </h1>
 
           {/* Two column hook copy */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-4 pt-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-2 pt-2">
             <div className="lg:col-span-4">
-              <h2 className="font-sans text-[20px] lg:text-[24px] font-medium tracking-[-0.03em] text-zinc-900 dark:text-[#F7F8F8] leading-tight">
+              <h2 className="type-h3">
                 {subHeroTitle}
               </h2>
             </div>
             <div className="lg:col-span-8 flex flex-col gap-4">
-              <p className="text-[17px] lg:text-[18px] font-normal leading-[1.55] text-zinc-500 dark:text-[#8A8F98] max-w-[65ch]">
+              <p className="type-lead max-w-[65ch]">
                 {subHeroDesc}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -189,7 +186,7 @@ export function FeatureLayout({
                         href: subHeroLink,
                       })
                     }
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm btn-accent text-[13px] font-semibold transition-all cursor-pointer shadow-sm"
+                    className="btn-pill-primary gap-1.5"
                   >
                     {subHeroLinkText || "Try Smart Dashboard"} <ArrowRight className="size-3.5" />
                   </Link>
@@ -197,7 +194,7 @@ export function FeatureLayout({
                 {secondaryCtaText && (
                   <Link
                     href={secondaryCtaLink || subHeroLink || "#"}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm border border-border text-foreground hover:bg-muted/50 text-[13px] font-semibold transition-all cursor-pointer"
+                    className="btn-pill-secondary gap-1.5"
                   >
                     {secondaryCtaText}
                   </Link>
@@ -206,14 +203,10 @@ export function FeatureLayout({
             </div>
           </div>
 
-          {/* Massive Mockup area - containerless aspect with bottom shadow blend */}
-          <div className="w-full relative rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] mt-8">
+          {/* Massive Mockup area */}
+          <div className="w-full relative surface-frame mt-6">
             <div className="w-full relative">
               {mockup}
-              {/* Subtle hairline edge-lit boundary */}
-              <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
-              
-              {/* Bottom shadow blend */}
               <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
             </div>
           </div>
@@ -229,18 +222,18 @@ export function FeatureLayout({
           sections.map((sec, secIdx) => (
             <section
               key={secIdx}
-              className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col gap-12 text-left"
+              className="relative z-10 site-container page-section flex flex-col gap-12 text-left"
             >
               {sec.isImageLeft ? (
                 <div className="w-full flex flex-col gap-10">
                   {/* Full-width 1-line heading */}
                   <div className="w-full flex flex-col gap-2">
                     {sec.eyebrowIndex && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border/60 bg-muted/30 text-[11px] font-mono font-medium text-foreground w-fit">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border bg-muted/40 text-[11px] font-mono font-medium text-foreground w-fit">
                         {sec.eyebrowIndex}
                       </span>
                     )}
-                    <h2 className="font-sans text-[clamp(1.85rem,3.25vw,2.85rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
+                    <h2 className="type-h2">
                       {sec.title}
                     </h2>
                   </div>
@@ -248,7 +241,7 @@ export function FeatureLayout({
                   {/* 2-Column Row: Left reduced image, Right subtext & tags */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     {/* Left Column: Reduced Size Image */}
-                    <div className="lg:col-span-7 relative w-full rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
+                    <div className="lg:col-span-7 relative w-full surface-frame">
                       <div className="w-full relative">
                         {sec.lightImage && (
                           <Image
@@ -268,22 +261,21 @@ export function FeatureLayout({
                             className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                           />
                         )}
-                        <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
                         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
                       </div>
                     </div>
 
                     {/* Right Column: Subtext Description & Tags */}
                     <div className="lg:col-span-5 flex flex-col gap-4">
-                      <p className="text-[17px] lg:text-[18px] font-normal leading-[1.6] text-zinc-500 dark:text-[#8A8F98]">
+                      <p className="type-lead">
                         {sec.desc}
                       </p>
 
                       {sec.tags && sec.tags.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12px] font-mono text-zinc-400 dark:text-zinc-500">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12px] font-mono text-muted-foreground">
                           {sec.tags.map((t, tIdx) => (
-                            <span key={tIdx} className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">
-                              <span className="font-semibold text-zinc-500 dark:text-zinc-400">{t.index}</span>
+                            <span key={tIdx} className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                              <span className="font-semibold text-foreground/80">{t.index}</span>
                               <span>{t.name}</span>
                             </span>
                           ))}
@@ -297,11 +289,11 @@ export function FeatureLayout({
                   {/* Full-width 1-line heading */}
                   <div className="w-full flex flex-col gap-2">
                     {sec.eyebrowIndex && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border/60 bg-muted/30 text-[11px] font-mono font-medium text-foreground w-fit">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border bg-muted/40 text-[11px] font-mono font-medium text-foreground w-fit">
                         {sec.eyebrowIndex}
                       </span>
                     )}
-                    <h2 className="font-sans text-[clamp(1.85rem,3.25vw,2.85rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
+                    <h2 className="type-h2">
                       {sec.title}
                     </h2>
                   </div>
@@ -310,15 +302,15 @@ export function FeatureLayout({
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     {/* Left Column: Subtext Description & Tags */}
                     <div className="lg:col-span-5 flex flex-col gap-4">
-                      <p className="text-[17px] lg:text-[18px] font-normal leading-[1.6] text-zinc-500 dark:text-[#8A8F98]">
+                      <p className="type-lead">
                         {sec.desc}
                       </p>
 
                       {sec.tags && sec.tags.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12px] font-mono text-zinc-400 dark:text-zinc-500">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12px] font-mono text-muted-foreground">
                           {sec.tags.map((t, tIdx) => (
-                            <span key={tIdx} className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">
-                              <span className="font-semibold text-zinc-500 dark:text-zinc-400">{t.index}</span>
+                            <span key={tIdx} className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                              <span className="font-semibold text-foreground/80">{t.index}</span>
                               <span>{t.name}</span>
                             </span>
                           ))}
@@ -327,7 +319,7 @@ export function FeatureLayout({
                     </div>
 
                     {/* Right Column: Reduced Size Image */}
-                    <div className="lg:col-span-7 relative w-full rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
+                    <div className="lg:col-span-7 relative w-full surface-frame">
                       <div className="w-full relative">
                         {sec.lightImage && (
                           <Image
@@ -347,7 +339,6 @@ export function FeatureLayout({
                             className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                           />
                         )}
-                        <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
                         <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
                       </div>
                     </div>
@@ -359,25 +350,25 @@ export function FeatureLayout({
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div className="lg:col-span-5 flex flex-col gap-2">
                       {sec.eyebrowIndex && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border/60 bg-muted/30 text-[11px] font-mono font-medium text-foreground w-fit">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded border border-border bg-muted/40 text-[11px] font-mono font-medium text-foreground w-fit">
                           {sec.eyebrowIndex}
                         </span>
                       )}
-                      <h2 className="font-sans text-[clamp(2rem,3.75vw,3rem)] font-medium tracking-[-0.03em] leading-[1.08] text-zinc-900 dark:text-[#F7F8F8]">
+                      <h2 className="type-h2">
                         {sec.title}
                       </h2>
                     </div>
                     <div className="lg:col-span-7 flex flex-col gap-4">
-                      <p className="text-[17px] lg:text-[18px] font-normal leading-[1.55] text-zinc-500 dark:text-[#8A8F98] max-w-[65ch]">
+                      <p className="type-lead max-w-[65ch]">
                         {sec.desc}
                       </p>
 
                       {/* Sub-feature index tags */}
                       {sec.tags && sec.tags.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12px] font-mono text-zinc-400 dark:text-zinc-500">
+                        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-[12px] font-mono text-muted-foreground">
                           {sec.tags.map((t, tIdx) => (
-                            <span key={tIdx} className="inline-flex items-center gap-1.5 hover:text-zinc-900 dark:hover:text-zinc-200 transition-colors">
-                              <span className="font-semibold text-zinc-500 dark:text-zinc-400">{t.index}</span>
+                            <span key={tIdx} className="inline-flex items-center gap-1.5 hover:text-foreground transition-colors">
+                              <span className="font-semibold text-foreground/80">{t.index}</span>
                               <span>{t.name}</span>
                             </span>
                           ))}
@@ -391,7 +382,7 @@ export function FeatureLayout({
                     <InteractiveViewShowcase />
                   ) : (
                     (sec.lightImage || sec.darkImage) && (
-                      <div className="w-full relative rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] mt-4">
+                      <div className="w-full relative surface-frame mt-4">
                         <div className="w-full relative">
                           {sec.lightImage && (
                             <Image
@@ -411,7 +402,6 @@ export function FeatureLayout({
                               className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
                             />
                           )}
-                          <div className="absolute inset-0 rounded-sm border border-zinc-200/5 dark:border-white/[0.03] pointer-events-none" />
                           <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
                         </div>
                       </div>
@@ -426,17 +416,17 @@ export function FeatureLayout({
                   {sec.gridItems.map((item, idx) => {
                     const IconComponent = (LucideIcons as any)[item.iconName || "Sparkles"] || LucideIcons.Sparkles;
                     return (
-                      <div key={idx} className="pt-6 border-t border-zinc-200/50 dark:border-white/[0.05] flex flex-col gap-3">
+                      <div key={idx} className="pt-6 border-t border-border flex flex-col gap-3">
                         {item.index && (
-                          <span className="text-[11px] font-mono font-semibold text-zinc-400 dark:text-zinc-600">
+                          <span className="text-[11px] font-mono font-semibold text-muted-foreground">
                             {item.index}
                           </span>
                         )}
-                        <div className="flex items-center gap-2 text-zinc-900 dark:text-[#F7F8F8]">
+                        <div className="flex items-center gap-2 text-foreground">
                           <IconComponent className="size-4 shrink-0" />
-                          <h3 className="font-sans text-sm font-semibold tracking-tight uppercase">{item.title}</h3>
+                          <h3 className="font-display text-sm font-semibold tracking-tight uppercase">{item.title}</h3>
                         </div>
-                        <p className="text-[13px] text-zinc-500 dark:text-[#8A8F98] leading-relaxed">
+                        <p className="text-[13px] text-muted-foreground leading-relaxed">
                           {item.desc}
                         </p>
                       </div>
@@ -448,12 +438,12 @@ export function FeatureLayout({
           ))
         ) : (
           /* ── SECTION 2: CAPABILITIES ── */
-          <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left">
+          <section className="relative z-10 site-container page-section flex flex-col lg:flex-row gap-16 text-left">
             <div className="w-full lg:w-1/3 shrink-0 flex flex-col gap-4">
-              <h2 className="font-sans text-[clamp(2rem,4vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
+              <h2 className="type-h2">
                 {capabilitiesTitle}
               </h2>
-              <p className="text-[15px] lg:text-[16px] text-zinc-500 dark:text-[#8A8F98] leading-[1.55] max-w-[36ch]">
+              <p className="type-lead max-w-[36ch]">
                 {capabilitiesDesc}
               </p>
             </div>
@@ -463,12 +453,12 @@ export function FeatureLayout({
               {capabilitiesGrid.map((item, idx) => {
                 const IconComponent = (LucideIcons as any)[item.iconName] || LucideIcons.Sparkles;
                 return (
-                  <div key={idx} className="pt-6 border-t border-zinc-200/50 dark:border-white/[0.05] flex flex-col gap-3">
-                    <div className="flex items-center gap-2 text-zinc-900 dark:text-[#F7F8F8]">
+                  <div key={idx} className="pt-6 border-t border-border flex flex-col gap-3">
+                    <div className="flex items-center gap-2 text-foreground">
                       <IconComponent className="size-4" />
-                      <h3 className="font-sans text-sm font-semibold tracking-tight uppercase">{item.title}</h3>
+                      <h3 className="font-display text-sm font-semibold tracking-tight uppercase">{item.title}</h3>
                     </div>
-                    <p className="text-[13px] text-zinc-500 dark:text-[#8A8F98] leading-relaxed">
+                    <p className="text-[13px] text-muted-foreground leading-relaxed">
                       {item.desc}
                     </p>
                   </div>
@@ -482,20 +472,20 @@ export function FeatureLayout({
 
         {/* ── SECTION 3: CHECKLIST ── */}
         {(checklistTitle || checklistItems.length > 0) && (
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left">
+        <section className="relative z-10 site-container page-section flex flex-col lg:flex-row gap-16 text-left">
           <div className="w-full lg:w-1/3 shrink-0 flex flex-col gap-6">
-            <h2 className="font-sans text-[clamp(2rem,4vw,2.75rem)] font-medium tracking-[-0.03em] leading-[1.1] text-zinc-900 dark:text-[#F7F8F8]">
+            <h2 className="type-h2">
               {checklistTitle}
             </h2>
             {checklistDesc && (
-              <p className="text-[15px] lg:text-[16px] text-zinc-500 dark:text-[#8A8F98] leading-[1.55] max-w-[36ch]">
+              <p className="type-lead max-w-[36ch]">
                 {checklistDesc}
               </p>
             )}
             <div className="flex flex-col gap-2 pt-2">
               <Link
                 href={subHeroLink || "/waitlist"}
-                className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-sm btn-accent text-[13px] font-semibold transition-all cursor-pointer shadow-sm w-fit"
+                className="btn-pill-primary gap-1.5 w-fit"
               >
                 Start Free with {eyebrowText} &nbsp;→
               </Link>
@@ -512,7 +502,7 @@ export function FeatureLayout({
                 <div className="size-5 rounded-full bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
                   <Check className="size-3.5" />
                 </div>
-                <p className="text-[14px] text-zinc-600 dark:text-zinc-400 leading-relaxed font-normal">
+                <p className="text-[14px] text-muted-foreground leading-relaxed font-normal">
                   {item}
                 </p>
               </div>
@@ -522,19 +512,19 @@ export function FeatureLayout({
         )}
 
         {/* ── SECTION 4: BOTTOM FEATURE NAVIGATION GRID ── */}
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28">
+        <section className="relative z-10 site-container page-section">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12">
             {nextFeatures.map((f) => (
               <div key={f.slug} className="flex flex-col gap-3 text-left">
-                <span className="text-[11px] font-mono font-semibold text-zinc-400 dark:text-zinc-600">
+                <span className="text-[11px] font-mono font-semibold text-muted-foreground">
                   {f.index} &nbsp;{f.name}
                 </span>
-                <h4 className="font-sans text-sm font-semibold tracking-tight text-zinc-900 dark:text-[#F7F8F8] leading-snug">
+                <h4 className="font-display text-sm font-semibold tracking-tight text-foreground leading-snug">
                   {f.tagline}
                 </h4>
                 <Link
                   href={`/features/${f.slug}`}
-                  className="text-[12px] font-semibold text-zinc-400 dark:text-zinc-500 hover:text-zinc-900 dark:hover:text-[#F7F8F8] transition-colors mt-2"
+                  className="text-[12px] font-semibold text-muted-foreground hover:text-foreground transition-colors mt-2"
                 >
                   Learn more &nbsp;→
                 </Link>

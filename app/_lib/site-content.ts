@@ -26,9 +26,9 @@ export const SITE_SETTINGS = {
 
 
 export const HOMEPAGE = {
-  heroTitle: "Space for agents and humans to build business together.",
+  heroTitle: "One workspace to build, manage, and grow your business.",
   heroSubtitle:
-    "Docs, projects, CRM, chat, meetings and more, all connected with AI that works across your workspace.",
+    "KeilHQ brings docs, projects, meetings, chat, CRM, and finance together, so your team and AI work from the same context.",
   heroLightImage: "/mockups/home-hero-light.png",
   heroDarkImage: "/mockups/home-hero-dark.png",
   heroCtaLabel: "Start free",

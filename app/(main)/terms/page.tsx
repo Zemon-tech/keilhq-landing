@@ -10,17 +10,15 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="flex-1 flex flex-col pt-28 sm:pt-36 pb-20 sm:pb-28">
-      <section className="max-w-[1200px] w-full mx-auto px-6 sm:px-8 lg:px-12 flex justify-center">
-        <div className="w-full max-w-3xl">
+    <main className="flex-1 flex flex-col page-hero pb-20 sm:pb-28">
+      <section className="site-container-reading">
+        <div className="w-full">
           {/* Header */}
           <div className="mb-12 flex flex-col items-start gap-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/80 border border-border/50">
-              <span className="text-[11px] font-sans uppercase tracking-widest text-muted-foreground">
-                Legal
-              </span>
-            </div>
-            <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-semibold leading-[1.1] text-foreground tracking-tight">
+            <span className="type-eyebrow">
+              Legal
+            </span>
+            <h1 className="type-h1-sub">
               Terms of Service
             </h1>
             <p className="text-[15px] text-muted-foreground leading-relaxed">

@@ -57,7 +57,7 @@ export default async function CaseStudyDetailPage({
   return (
     <main className="flex-1 flex flex-col">
       {/* Centered Editorial Header */}
-      <header className="w-full max-w-[1000px] mx-auto px-6 sm:px-8 pt-28 sm:pt-36 pb-12 sm:pb-16 text-center">
+      <header className="w-full max-w-[1000px] mx-auto px-6 sm:px-8 page-hero text-center">
         <div className="flex items-center justify-center gap-3 text-[13px] text-muted-foreground mb-5">
           <span>{story.date}</span>
           <span>·</span>
@@ -68,20 +68,17 @@ export default async function CaseStudyDetailPage({
           </span>
         </div>
 
-        <h1
-          className="font-display text-[clamp(2.1rem,4.6vw,3.6rem)] font-medium tracking-[-0.035em] leading-[1.08] text-foreground mx-auto max-w-[22ch]"
-          style={{ textWrap: "balance" }}
-        >
+        <h1 className="type-h1-sub mx-auto max-w-[22ch]">
           {story.title}
         </h1>
 
-        <p className="mt-5 text-[15.5px] sm:text-[17px] leading-[1.6] text-muted-foreground max-w-[54ch] mx-auto text-pretty">
+        <p className="mt-5 type-lead max-w-[54ch] mx-auto">
           {story.summary}
         </p>
       </header>
 
       {/* 3-Panel Editorial Cover Strip */}
-      <section className="w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pb-16 sm:pb-24">
+      <section className="site-container pb-16 sm:pb-24">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
           {story.gallery.map((item, idx) => (
             <div

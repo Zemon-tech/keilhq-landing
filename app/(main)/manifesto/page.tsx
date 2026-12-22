@@ -147,22 +147,18 @@ const PRINCIPLES = [
 
 const BODY =
   "text-[15.5px] sm:text-[16px] leading-[1.72] text-muted-foreground text-justify hyphens-auto";
-const H2 =
-  "font-display text-[24px] sm:text-[28px] font-medium tracking-[-0.025em] leading-[1.2] text-foreground";
-const LABEL = "text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground";
+const H2 = "type-h3 sm:text-[26px]";
+const LABEL = "type-eyebrow";
 
 export default function ManifestoPage() {
   return (
     <main className="flex-1 flex flex-col">
       {/* Centered Charter Header */}
       <header className="w-full min-h-[100dvh] flex flex-col items-center justify-center px-6 sm:px-8 lg:px-12 pt-4 pb-16 text-center">
-        <span className="inline-block text-[12px] font-medium text-muted-foreground mb-5">
+        <span className="type-eyebrow mb-5">
           Company
         </span>
-        <h1
-          className="font-display text-[clamp(2.75rem,8vw,6.5rem)] font-medium tracking-[-0.04em] leading-[1.02] text-foreground max-w-[14ch]"
-          style={{ textWrap: "balance" }}
-        >
+        <h1 className="type-h1 max-w-[16ch]">
           The KeilHQ Manifesto
         </h1>
         <p className="mt-8 text-[17px] sm:text-[20px] italic leading-[1.55] text-muted-foreground max-w-[44ch] mx-auto text-balance">
@@ -172,7 +168,7 @@ export default function ManifestoPage() {
       </header>
 
       {/* Single-Column Editorial Body (matches legal pages width) */}
-      <article className="w-full max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 pb-24 sm:pb-32 text-left">
+      <article className="site-container-reading pb-24 sm:pb-32 text-left">
         {/* Parts 01 to 03 */}
         <div className="flex flex-col gap-16 sm:gap-20">
           {PARTS.map((part) => (

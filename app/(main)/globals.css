@@ -362,3 +362,58 @@
 .btn-accent:active {
   transform: scale(0.98);
 }
+
+/* ─── Unified Site Layout, Typography & Surface System ──────────── */
+@layer components {
+  .site-container {
+    @apply w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .site-container-reading {
+    @apply w-full max-w-3xl mx-auto px-6 sm:px-8 lg:px-12;
+  }
+
+  .page-hero {
+    @apply pt-28 sm:pt-32 lg:pt-36 pb-12 lg:pb-16;
+  }
+
+  .page-section {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .type-eyebrow {
+    @apply font-display text-[12px] font-medium uppercase tracking-[0.12em] text-muted-foreground;
+  }
+
+  .type-h1 {
+    @apply font-display text-[clamp(2.25rem,5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance;
+  }
+
+  .type-h1-sub {
+    @apply font-display text-[clamp(2.1rem,4.4vw,3.5rem)] font-semibold tracking-[-0.03em] leading-[1.08] text-foreground text-balance;
+  }
+
+  .type-h2 {
+    @apply font-display text-[clamp(1.75rem,3.5vw,2.75rem)] font-medium tracking-[-0.025em] leading-[1.1] text-foreground text-balance;
+  }
+
+  .type-h3 {
+    @apply font-display text-[20px] sm:text-[22px] font-medium tracking-[-0.02em] leading-[1.25] text-foreground;
+  }
+
+  .type-lead {
+    @apply text-[15px] sm:text-[17px] font-normal text-muted-foreground leading-[1.55] text-pretty;
+  }
+
+  .btn-pill-primary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:opacity-90 text-[14px] font-medium transition-[transform,opacity] duration-150 active:scale-[0.97] cursor-pointer whitespace-nowrap;
+  }
+
+  .btn-pill-secondary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-muted hover:bg-muted/80 text-foreground border border-border/60 text-[14px] font-medium transition-[transform,background-color] duration-150 active:scale-[0.97] cursor-pointer whitespace-nowrap;
+  }
+
+  .surface-frame {
+    @apply rounded-sm border border-border bg-card overflow-hidden;
+  }
+}

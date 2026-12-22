@@ -1,76 +1,9 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React from "react";
 import Image from "next/image";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { WAITLIST_URL } from "@/_lib/site-content";
 import { trackStartFreeClick, trackCtaClick } from "@/_lib/analytics";
-
-const ROLLING_WORDS = ["build", "grow", "manage", "scale", "run"] as const;
-const ROLL_INTERVAL_MS = 2600;
-const ROLL_EASE = [0.22, 1, 0.36, 1] as const;
-
-function RollingWord() {
-  const prefersReducedMotion = useReducedMotion();
-  const [index, setIndex] = useState(0);
-  const [measuredWidth, setMeasuredWidth] = useState<number | null>(null);
-  const measureRef = useRef<HTMLSpanElement>(null);
-
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-
-    const interval = setInterval(() => {
-      if (typeof document !== "undefined" && document.hidden) return;
-      setIndex((prev) => (prev + 1) % ROLLING_WORDS.length);
-    }, ROLL_INTERVAL_MS);
-
-    return () => clearInterval(interval);
-  }, [prefersReducedMotion]);
-
-  const currentWord = ROLLING_WORDS[index];
-
-  useEffect(() => {
-    if (!measureRef.current) return;
-    setMeasuredWidth(measureRef.current.getBoundingClientRect().width);
-  }, [currentWord]);
-
-  if (prefersReducedMotion) {
-    return <span>build</span>;
-  }
-
-  return (
-    <>
-      {/* Hidden sizer for smooth inline width interpolation without layout jumps */}
-      <span
-        ref={measureRef}
-        aria-hidden="true"
-        className="pointer-events-none fixed -top-[9999px] left-0 whitespace-nowrap font-display text-[clamp(1.875rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] invisible"
-      >
-        {currentWord}
-      </span>
-
-      <motion.span
-        aria-hidden="true"
-        className="relative inline-flex justify-center overflow-hidden align-bottom pb-[0.08em] -mb-[0.08em]"
-        animate={measuredWidth !== null ? { width: measuredWidth } : undefined}
-        transition={{ duration: 0.42, ease: ROLL_EASE }}
-      >
-        <AnimatePresence mode="popLayout" initial={false}>
-          <motion.span
-            key={currentWord}
-            initial={{ y: "100%", opacity: 0, filter: "blur(4px)" }}
-            animate={{ y: "0%", opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: "-100%", opacity: 0, filter: "blur(4px)" }}
-            transition={{ duration: 0.42, ease: ROLL_EASE }}
-            className="inline-block whitespace-nowrap will-change-transform"
-          >
-            {currentWord}
-          </motion.span>
-        </AnimatePresence>
-      </motion.span>
-    </>
-  );
-}
 
 interface HeroProps {
   heroTitle?: string;
@@ -88,8 +21,8 @@ interface HeroProps {
 }
 
 export function Hero({
-  heroTitle = "Space for agents and humans to build business together.",
-  heroSubtitle = "Docs, projects, CRM, chat, meetings and more, all connected, with AI that works across your workspace.",
+  heroTitle = "One workspace to build, manage, and grow your business.",
+  heroSubtitle = "KeilHQ brings docs, projects, meetings, chat, CRM, and finance together, so your team and AI work from the same context.",
   heroCtaLabel = "Start free",
   heroCtaLink = WAITLIST_URL,
   heroSecondaryCtaLabel = "See how it works",
@@ -102,30 +35,8 @@ export function Hero({
   heroDarkImage = "/mockups/home-hero-dark.png",
 }: HeroProps) {
   return (
-    <section className="relative w-full bg-background flex flex-col items-center pt-28 sm:pt-36 lg:pt-40 pb-12 lg:pb-20 overflow-hidden">
-      <div className="relative z-10 w-full max-w-[1000px] mx-auto px-6 text-center flex flex-col items-center gap-5">
-        <h1
-          data-speakable="hero"
-          className="font-display text-[clamp(1.875rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance"
-        >
-          {heroTitle.includes(" build ") ? (
-            <>
-              <span className="sr-only">{heroTitle}</span>
-              <span aria-hidden="true">
-                {heroTitle.slice(0, heroTitle.indexOf(" build ") + 1)}
-                <RollingWord />
-                {heroTitle.slice(heroTitle.indexOf(" build ") + " build".length)}
-              </span>
-            </>
-          ) : (
-            heroTitle
-          )}
-        </h1>
-
-        <p className="text-[15px] sm:text-[17px] font-normal text-muted-foreground leading-[1.5] max-w-[66ch] text-pretty">
-          {heroSubtitle}
-        </p>
-
+    <section className="relative w-full bg-background flex flex-col items-center page-hero overflow-hidden">
+      <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 text-center flex flex-col items-center gap-5">
         {announcementEnabled && announcementText && (
           <a
             href={announcementLink || "#"}
@@ -134,6 +45,17 @@ export function Hero({
             {announcementText}
           </a>
         )}
+
+        <h1
+          data-speakable="hero"
+          className="type-h1"
+        >
+          {heroTitle}
+        </h1>
+
+        <p className="type-lead max-w-[66ch]">
+          {heroSubtitle}
+        </p>
 
         {/* Centered Pill CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
@@ -149,7 +71,7 @@ export function Hero({
                   href: heroCtaLink,
                 })
               }
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-primary text-primary-foreground hover:opacity-90 text-[14px] font-medium transition-[transform,opacity] duration-150 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+              className="btn-pill-primary"
             >
               {heroCtaLabel}
             </a>
@@ -164,7 +86,7 @@ export function Hero({
                   href: heroSecondaryCtaLink,
                 })
               }
-              className="inline-flex items-center justify-center px-6 py-2.5 rounded-full bg-muted hover:bg-muted/80 text-foreground text-[14px] font-medium transition-[transform,background-color] duration-150 active:scale-[0.97] cursor-pointer whitespace-nowrap"
+              className="btn-pill-secondary"
             >
               {heroSecondaryCtaLabel}
             </a>
@@ -173,7 +95,7 @@ export function Hero({
       </div>
 
       {/* Hero Product Mockup */}
-      <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 mt-10 sm:mt-14">
+      <div className="relative z-10 site-container mt-8 sm:mt-12">
         <div className="relative w-full rounded-sm overflow-hidden">
           {heroLightImage && heroDarkImage && heroLightImage !== heroDarkImage ? (
             <>

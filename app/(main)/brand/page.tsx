@@ -70,18 +70,18 @@ export default function BrandPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground pt-28 pb-40 selection:bg-[#2B6F6A]/20">
-      <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 space-y-36 sm:space-y-48">
+    <main className="min-h-screen bg-background text-foreground page-hero pb-32 selection:bg-[#2B6F6A]/20">
+      <div className="site-container space-y-28 sm:space-y-36">
         
         {/* 1. Hero Image */}
         <section className="w-full">
-          <div className="w-full relative overflow-hidden">
+          <div className="w-full relative surface-frame">
             <Image
               src={heroImage}
               alt="KeilHQ Brand Identity Hero"
               width={1600}
               height={1000}
-              className="w-full h-auto object-cover object-top rounded-sm"
+              className="w-full h-auto object-cover object-top"
               priority
             />
           </div>
@@ -89,7 +89,7 @@ export default function BrandPage() {
 
         {/* 2. What is KeilHQ Section */}
         <section className="space-y-8 max-w-[760px] mx-auto">
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.03em] leading-tight text-center text-foreground font-display">
+          <h1 className="type-h1-sub text-center">
             {heroTitle}
           </h1>
 

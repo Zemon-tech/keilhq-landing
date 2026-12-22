@@ -41,9 +41,9 @@ export function CaseStudiesClient({ stories }: { stories: CaseStudy[] }) {
   const gridStories = showFeaturedSplit ? filtered.slice(4) : filtered;
 
   return (
-    <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-28 sm:pt-36 pb-20 lg:pb-28 text-left">
+    <div className="site-container page-hero pb-20 lg:pb-28 text-left">
       {/* Page Title */}
-      <h1 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium tracking-[-0.035em] leading-[1.06] text-foreground mb-7">
+      <h1 className="type-h1-sub mb-7">
         Case Studies
       </h1>
 

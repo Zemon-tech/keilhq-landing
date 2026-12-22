@@ -66,25 +66,25 @@ export function InteractiveViewShowcase() {
               <button
                 key={view.id}
                 onClick={() => setActiveIndex(idx)}
-                className={`text-left p-4 rounded-sm transition-all duration-300 border ${
+                className={`text-left p-4 rounded-sm transition-colors duration-150 border ${
                   isActive
-                    ? "border-zinc-300 dark:border-white/15 bg-zinc-100/80 dark:bg-white/[0.04] shadow-sm"
-                    : "border-transparent hover:bg-zinc-100/50 dark:hover:bg-white/[0.02] text-zinc-500 dark:text-zinc-400"
+                    ? "border-border bg-card shadow-sm"
+                    : "border-transparent hover:bg-card/60 text-muted-foreground"
                 }`}
               >
                 <div className="flex items-center gap-2.5">
                   <ChevronRight
-                    className={`size-4 transition-transform duration-300 shrink-0 ${
+                    className={`size-4 transition-transform duration-150 shrink-0 ${
                       isActive
-                        ? "text-zinc-900 dark:text-zinc-100 translate-x-0.5"
-                        : "text-zinc-400 dark:text-zinc-600 opacity-50"
+                        ? "text-foreground translate-x-0.5"
+                        : "text-muted-foreground/50"
                     }`}
                   />
                   <span
-                    className={`font-sans text-[15px] font-medium tracking-tight ${
+                    className={`font-display text-[15px] tracking-tight ${
                       isActive
-                        ? "text-zinc-900 dark:text-[#F7F8F8] font-semibold"
-                        : "text-zinc-600 dark:text-zinc-400"
+                        ? "text-foreground font-semibold"
+                        : "text-muted-foreground font-medium"
                     }`}
                   >
                     {view.title}
@@ -92,7 +92,7 @@ export function InteractiveViewShowcase() {
                 </div>
 
                 {isActive && (
-                  <p className="text-[13px] text-zinc-500 dark:text-[#8A8F98] leading-relaxed mt-2 pl-6 transition-all duration-300">
+                  <p className="text-[13px] text-muted-foreground leading-relaxed mt-2 pl-6">
                     {view.summary}
                   </p>
                 )}
@@ -102,7 +102,7 @@ export function InteractiveViewShowcase() {
         </div>
 
         {/* Right Column: Reduced Mockup Container with cross-fade */}
-        <div className="lg:col-span-7 relative w-full rounded-sm overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.22)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.52)] border border-zinc-200/50 dark:border-white/[0.06] bg-zinc-950/40">
+        <div className="lg:col-span-7 relative w-full surface-frame">
           <div className="w-full relative aspect-[16/10] overflow-hidden">
             {viewsData.map((view, idx) => {
               const isActive = idx === activeIndex;

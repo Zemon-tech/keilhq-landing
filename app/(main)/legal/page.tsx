@@ -117,14 +117,11 @@ export default function LegalPage() {
   return (
     <main className="flex-1 flex flex-col">
       {/* Centered Compliance & Legal Hero */}
-      <section className="w-full max-w-[960px] mx-auto px-6 sm:px-8 pt-28 sm:pt-36 pb-16 sm:pb-24 text-center">
-        <h1
-          className="font-display text-[clamp(2.25rem,4.6vw,3.5rem)] font-medium tracking-[-0.035em] leading-[1.08] text-foreground"
-          style={{ textWrap: "balance" }}
-        >
+      <section className="w-full max-w-[960px] mx-auto px-6 sm:px-8 page-hero pb-16 sm:pb-24 text-center">
+        <h1 className="type-h1-sub">
           Security, privacy &amp; legal
         </h1>
-        <p className="mt-5 text-[15.5px] sm:text-[17px] leading-[1.65] text-muted-foreground max-w-[60ch] mx-auto text-pretty">
+        <p className="mt-5 type-lead max-w-[60ch] mx-auto">
           KeilHQ supports your organization&apos;s compliance with global privacy
           laws, including GDPR, CCPA, and India&apos;s DPDP Act, and provides clear
           Terms of Service, Regional Service Agreements (RSA), Data Processing

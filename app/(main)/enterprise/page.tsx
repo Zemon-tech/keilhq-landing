@@ -58,13 +58,10 @@ const INSIGHTS = [
   },
 ] as const;
 
-const WRAP = "w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12";
-const H2 =
-  "font-display text-[clamp(2rem,4vw,2.75rem)] font-medium leading-[1.1] tracking-tight text-foreground";
-const LEAD =
-  "mt-4 text-[15px] sm:text-[17px] font-normal leading-[1.5] text-muted-foreground max-w-[56ch] mx-auto text-pretty";
-const PILL =
-  "inline-flex items-center justify-center rounded-full bg-primary text-primary-foreground px-6 py-2.5 text-[14px] font-medium hover:opacity-90 transition-[transform,opacity] duration-150 active:scale-[0.97] whitespace-nowrap";
+const WRAP = "site-container";
+const H2 = "type-h2";
+const LEAD = "mt-4 type-lead max-w-[56ch] mx-auto";
+const PILL = "btn-pill-primary";
 
 const PILLARS = [
   {
@@ -96,15 +93,12 @@ export default function EnterprisePage() {
   return (
     <main className="flex-1 flex flex-col bg-background text-foreground">
       {/* 1. Hero */}
-      <section className="text-center pt-28 sm:pt-36 pb-24">
+      <section className="text-center page-hero pb-24">
         <div className={WRAP}>
-          <h1
-            className="font-display text-[clamp(1.875rem,5.5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-foreground text-balance mx-auto max-w-[20ch]"
-            style={{ textWrap: "balance" }}
-          >
+          <h1 className="type-h1 mx-auto max-w-[20ch]">
             One AI workspace for the most ambitious enterprises
           </h1>
-          <p className="mt-6 text-[15px] sm:text-[17px] font-normal leading-[1.5] text-muted-foreground max-w-[56ch] mx-auto text-pretty">
+          <p className="mt-6 type-lead max-w-[56ch] mx-auto">
             KeilHQ gives organizations the connected context, governance, and
             multi-agent AI to tackle work that once felt out of reach.
           </p>

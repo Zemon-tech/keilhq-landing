@@ -5,9 +5,7 @@ import { IntegrationCloud } from "@/_components/landing/integration-cloud";
 import { ConnectedWorkSection } from "@/_components/landing/connected-work";
 import { Features, StickyScrollSection } from "@/_components/landing/features";
 import { LovedBy } from "@/_components/landing/loved-by";
-import { Blogs } from "@/_components/landing/blogs";
 import { FinalCta } from "@/_components/landing/final-cta";
-import { getNowFeed } from "@/_lib/now";
 import { HOMEPAGE } from "@/_lib/site-content";
 
 const PAGE_TITLE = "KeilHQ - Your team's work, all in one place";
@@ -79,8 +77,7 @@ const MockupImage = ({ lightSrc, darkSrc, alt }: { lightSrc: string; darkSrc: st
   </>
 );
 
-export default async function Home() {
-  const nowFeed = await getNowFeed();
+export default function Home() {
   const homepageData = HOMEPAGE;
 
   // Construct features scroll sections dynamically
@@ -98,22 +95,6 @@ export default async function Home() {
       />
     ),
   }));
-
-  // Homepage blog section: latest blogs and press only, changelogs have
-  // their own dedicated section on the Now page and shouldn't appear here.
-  const displayBlogPosts = nowFeed
-    .filter((item: any) => item.kind === "blog" || item.kind === "press")
-    .slice(0, 3)
-    .map((item: any) => ({
-      id: `${item.kind}-${item.slug}`,
-      slug: item.slug,
-      tag: item.channel || 'Now',
-      title: item.title || "",
-      date: item.date || "",
-      image: item.image || "/mockups/blog1.png",
-      href: item.href || "/now",
-      external: !!item.external,
-    }));
 
   /* ── WebPage + Speakable JSON-LD ─────────────────────────────────────────
      Speakable tells Google which CSS selectors hold key spoken content -
@@ -166,7 +147,6 @@ export default async function Home() {
       <ConnectedWorkSection />
       <Features data={featuresData} />
       <IntegrationCloud />
-      {displayBlogPosts.length > 0 && <Blogs posts={displayBlogPosts} />}
       <LovedBy />
       <FinalCta
         finalCtaTitle={homepageData?.finalCtaTitle || undefined}

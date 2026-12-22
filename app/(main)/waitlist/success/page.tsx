@@ -32,22 +32,22 @@ const steps = [
 export default function WaitlistSuccessPage() {
   return (
     <main className="min-h-screen bg-background text-foreground selection:bg-[var(--color-copper)]/20 select-text">
-      <section className="w-full pt-32 pb-24 lg:pt-40 lg:pb-32 px-6 sm:px-8 lg:px-12">
+      <section className="site-container page-hero pb-24 lg:pb-32">
         <div className="max-w-[720px] mx-auto flex flex-col items-center text-center">
           {/* Success mark */}
           <div className="size-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-8">
             <Check className="size-6 text-emerald-500" strokeWidth={2.5} />
           </div>
 
-          <p className="text-xs uppercase tracking-widest text-muted-foreground font-semibold font-display mb-4">
+          <p className="type-eyebrow mb-4">
             Waitlist confirmed
           </p>
 
-          <h1 className="font-display text-[clamp(2.25rem,5vw,3.5rem)] font-medium leading-[1.08] tracking-tight text-foreground text-balance">
+          <h1 className="type-h1-sub">
             You&apos;re on the waitlist
           </h1>
 
-          <p className="mt-4 text-[16px] sm:text-[17px] text-muted-foreground max-w-[52ch] leading-relaxed font-sans">
+          <p className="mt-4 type-lead max-w-[52ch]">
             Thanks for joining. We&apos;re onboarding pilot teams in batches and
             we&apos;ll email you as soon as a slot opens for your team.
           </p>

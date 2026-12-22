@@ -2,48 +2,46 @@
   "title": "smart-dashboard",
   "eyebrowIndex": "1.0",
   "eyebrowText": "Smart Dashboard & AI",
-  "heroTitle": "Start your day in one place, not ten tabs.",
-  "subHeroTitle": "Your daily starting point, where live work and AI sit together.",
-  "subHeroDesc": "The KeilHQ Dashboard & AI page is your daily starting point, a single screen where you see what needs your attention today and get work done just by asking. Instead of opening separate tabs for tasks, chat, docs, meetings, and finances to figure out what's going on, you start in one place.",
+  "heroTitle": "Your morning starts on one screen.",
+  "subHeroTitle": "Live work and your AI assistant, side by side.",
+  "subHeroDesc": "Open KeilHQ and see what needs your attention today: your current focus, blocked tasks, unread replies, and upcoming meetings. Your AI assistant sits right in the center so you can ask questions or run updates from the same screen.",
   "subHeroLink": "https://app.keilhq.in/login",
   "subHeroLinkText": "Try Smart Dashboard",
-  "secondaryCtaText": "See what's included",
-  "secondaryCtaLink": "#what-it-is",
   "lightImage": "/mockups/dashboard/dashboard-snapshot-light.png",
   "darkImage": "/mockups/dashboard/dashboard-snapshot-dark.png",
   "richSections": [
     {
       "variant": "bento",
-      "title": "How teams actually use it.",
-      "description": "The KeilHQ Dashboard brings your priorities, blockers, replies, and business pulse into a single view, paired with an AI assistant that knows your workspace and helps you act on it immediately.",
+      "title": "How teams use the dashboard.",
+      "description": "Priorities, blockers, client replies, and business pulse sit in one view alongside an AI that works from your live records.",
       "cards": [
         {
           "id": "know-what-matters",
           "colSpan": 2,
-          "title": "Know what matters right now",
-          "description": "At a glance, the dashboard surfaces your current focus, urgent blockers, messages waiting for your reply, and what's coming up next, plus quick snapshots of recent docs, meeting notes, active deals, and finances.",
+          "title": "See what needs attention today",
+          "description": "Your current focus, blocked tasks, messages waiting for a reply, and upcoming calls appear at the top. Snapshots of recent docs, meeting notes, open deals, and finances sit right below.",
           "badge": "Focus · Blockers · Replies · Business pulse",
           "visualKey": "morning-clarity"
         },
         {
           "id": "ask-instead-of-hunting",
           "colSpan": 1,
-          "title": "Ask instead of hunting",
-          "description": "Right at the center is your AI assistant. You can ask it to catch you up on a project, find a document, create or schedule tasks, or pull answers from across your workspace without clicking through menus.",
+          "title": "Ask your workspace directly",
+          "description": "Ask the central AI to catch you up on a project, locate a doc, schedule tasks, or pull an answer from your CRM and ledger.",
           "visualKey": "prompt-questions"
         },
         {
           "id": "pick-up-where-left-off",
           "colSpan": 1,
-          "title": "Pick up where you left off",
-          "description": "Your past AI conversations stay saved, and you can tag specific docs, tasks, or custom assistants whenever you want focused help.",
+          "title": "Resume any AI thread",
+          "description": "Past conversations stay saved. Tag specific docs, tasks, or custom assistants whenever you want focused help.",
           "visualKey": "dashboard-saved-threads"
         },
         {
           "id": "stay-in-drivers-seat",
           "colSpan": 2,
-          "title": "Stay in the driver's seat",
-          "description": "The AI doesn't just talk, it can take action across your workspace, while checking with you before making big changes like rearranging your schedule or sending messages.",
+          "title": "Approve changes before they land",
+          "description": "The AI creates tasks, updates deals, and adjusts schedules across your workspace. Whenever an action affects your calendar or sends a message, it waits for your confirmation.",
           "badge": "Actionable AI · Explicit confirmation",
           "visualKey": "stay-in-control"
         }
@@ -51,15 +49,15 @@
     },
     {
       "variant": "visual-grid",
-      "title": "An AI you can actually trust with your work",
+      "title": "An AI grounded in your workspace",
       "ctaLabel": "Explore platform",
       "ctaHref": "/features",
       "cards": [
         {
           "id": "grounded-work",
           "tone": "slate",
-          "title": "Grounded in your real work, not guesswork",
-          "description": "Unlike a standalone AI chat where you have to paste context every time, KeilHQ's AI reads from your actual tasks, docs, CRM, meetings, and finances inside your workspace.",
+          "title": "Reads your live workspace",
+          "description": "KeilHQ's AI pulls answers directly from your tasks, docs, CRM records, meeting notes, and financial Books.",
           "visualKey": "trust-grounded",
           "linkLabel": "See integrations",
           "linkHref": "/features/integrations"
@@ -67,8 +65,8 @@
         {
           "id": "respects-permissions",
           "tone": "neutral",
-          "title": "It respects your permissions",
-          "description": "The AI only sees and acts on what you already have access to in your workspace, nothing leaks across private teams or restricted books.",
+          "title": "Follows your role permissions",
+          "description": "The AI only reads and acts on projects, channels, and Books your account already has access to.",
           "visualKey": "trust-permissions",
           "linkLabel": "Org & RBAC",
           "linkHref": "/features/workspace"
@@ -76,8 +74,8 @@
         {
           "id": "you-stay-in-control",
           "tone": "sand",
-          "title": "You stay in control",
-          "description": "When the AI proposes bigger changes, like rearranging your schedule, creating tasks from a meeting, or sending something out, it asks for your confirmation first.",
+          "title": "Confirms before big edits",
+          "description": "Schedule moves, tasks extracted from meetings, and outgoing messages always pause for your approval.",
           "visualKey": "trust-control",
           "linkLabel": "Project Management",
           "linkHref": "/features/task-management"
@@ -86,8 +84,8 @@
     },
     {
       "variant": "tabbed-stage",
-      "title": "Nothing important happens behind your back.",
-      "description": "Whenever KeilHQ proposes a meaningful change, rearranging your calendar, creating tasks from a call, updating a deal, or sending an external reply, it shows you the exact plan for one-click approval.",
+      "title": "Review every proposed change before it runs.",
+      "description": "When the AI suggests moving a meeting, creating tasks from a call, updating a deal, or sending a client reply, you see the exact plan first.",
       "linkLabel": "See how Project Management connects",
       "linkHref": "/features/task-management",
       "tabs": [
@@ -95,29 +93,29 @@
           "id": "schedule",
           "label": "Schedule changes",
           "visualKey": "stage-schedule",
-          "footerTitle": "Rearrange your day without calendar collisions.",
-          "footerDescription": "KeilHQ compares team availability, protects your deep-work blocks, and asks you to approve the new time slots before moving any event."
+          "footerTitle": "Move meetings around deep-work blocks.",
+          "footerDescription": "KeilHQ checks teammate calendars for conflicts and shows you the proposed time slots before anything moves."
         },
         {
           "id": "meeting-tasks",
           "label": "Meeting to Tasks",
           "visualKey": "stage-meeting-tasks",
-          "footerTitle": "Turn yesterday's call into assigned tasks.",
-          "footerDescription": "Action items extracted from meeting transcripts arrive as a clean proposal with owners, priorities, and due dates ready for your confirmation."
+          "footerTitle": "Turn call decisions into assigned tasks.",
+          "footerDescription": "Action items from meeting transcripts arrive with suggested owners, priorities, and due dates ready for your sign-off."
         },
         {
           "id": "deal-updates",
           "label": "Deal updates",
           "visualKey": "stage-deal-update",
-          "footerTitle": "Keep CRM and finances aligned automatically.",
-          "footerDescription": "Surface overdue retainers alongside upcoming calls and confirm deal stage updates without switching between spreadsheets and CRM tabs."
+          "footerTitle": "Keep deals and billing aligned.",
+          "footerDescription": "Spot overdue retainers alongside upcoming calls and confirm CRM stage updates from one proposal card."
         },
         {
           "id": "external-replies",
           "label": "External replies",
           "visualKey": "stage-external-reply",
-          "footerTitle": "Draft fast, send only when you say so.",
-          "footerDescription": "AI drafts responses grounded in your latest docs and permissions, then waits for your explicit approval before anything leaves your workspace."
+          "footerTitle": "Draft client replies and send on your word.",
+          "footerDescription": "The AI writes a reply from your latest docs and waits for your click before anything leaves the workspace."
         }
       ]
     }

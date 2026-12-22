@@ -229,13 +229,13 @@ export function SupportClient() {
   return (
     <div className="w-full flex flex-col">
       {/* ── HERO ── */}
-      <section className="w-full pt-32 lg:pt-40 pb-12 lg:pb-16 px-6 sm:px-8 lg:px-12">
+      <section className="site-container page-hero">
         <div className="max-w-[880px] mx-auto flex flex-col items-center text-center gap-7">
-          <h1 className="font-display text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-[1.08] text-foreground tracking-tight text-balance">
+          <h1 className="type-h1-sub">
             How can we help?
           </h1>
 
-          <p className="text-[15px] sm:text-base font-normal text-muted-foreground leading-relaxed max-w-[60ch] font-sans">
+          <p className="type-lead max-w-[60ch]">
             Search answers, browse guides by feature, or talk to a human on our team.
           </p>
 

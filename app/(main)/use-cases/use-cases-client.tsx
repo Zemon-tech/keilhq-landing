@@ -28,11 +28,11 @@ export function UseCasesClient({ cards }: { cards: UseCaseCard[] }) {
   );
 
   return (
-    <div className="w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-28 sm:pt-36 pb-20 lg:pb-28 text-left">
-      <h1 className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-medium tracking-[-0.035em] leading-[1.06] text-foreground">
+    <div className="site-container page-hero pb-20 lg:pb-28 text-left">
+      <h1 className="type-h1-sub">
         How teams use KeilHQ
       </h1>
-      <p className="mt-4 mb-7 text-[15px] sm:text-[17px] leading-[1.5] text-muted-foreground max-w-[56ch] text-pretty">
+      <p className="mt-4 mb-7 type-lead max-w-[56ch]">
         Pick the job you want done, from shipping projects to getting paid, and
         see how it works in four simple steps.
       </p>

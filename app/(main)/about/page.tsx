@@ -197,31 +197,19 @@ export default function AboutPage() {
         />
       ))}
       <main className="flex-1 flex flex-col items-center select-text">
-        {/* Ambient top mesh glow */}
-        <div
-          className="absolute inset-0 pointer-events-none z-0"
-          aria-hidden="true"
-          style={{
-            background:
-              "radial-gradient(ellipse 70% 50% at 50% -5%, oklch(0.55 0.18 250 / 0.05), transparent)",
-          }}
-        />
-
         {/* ── SECTION 1: HERO ── */}
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 pt-32 lg:pt-40 pb-16 lg:pb-24 flex flex-col gap-12 text-left">
+        <section className="relative z-10 site-container page-hero flex flex-col gap-12 text-left">
           <div className="max-w-[1000px] flex flex-col gap-6">
-            <h1
-              className="font-display text-[clamp(2.5rem,5.2vw,4.25rem)] font-semibold tracking-tight leading-[1.05] text-foreground text-balance"
-            >
+            <h1 className="type-h1">
               {heroTitle}
             </h1>
-            <p className="text-[15px] sm:text-base font-normal text-muted-foreground leading-relaxed max-w-[65ch]">
+            <p className="type-lead max-w-[65ch]">
               {heroSubtitle}
             </p>
           </div>
 
           {/* Launch product video preview */}
-          <div className="relative w-full rounded-sm overflow-hidden border border-border shadow-[0_20px_50px_rgba(0,0,0,0.3)] dark:shadow-[0_20px_60px_rgba(0,0,0,0.6)] aspect-[16/9] bg-card">
+          <div className="relative w-full surface-frame aspect-[16/9]">
             <video
               src="/launch.webm"
               width={1920}
@@ -236,9 +224,9 @@ export default function AboutPage() {
         </section>
 
         {/* ── SECTION 2: EDITORIAL ── */}
-        <section className="relative z-10 w-full max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12 py-20 lg:py-28 xl:py-32 flex flex-col lg:flex-row gap-16 text-left border-border">
+        <section className="relative z-10 site-container page-section flex flex-col lg:flex-row gap-16 text-left border-border">
           <div className="w-full lg:w-1/3 shrink-0">
-            <h2 className="font-display text-[clamp(2rem,4vw,2.75rem)] font-semibold tracking-tight leading-[1.08] text-foreground">
+            <h2 className="type-h2">
               {editorialTitle}
             </h2>
           </div>

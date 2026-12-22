@@ -37,8 +37,8 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
 
   return (
     <main className="flex-1 flex flex-col">
-      <section className="w-full pt-28 md:pt-36 pb-8">
-        <div ref={topRef} className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 scroll-mt-24">
+      <section className="w-full pt-28 sm:pt-32 lg:pt-36 pb-8">
+        <div ref={topRef} className="site-container scroll-mt-24">
           <NowTabs
             activeTab={activeTab}
             onTabChange={(tab) => {
@@ -52,7 +52,7 @@ export function NowClient({ items, initialTab = "All" }: { items: NowItem[]; ini
       </section>
 
       <section className="w-full pb-28">
-        <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12">
+        <div className="site-container">
           {tabItems.length > 0 ? (
             searching || activeTab !== "All" ? (
               <NowGrid
