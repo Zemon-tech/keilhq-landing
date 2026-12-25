@@ -13,6 +13,8 @@ export interface UseCaseCard {
   mockupDark: string;
   alt: string;
   heroBackground: string;
+  /** Faux UI hero rendered on the server, shown in place of the mockup images. */
+  heroVisual?: React.ReactNode;
 }
 
 export function UseCasesClient({ cards }: { cards: UseCaseCard[] }) {
@@ -76,7 +78,9 @@ export function UseCasesClient({ cards }: { cards: UseCaseCard[] }) {
                 background={uc.heroBackground}
                 compact
                 priority={i < 3}
-              />
+              >
+                {uc.heroVisual}
+              </UseCaseHeroFrame>
             </div>
             <div className="flex flex-col gap-1.5">
               <h2 className="font-display text-[17px] font-medium tracking-tight leading-[1.3] text-foreground group-hover:text-copper transition-colors">

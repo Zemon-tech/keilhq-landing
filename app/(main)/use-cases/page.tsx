@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getUseCaseTheme, getUseCaseBySlug } from "@/_lib/use-cases";
 import { UseCasesClient } from "./use-cases-client";
+import { UseCaseHeroCardVisual, hasHeroVisual } from "@/_components/landing/use-case-hero-visuals";
 import type { UseCaseCard } from "./use-cases-client";
 import { FinalCta } from "@/_components/landing/final-cta";
 
@@ -71,6 +72,8 @@ export default function UseCasesIndexPage() {
         mockupDark: uc.heroMockup.dark,
         alt: uc.heroMockup.alt,
         heroBackground: getUseCaseTheme(uc).hero,
+        // Same hero as the detail page: the faux UI when the use case has one.
+        heroVisual: hasHeroVisual(uc.heroVisual) ? <UseCaseHeroCardVisual visualKey={uc.heroVisual} /> : undefined,
       },
     ];
   });

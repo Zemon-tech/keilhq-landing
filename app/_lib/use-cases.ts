@@ -33,6 +33,8 @@ export interface UseCaseData {
   /** Feature page behind this use case. */
   feature: { label: string; href: string };
   heroMockup: { light: string; dark: string; alt: string };
+  /** Optional faux UI key (see use-case-hero-visuals.tsx). Shown in place of the heroMockup images. */
+  heroVisual?: string;
   /** Visual theme shared by the hero, index card and fluted grids. */
   theme?: keyof typeof USE_CASE_THEMES;
   /** Optional 3-card row shown right below the hero image. */
@@ -42,7 +44,8 @@ export interface UseCaseData {
   /** Optional section that names the problem. Leave out to skip it. */
   problems?: VisualGridData;
   howItWorks: SegmentedShowcaseData;
-  outcomes: BentoShowcaseData;
+  /** Optional "What you get" section. Leave out to skip it. */
+  outcomes?: BentoShowcaseData;
   /** Optional. When set, the outcomes are also shown as a FeatureBentoGrid with these options. */
   outcomesGrid?: BentoGridOptions;
   /** Optional closing section. Leave out to skip it. */
@@ -616,13 +619,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: `${T}/tasks-activity-dark.png`,
       alt: "Task activity in a KeilHQ project",
     },
+    heroVisual: "ea-hero",
     theme: "violet",
     highlights: {
       title: "See where engineering work stands",
       panels: [
         { id: "ea-hl-1", title: "See what moved", description: "Follow new issues, pull requests, and status changes from the project.", visualKey: "github-feed" },
         { id: "ea-hl-2", title: "Catch up on agent work", description: "Read the task description and progress updates while the coding agent works.", visualKey: "mcp-activity" },
-        { id: "ea-hl-3", title: "Know what shipped", description: "When a pull request merges, the task linked to it is marked done in KeilHQ.", visualKey: "activity-timeline" },
+        { id: "ea-hl-3", title: "Know what shipped", description: "When a pull request merges, the task linked to it is marked done in KeilHQ.", visualKey: "pr-merge-done" },
       ],
     },
     howItWorks: steps("ea-step", [
@@ -631,15 +635,6 @@ export const USE_CASES: UseCaseData[] = [
       ["Follow", "See progress as the work happens", "The agent updates the task description and logs activity as the chat progresses. GitHub syncs comments, contributors, and status changes to linked tasks."],
       ["Merge", "See when a pull request ships", "Merge the pull request in GitHub. KeilHQ marks its linked task done so the team can see the result from the project."],
     ]),
-    showcase: {
-      title: "The tools that keep your project updated",
-      panels: [
-        { id: "ea-sc-1", title: "Tasks from GitHub", description: "New pull requests and issues create project tasks. When a task is already linked, KeilHQ updates it.", visualKey: "github-feed" },
-        { id: "ea-sc-2", title: "Automatic progress logs", description: "Once you start a task with your coding agent, it updates the description and logs activity as you work.", visualKey: "mcp-activity" },
-        // Launch copy belongs here once automatic linking between agent tasks and developer PRs ships.
-        { id: "ea-sc-3", title: "Pull request status sync", description: "See status changes as they happen and check when a linked pull request has merged.", visualKey: "activity-timeline" },
-      ],
-    },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
     outcomes: outcomes("ea-out", "A record of what changed, who contributed, and what shipped.", [
       ["A record of agent progress", "Read the latest task description and activity when you pick the work back up.", "Agent activity", 1],
@@ -665,13 +660,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: `${MT}/meetings-summary-dark.png`,
       alt: "A meeting summary and follow-up in KeilHQ",
     },
+    heroVisual: "mc-hero",
     theme: "cobalt",
     highlights: {
       title: "Leave every meeting with clear next steps",
       panels: [
-        { id: "mc-hl-1", title: "Get the decisions in writing", description: "Read the AI summary and check who said what in the transcript.", visualKey: "call-prep" },
-        { id: "mc-hl-2", title: "See what needs to happen next", description: "Review the proposed follow-up in one list, including who should own each task.", visualKey: "task-create" },
-        { id: "mc-hl-3", title: "Put decisions into action", description: "Approve the actions so tasks, documents, leads, and finance entries land where your team works.", visualKey: "activity-timeline" },
+        { id: "mc-hl-1", title: "Get the decisions in writing", description: "Read the AI summary and check who said what in the transcript.", visualKey: "mc-hl-1" },
+        { id: "mc-hl-2", title: "See what needs to happen next", description: "Review the proposed follow-up in one list, including who should own each task.", visualKey: "mc-hl-2" },
+        { id: "mc-hl-3", title: "Put decisions into action", description: "Approve the actions so tasks, documents, leads, and finance entries land where your team works.", visualKey: "mc-hl-3" },
       ],
     },
     howItWorks: steps("mc-step", [
@@ -683,9 +679,9 @@ export const USE_CASES: UseCaseData[] = [
     showcase: {
       title: "From recording to follow-up",
       panels: [
-        { id: "mc-sc-1", title: "Meeting recorder", description: "Capture in-person meetings and online calls from your browser.", visualKey: "event-create" },
-        { id: "mc-sc-2", title: "Transcript and AI summary", description: "Read a transcript that shows who said what, alongside a summary of the discussion and decisions.", visualKey: "call-prep" },
-        { id: "mc-sc-3", title: "Action items you can approve", description: "Review proposed tasks, documents, CRM changes, and finance entries before they’re created or updated.", visualKey: "task-create" },
+        { id: "mc-sc-1", title: "Meeting recorder", description: "Capture in-person meetings and online calls from your browser.", visualKey: "mc-sc-1" },
+        { id: "mc-sc-2", title: "Transcript and AI summary", description: "Read a transcript that shows who said what, alongside a summary of the discussion and decisions.", visualKey: "mc-sc-2" },
+        { id: "mc-sc-3", title: "Action items you can approve", description: "Review proposed tasks, documents, CRM changes, and finance entries before they’re created or updated.", visualKey: "mc-sc-3" },
       ],
     },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
@@ -972,13 +968,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: "/use-cases-mockups/planning.png",
       alt: "Project planning in KeilHQ",
     },
+    heroVisual: "rm-hero",
     theme: "forest",
     highlights: {
       title: "Start with a plan your team can review",
       panels: [
-        { id: "rm-hl-1", title: "Know what to tackle first", description: "Start with a suggested order based on what matters most and what’s due soon.", visualKey: "project-views" },
-        { id: "rm-hl-2", title: "Spot overload before work starts", description: "Review the proposed assignments alongside work already underway and adjust where needed.", visualKey: "task-create" },
-        { id: "rm-hl-3", title: "Give the team a clear plan", description: "Agree on who owns each task and when it’s due before starting.", visualKey: "project-stack" },
+        { id: "rm-hl-1", title: "Know what to tackle first", description: "Start with a suggested order based on what matters most and what’s due soon.", visualKey: "rm-hl-1" },
+        { id: "rm-hl-2", title: "Spot overload before work starts", description: "Review the proposed assignments alongside work already underway and adjust where needed.", visualKey: "rm-hl-2" },
+        { id: "rm-hl-3", title: "Give the team a clear plan", description: "Agree on who owns each task and when it’s due before starting.", visualKey: "rm-hl-3" },
       ],
     },
     howItWorks: {
@@ -992,9 +989,9 @@ export const USE_CASES: UseCaseData[] = [
     showcase: {
       title: "How KeilHQ helps you plan",
       panels: [
-        { id: "rm-sc-1", title: "Task breakdown", description: "Turn roadmap goals into smaller tasks the team can review and assign.", visualKey: "task-create" },
-        { id: "rm-sc-2", title: "Assignment suggestions", description: "See who could take each task based on availability and current commitments.", visualKey: "project-stack" },
-        { id: "rm-sc-3", title: "Scheduling suggestions", description: "Get proposed dates that account for priorities, deadlines, and work already planned.", visualKey: "project-views" },
+        { id: "rm-sc-1", title: "Task breakdown", description: "Turn roadmap goals into smaller tasks the team can review and assign.", visualKey: "rm-sc-1" },
+        { id: "rm-sc-2", title: "Assignment suggestions", description: "See who could take each task based on availability and current commitments.", visualKey: "rm-sc-2" },
+        { id: "rm-sc-3", title: "Scheduling suggestions", description: "Get proposed dates that account for priorities, deadlines, and work already planned.", visualKey: "rm-sc-3" },
       ],
     },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
@@ -1021,13 +1018,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: `${T}/tasks-calendarview-dark.png`,
       alt: "Tasks and meetings on the KeilHQ calendar",
     },
+    heroVisual: "ds-hero",
     theme: "ice",
     highlights: {
       title: "Keep your day workable when plans change",
       panels: [
-        { id: "ds-hl-1", title: "Start with a plan you can follow", description: "See when you’ll work on tasks alongside the meetings already on your calendar.", visualKey: "project-views" },
-        { id: "ds-hl-2", title: "Adjust when the day changes", description: "Make room for an urgent task or a meeting that runs over without rebuilding the whole schedule.", visualKey: "calendar-sync" },
-        { id: "ds-hl-3", title: "Know what to do next", description: "See what still fits today and what can move to another day.", visualKey: "task-create" },
+        { id: "ds-hl-1", title: "Start with a plan you can follow", description: "See when you’ll work on tasks alongside the meetings already on your calendar.", visualKey: "ds-hl-1" },
+        { id: "ds-hl-2", title: "Adjust when the day changes", description: "Make room for an urgent task or a meeting that runs over without rebuilding the whole schedule.", visualKey: "ds-hl-2" },
+        { id: "ds-hl-3", title: "Know what to do next", description: "See what still fits today and what can move to another day.", visualKey: "ds-hl-3" },
       ],
     },
     howItWorks: {
@@ -1037,14 +1035,6 @@ export const USE_CASES: UseCaseData[] = [
         ["Replan", "Get an updated schedule", "KeilHQ reorganizes your remaining tasks around the time you have left."],
       ]),
       headlineAccent: "in three steps",
-    },
-    showcase: {
-      title: "How KeilHQ helps you schedule your day",
-      panels: [
-        { id: "ds-sc-1", title: "Calendar-aware scheduling", description: "Fit tasks into open time around existing meetings.", visualKey: "calendar-sync" },
-        { id: "ds-sc-2", title: "Scheduling around priorities and deadlines", description: "Plan around what’s due, what matters most, and what’s already on your plate.", visualKey: "task-create" },
-        { id: "ds-sc-3", title: "Replanning on request", description: "Ask KeilHQ to reorganize your schedule when a meeting moves, a task takes longer, or something more urgent comes in.", visualKey: "project-views" },
-      ],
     },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
     outcomes: outcomes("ds-out", "A schedule that reflects the day you’re actually having.", [
@@ -1397,8 +1387,8 @@ export const USE_CASES: UseCaseData[] = [
     title: "Manage all your email accounts in one place",
     shortTitle: "Email accounts",
     headline: "Manage all your email accounts in one place",
-    subtitle: "Connect your Gmail and Zoho accounts to KeilHQ. Check them together in one inbox, or open each account on its own when you want to focus.",
-    summary: "Read your connected Gmail and Zoho accounts together or one at a time.",
+    subtitle: "Connect Gmail, Zoho, or any other email account using IMAP. Check them together in one inbox, or open one account when you want to focus.",
+    summary: "Read Gmail, Zoho, and any IMAP email account together or one at a time.",
     audience: "Anyone who checks more than one work or personal inbox.",
     feature: { label: "Inbox & Chat", href: "/features/inbox" },
     heroMockup: {
@@ -1410,35 +1400,16 @@ export const USE_CASES: UseCaseData[] = [
     highlights: {
       title: "One place to check your email",
       panels: [
-        { id: "mail-accounts-hl-1", title: "Check email in one place", description: "Catch up on messages from your connected accounts in a single inbox.", visualKey: "ib-out-1" },
-        { id: "mail-accounts-hl-2", title: "Focus on one account at a time", description: "Open just your work or personal inbox when you want to see those conversations on their own.", visualKey: "mail-accounts-step-3" },
-        { id: "mail-accounts-hl-3", title: "Keep email close to your work", description: "Check a client conversation while you’re in the same workspace as your projects and documents.", visualKey: "mail-accounts-out-3" },
+        { id: "mail-accounts-hl-1", title: "Check email in one place", description: "Catch up on messages from your connected accounts in a single inbox.", visualKey: "mail-accounts-hl-1" },
+        { id: "mail-accounts-hl-2", title: "Focus on one account at a time", description: "Open just your work or personal inbox when you want to see those conversations on their own.", visualKey: "mail-accounts-hl-2" },
+        { id: "mail-accounts-hl-3", title: "Keep email close to your work", description: "Check a client conversation while you’re in the same workspace as your projects and documents.", visualKey: "mail-accounts-hl-3" },
       ],
     },
     howItWorks: steps("mail-accounts-step", [
-      ["Connect", "Connect your accounts", "Add the Gmail and Zoho accounts you check regularly."],
+      ["Connect", "Connect your accounts", "Add your Gmail and Zoho accounts, or connect any other email with its IMAP details."],
       ["Read", "See them together", "Open the combined inbox to read messages across your connected accounts."],
       ["Switch", "Switch when you need to", "Choose an individual account to focus on its messages."],
     ], { headlineAccent: "in three steps" }),
-    showcase: {
-      title: "Inbox views for every account",
-      panels: [
-        { id: "mail-accounts-sc-1", title: "Gmail and Zoho connections", description: "Add your supported email accounts to KeilHQ Mailbox.", visualKey: "mail-accounts-step-1" },
-        { id: "mail-accounts-sc-2", title: "Combined inbox", description: "See mail from your connected accounts in one view.", visualKey: "mail-accounts-step-2" },
-        { id: "mail-accounts-sc-3", title: "Individual inboxes", description: "Open a specific account from the Mailbox sidebar.", visualKey: "mail-accounts-step-3" },
-      ],
-    },
-    outcomesGrid: {},
-    outcomes: {
-      variant: "bento",
-      title: "What you get",
-      description: "Check your connected inboxes from the same place you manage your work.",
-      cards: [
-        { id: "mail-accounts-out-1", title: "A single inbox", description: "Read across your connected Gmail and Zoho accounts in the same view.", badge: "Combined inbox", colSpan: 1, visualKey: "ib-out-1" },
-        { id: "mail-accounts-out-2", title: "A view for each account", description: "Open one inbox when you want to focus on work or personal conversations.", badge: "Account views", colSpan: 1, visualKey: "mail-accounts-step-3" },
-        { id: "mail-accounts-out-3", title: "Mail beside your work", description: "Keep email within reach while you work on projects, tasks, and documents.", badge: "Workspace", colSpan: 1, visualKey: "mail-accounts-out-3" },
-      ],
-    },
   },
   {
     slug: "inbox-triage",
@@ -1747,13 +1718,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: `${M}/motion-AIchat-dark.png`,
       alt: "A KeilHQ document with the AI chat open",
     },
+    heroVisual: "tb-hero",
     theme: "indigo",
     highlights: {
       title: "Find an idea worth trying",
       panels: [
-        { id: "bs-hl-1", title: "Hear from the whole team", description: "Give everyone one place to add ideas, even if they’re working at different times.", visualKey: "bs-step-2" },
-        { id: "bs-hl-2", title: "Build on what you already know", description: "Use past research and notes to explore ideas without briefing AI from scratch.", visualKey: "bs-step-3" },
-        { id: "bs-hl-3", title: "Agree on what to try next", description: "Compare your options and write down the one the team wants to test.", visualKey: "bs-out-4" },
+        { id: "bs-hl-1", title: "Hear from the whole team", description: "Give everyone one place to add ideas, even if they’re working at different times.", visualKey: "bs-hl-1" },
+        { id: "bs-hl-2", title: "Build on what you already know", description: "Use past research and notes to explore ideas without briefing AI from scratch.", visualKey: "bs-hl-2" },
+        { id: "bs-hl-3", title: "Agree on what to try next", description: "Compare your options and write down the one the team wants to test.", visualKey: "bs-hl-3" },
       ],
     },
     howItWorks: steps("bs-step", [
@@ -1762,14 +1734,6 @@ export const USE_CASES: UseCaseData[] = [
       ["Explore", "Ask AI for more options", "Ask KeilHQ AI to draw on relevant workspace documents, suggest other approaches, or help compare the ideas you already have."],
       ["Decide", "Record what you’ll try", "Pick an option together and capture the decision and next step in the same document."],
     ]),
-    showcase: {
-      title: "Tools for a team brainstorm",
-      panels: [
-        { id: "bs-sc-1", title: "Shared documents", description: "Invite teammates to edit the same page and contribute as ideas take shape.", visualKey: "bs-step-1" },
-        { id: "bs-sc-2", title: "AI that uses workspace context", description: "Draw on relevant notes, research, and earlier decisions when you ask for suggestions.", visualKey: "bs-out-2" },
-        { id: "bs-sc-3", title: "AI prompts for exploring ideas", description: "Ask for alternatives, group similar suggestions, or compare options against your constraints.", visualKey: "bs-out-3" },
-      ],
-    },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
     outcomes: outcomes("bs-out", "Keep the ideas, the reasoning, and the next step in one document.", [
       ["A shared list of ideas", "See what the team suggested and build on ideas that are worth exploring.", "Ideas", 1],
@@ -1792,13 +1756,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: `${M}/motion-folder-dark.png`,
       alt: "Folders and their contents in KeilHQ",
     },
+    heroVisual: "fm-hero",
     theme: "champagne",
     highlights: {
       title: "Find and review the files you need",
       panels: [
-        { id: "fm-hl-1", title: "Know where to look", description: "Group related materials so the team knows where to find the brief, research, or latest deck.", visualKey: "fm-step-1" },
-        { id: "fm-hl-2", title: "Keep using your Drive files", description: "Link existing Google Drive files alongside new work without uploading another copy.", visualKey: "fm-step-2" },
-        { id: "fm-hl-3", title: "Review files as you work", description: "Open supported previews to check what’s in a file without starting a download.", visualKey: "fm-step-4" },
+        { id: "fm-hl-1", title: "Know where to look", description: "Group related materials so the team knows where to find the brief, research, or latest deck.", visualKey: "fm-hl-1" },
+        { id: "fm-hl-2", title: "Keep using your Drive files", description: "Link existing Google Drive files alongside new work without uploading another copy.", visualKey: "fm-hl-2" },
+        { id: "fm-hl-3", title: "Review files as you work", description: "Open supported previews to check what’s in a file without starting a download.", visualKey: "fm-hl-3" },
       ],
     },
     howItWorks: steps("fm-step", [
@@ -1810,9 +1775,9 @@ export const USE_CASES: UseCaseData[] = [
     showcase: {
       title: "Folders, file links, and previews",
       panels: [
-        { id: "fm-sc-1", title: "Folders and uploads", description: "Keep uploaded files and related KeilHQ documents together by project or topic.", visualKey: "fm-step-3" },
-        { id: "fm-sc-2", title: "Google Drive links", description: "Add links to existing Drive files so the team can reach the originals from the right folder.", visualKey: "fm-out-2" },
-        { id: "fm-sc-3", title: "In-app file previews", description: "Check the contents of supported files while staying in your workspace.", visualKey: "fm-step-4" },
+        { id: "fm-sc-1", title: "Folders and uploads", description: "Keep uploaded files and related KeilHQ documents together by project or topic.", visualKey: "fm-sc-1" },
+        { id: "fm-sc-2", title: "Google Drive links", description: "Add links to existing Drive files so the team can reach the originals from the right folder.", visualKey: "fm-sc-2" },
+        { id: "fm-sc-3", title: "In-app file previews", description: "Check the contents of supported files while staying in your workspace.", visualKey: "fm-sc-3" },
       ],
     },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },

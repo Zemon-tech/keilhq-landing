@@ -10,6 +10,7 @@ import {
   FeatureVisualGrid,
 } from "@/_components/landing/feature-sections";
 import { UseCaseHeroFrame } from "@/_components/landing/use-case-hero-frame";
+import { UseCaseHeroVisual, hasHeroVisual } from "@/_components/landing/use-case-hero-visuals";
 import { FeatureBentoGrid } from "@/_components/landing/feature-sections/feature-bento-grid";
 import { FeatureShowcaseGrid } from "@/_components/landing/feature-sections/feature-showcase-grid";
 import { FinalCta } from "@/_components/landing/final-cta";
@@ -111,7 +112,9 @@ export default async function UseCaseDetailPage({
           mockup={useCase.heroMockup}
           background={theme.hero}
           priority
-        />
+        >
+          {hasHeroVisual(useCase.heroVisual) && <UseCaseHeroVisual visualKey={useCase.heroVisual} />}
+        </UseCaseHeroFrame>
 
         <p className="mt-6 text-[14px] sm:text-[15px] text-muted-foreground">
           <span className="font-medium text-foreground">Best for: </span>
@@ -133,9 +136,9 @@ export default async function UseCaseDetailPage({
       {!useCase.highlights && howItWorks}
 
       {/* 3. What you get */}
-      {!useCase.outcomesGrid && <FeatureBentoShowcase data={useCase.outcomes} />}
+      {useCase.outcomes && !useCase.outcomesGrid && <FeatureBentoShowcase data={useCase.outcomes} />}
 
-      {useCase.outcomesGrid && (
+      {useCase.outcomes && useCase.outcomesGrid && (
         <FeatureBentoGrid data={useCase.outcomes} {...useCase.outcomesGrid} />
       )}
 
