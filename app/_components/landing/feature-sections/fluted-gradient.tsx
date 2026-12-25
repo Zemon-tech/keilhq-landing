@@ -5,14 +5,12 @@ import React from "react";
  * overlay on top. CSS only, no image files. Add a preset to FLUTED_PRESETS to
  * make a new colour, then use it by name.
  */
-export type FlutedPreset = "blue" | "pink" | "crimson";
-
 interface FlutedParts {
   base: React.CSSProperties;
   ribs: React.CSSProperties;
 }
 
-export const FLUTED_PRESETS: Record<FlutedPreset, FlutedParts> = {
+const ORIGINAL_PRESETS = {
   blue: {
     base: {
       backgroundColor: "#010510",
@@ -52,7 +50,40 @@ export const FLUTED_PRESETS: Record<FlutedPreset, FlutedParts> = {
       mixBlendMode: "overlay",
     },
   },
+} satisfies Record<string, FlutedParts>;
+
+// Use the client-management fluting and light placement with each hero palette.
+function tintedFluted(
+  [base, shadow, glow, midtone, highlight, edge]: [string, string, string, string, string, string],
+): FlutedParts {
+  return {
+    base: {
+      backgroundColor: base,
+      backgroundImage: `radial-gradient(ellipse 11% 16% at 117% -14%, ${glow} 0%, transparent 100%), radial-gradient(ellipse 395% 395% at 282% -77%, ${base} 0% 48%, ${shadow} 53.6%, ${glow} 58.4%, ${midtone} 62%, ${highlight} 64.4%, ${edge} 68%, ${shadow} 73.6%, ${base} 100%)`,
+      backgroundBlendMode: "screen, normal",
+    },
+    ribs: ORIGINAL_PRESETS.crimson.ribs,
+  };
+}
+
+export const FLUTED_PRESETS = {
+  ...ORIGINAL_PRESETS,
+  arctic: tintedFluted(["#080B24", "#242D70", "#2559EC", "#729FEA", "#A5CBFA", "#B18AF4"]),
+  forest: tintedFluted(["#051511", "#123D32", "#286B58", "#4E9D84", "#91C9B2", "#5CA88E"]),
+  ice: tintedFluted(["#171E2C", "#354659", "#597FAE", "#769CC9", "#E4ECF7", "#B4C7E2"]),
+  champagne: tintedFluted(["#141711", "#353F26", "#636B3C", "#B2A266", "#F0D8A0", "#BDA575"]),
+  cobalt: tintedFluted(["#040D29", "#102353", "#1649BA", "#2C6EF0", "#A5C9F4", "#5C91EE"]),
+  jade: tintedFluted(["#07151B", "#183D41", "#185D60", "#368B83", "#9BD0BD", "#5CB5A7"]),
+  slate: tintedFluted(["#080D14", "#141B27", "#23314A", "#334259", "#62748C", "#485B75"]),
+  gold: tintedFluted(["#180E05", "#583000", "#A66410", "#D29732", "#FFE1A0", "#C99A50"]),
+  coral: tintedFluted(["#180B21", "#4B2165", "#7C3EA4", "#D07783", "#FFC08C", "#DC825A"]),
+  violet: tintedFluted(["#110A22", "#3C185F", "#7228A3", "#AD5ED5", "#DF9FEF", "#A45BCC"]),
+  rose: tintedFluted(["#1D0C17", "#63293E", "#9F3E5E", "#CD647B", "#FFB88C", "#DE8565"]),
+  ocean: tintedFluted(["#03131D", "#103B55", "#126694", "#299CC0", "#9BD9ED", "#4597BE"]),
+  indigo: tintedFluted(["#110B28", "#2F246B", "#5344AA", "#9B69C8", "#F0A3CA", "#B7538A"]),
 };
+
+export type FlutedPreset = keyof typeof FLUTED_PRESETS;
 
 /** Fills its (relatively positioned) parent. Pass `className` (for example "-inset-3 -z-10") to change the position. */
 export function FlutedBackground({

@@ -1,11 +1,43 @@
 import type { Metadata } from "next";
-import { USE_CASES } from "@/_lib/use-cases";
+import { getUseCaseTheme, getUseCaseBySlug } from "@/_lib/use-cases";
 import { UseCasesClient } from "./use-cases-client";
+import type { UseCaseCard } from "./use-cases-client";
 import { FinalCta } from "@/_components/landing/final-cta";
 
 const PAGE_TITLE = "Use Cases - How modern teams run on KeilHQ";
 const PAGE_DESCRIPTION =
-  "Explore how teams use KeilHQ for Project & Team Management, CRM, Finance, Knowledge Base, Conversations + Collaboration, and AI Intelligence.";
+  "See how teams use KeilHQ to run projects, manage clients, and share progress.";
+
+const FEATURED_USE_CASE_SLUGS = [
+  "project-management",
+  "client-management",
+  "engineer-agent-tracking",
+  "roadmap-planning",
+  "daily-scheduling",
+  "conversations-collaboration",
+  "team-brainstorming",
+  "file-management",
+  "email-accounts",
+  "inbox-triage",
+  "ai-email-writing",
+  "email-to-action",
+  "lead-generation",
+  "ai-prospecting",
+  "crm",
+  "lead-enrichment",
+  "finance-books",
+  "recurring-bills",
+  "bank-statement-import",
+  "finance",
+  "project-and-team-budgets",
+  "receipt-photo-expenses",
+  "revenue-forecasting",
+  "knowledge-base",
+  "ai-research",
+  "ai-updates-and-reports",
+  "intelligence",
+  "custom-ai-agents",
+] as const;
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -24,35 +56,24 @@ export const metadata: Metadata = {
   },
 };
 
-// Same background library the case-study covers use.
-const COVER_BACKGROUNDS = [
-  "/backgrounds/01-arctic-aurora.png",
-  "/backgrounds/02-monsoon-forest.png",
-  "/backgrounds/06-golden-hour.png",
-  "/backgrounds/04-deep-ocean.png",
-  "/backgrounds/12-amber-rose-classic.png",
-  "/backgrounds/08-emerald-champagne.png",
-  "/backgrounds/07-glacier-glass.png",
-  "/backgrounds/10-fluted-copper-gold.png",
-  "/backgrounds/03-violet-nebula.png",
-  "/backgrounds/09-fluted-cobalt-amber.png",
-  "/backgrounds/11-streaks-indigo-rose.png",
-  "/backgrounds/13-amber-coral-violet.png",
-  "/backgrounds/14-slate-reed-obsidian.png",
-  "/backgrounds/05-crimson-pulse.png",
-] as const;
-
 export default function UseCasesIndexPage() {
-  const cards = USE_CASES.map((uc, i) => ({
-    slug: uc.slug,
-    title: uc.title,
-    shortTitle: uc.shortTitle,
-    summary: uc.summary,
-    mockupLight: uc.heroMockup.light,
-    mockupDark: uc.heroMockup.dark,
-    alt: uc.heroMockup.alt,
-    bgImage: COVER_BACKGROUNDS[i % COVER_BACKGROUNDS.length],
-  }));
+  const cards = FEATURED_USE_CASE_SLUGS.flatMap<UseCaseCard>((slug) => {
+    const uc = getUseCaseBySlug(slug);
+    if (!uc) return [];
+
+    return [
+      {
+        slug: uc.slug,
+        shortTitle: uc.shortTitle,
+        headline: uc.headline,
+        subtitle: uc.subtitle,
+        mockupLight: uc.heroMockup.light,
+        mockupDark: uc.heroMockup.dark,
+        alt: uc.heroMockup.alt,
+        heroBackground: getUseCaseTheme(uc).hero,
+      },
+    ];
+  });
   return (
     <main className="flex-1 flex flex-col">
       <UseCasesClient cards={cards} />

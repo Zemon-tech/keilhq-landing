@@ -1,6 +1,7 @@
-import type { BentoGridOptions } from "@/_components/landing/feature-sections/feature-bento-grid";
 import type { FlutedPreset } from "@/_components/landing/feature-sections/fluted-gradient";
+import type { BentoGridOptions } from "@/_components/landing/feature-sections/feature-bento-grid";
 import type { ShowcaseGridData } from "@/_components/landing/feature-sections/feature-showcase-grid";
+import { AMBER_ROSE_DEFAULT, buildSeparatedLayers, layersToCssStrings } from "../gradient-playground/presets";
 import type {
   BentoShowcaseData,
   SegmentedShowcaseData,
@@ -32,9 +33,8 @@ export interface UseCaseData {
   /** Feature page behind this use case. */
   feature: { label: string; href: string };
   heroMockup: { light: string; dark: string; alt: string };
-  heroBg?: string;
-  /** CSS fluted gradient behind the hero image. Used instead of heroBg. */
-  heroGradient?: FlutedPreset;
+  /** Visual theme shared by the hero, index card and fluted grids. */
+  theme?: keyof typeof USE_CASE_THEMES;
   /** Optional 3-card row shown right below the hero image. */
   highlights?: ShowcaseGridData;
   /** Optional 6-card (two connected rows) grid shown further down the page. */
@@ -71,7 +71,7 @@ const grid = (id: string, title: string, rows: GridRow[]): VisualGridData => ({
 const steps = (
   id: string,
   rows: StepRow[],
-  extra: { visualHeight?: number; inlineAccent?: boolean } = {}
+  extra: { visualHeight?: number; inlineAccent?: boolean; headlineAccent?: string } = {}
 ): SegmentedShowcaseData => ({
   variant: "segmented",
   headline: "How it works",
@@ -112,6 +112,45 @@ const F = "/mockups/finance";
 const D = "/mockups/dashboard";
 
 // Order follows the use case library (1 to 15).
+function smoothGradient(
+  angle: number,
+  [darkBase, secondaryColor, primaryColor, accentColor, cornerAccent]: [string, string, string, string, string],
+): string {
+  const { baseLayers } = buildSeparatedLayers({
+    ...AMBER_ROSE_DEFAULT,
+    angle,
+    darkBase,
+    secondaryColor,
+    primaryColor,
+    accentColor,
+    cornerAccent,
+    glowIntensity: 0,
+    streakIntensity: 0,
+  });
+  return layersToCssStrings(baseLayers).backgroundImage;
+}
+
+const USE_CASE_THEMES = {
+  forest: { hero: smoothGradient(224, ["#051511", "#4E9D84", "#91C9B2", "#286B58", "#123D32"]), fluted: "forest" },
+  ice: { hero: smoothGradient(327, ["#171E2C", "#B4C7E2", "#E4ECF7", "#769CC9", "#354659"]), fluted: "ice" },
+  champagne: { hero: smoothGradient(226, ["#141711", "#B2A266", "#F0D8A0", "#636B3C", "#353F26"]), fluted: "champagne" },
+  cobalt: { hero: smoothGradient(312, ["#040D29", "#2C6EF0", "#A5C9F4", "#1649BA", "#102353"]), fluted: "cobalt" },
+  jade: { hero: smoothGradient(311, ["#07151B", "#368B83", "#9BD0BD", "#185D60", "#183D41"]), fluted: "jade" },
+  slate: { hero: smoothGradient(225, ["#080D14", "#334259", "#62748C", "#23314A", "#141B27"]), fluted: "slate" },
+  arctic: { hero: "url(/backgrounds/01-arctic-aurora.png)", fluted: "arctic" },
+  crimson: { hero: "url(/backgrounds/05-crimson-pulse.png)", fluted: "crimson" },
+  gold: { hero: "url(/backgrounds/06-golden-hour.png)", fluted: "gold" },
+  coral: { hero: "url(/backgrounds/13-amber-coral-violet.png)", fluted: "coral" },
+  violet: { hero: "url(/backgrounds/03-violet-nebula.png)", fluted: "violet" },
+  rose: { hero: "url(/backgrounds/12-amber-rose-classic.png)", fluted: "rose" },
+  ocean: { hero: "url(/backgrounds/04-deep-ocean.png)", fluted: "ocean" },
+  indigo: { hero: "url(/backgrounds/11-streaks-indigo-rose.png)", fluted: "indigo" },
+} satisfies Record<string, { hero: string; fluted: FlutedPreset }>;
+
+export function getUseCaseTheme(useCase: UseCaseData) {
+  return USE_CASE_THEMES[useCase.theme ?? "slate"];
+}
+
 export const USE_CASES: UseCaseData[] = [
   // ── 1. Run projects and track delivery ───────────────────────────────────
   {
@@ -129,7 +168,7 @@ export const USE_CASES: UseCaseData[] = [
       dark: "/use-cases-mockups/projec.png",
       alt: "KeilHQ project overview",
     },
-    heroBg: "/backgrounds/01-arctic-aurora.png",
+    theme: "arctic",
     highlights: {
       title: "Run every project from one place",
       panels: [
@@ -213,9 +252,9 @@ export const USE_CASES: UseCaseData[] = [
     slug: "client-management",
     title: "Keep every client happy and in the loop",
     shortTitle: "Clients",
-    headline: "One home for every client: the record, the work, and the updates.",
+    headline: "Manage clients and keep them updated",
     subtitle:
-      "Give each client a CRM record and a matching project space, then share progress pages with a view-only link.",
+      "Track conversations, tasks, and documents for each client, then share progress with a link.",
     summary: "A record and a space for every client, with weekly updates drafted from done work.",
     audience: "Agencies, consultancies, freelancers, and B2B service teams managing five or more active clients.",
     feature: { label: "CRM", href: "/features/crm" },
@@ -224,10 +263,9 @@ export const USE_CASES: UseCaseData[] = [
       dark: "/use-cases-mockups/crm.png",
       alt: "KeilHQ client record",
     },
-    heroBg: "/backgrounds/05-crimson-pulse.png",
+    theme: "crimson",
     highlights: {
       title: "Run every client from one place",
-      gradient: "crimson",
       panels: [
         { id: "cm-hl-1", title: "Dedicated database per workflow", description: "Keep separate databases for clients, support tickets, or retainers, each attached directly to its project.", visualKey: "crm-databases" },
         { id: "cm-hl-2", title: "Every conversation on the record", description: "Calls, emails, and notes log directly onto the client record so anyone on the team can read the full history.", visualKey: "record-activity" },
@@ -293,135 +331,228 @@ export const USE_CASES: UseCaseData[] = [
     },
   },
 
-  // ── 5. Lead generation ───────────────────────────────────────────────────
+  // CRM workflows
   {
     slug: "lead-generation",
-    title: "Turn every enquiry into a lead you can follow up",
+    title: "Capture incoming leads in one place",
     shortTitle: "Lead capture",
-    headline: "Capture every lead in one place, and know where it came from.",
-    subtitle:
-      "Bring leads from forms, Meta ads, WhatsApp, and imports into one database, with the source recorded on every touch.",
-    summary: "Forms and channels into one Leads database, with source tracking and AI prospecting.",
-    audience: "Founders, growth leads, and SDRs.",
+    headline: "Capture incoming leads in one place",
+    subtitle: "Bring enquiries from website forms, Meta Lead Ads, and WhatsApp Business into KeilHQ. See what each person shared and where they came from in the same CRM list.",
+    summary: "Bring connected lead sources into one CRM list.",
+    audience: "Teams that receive enquiries through forms, ads, and WhatsApp Business.",
     feature: { label: "CRM", href: "/features/crm" },
     heroMockup: {
-      light: `${C}/crm-overview-light.png`,
-      dark: `${C}/crm-overview-dark.png`,
-      alt: "KeilHQ CRM overview",
+      light: "/mockups/crm/crm-records-light.png",
+      dark: "/mockups/crm/crm-records-dark.png",
+      alt: "Lead records in KeilHQ CRM",
     },
-    problems: grid("lg-problem", "Sound familiar?", [
-      ["\u201CLeads from our ads sit in Meta for days.\u201D", "Connect Meta lead ads and WhatsApp so leads land in one table."],
-      ["\u201CI don't know which campaign worked.\u201D", "Every touch keeps its source and campaign."],
-      ["\u201CProspecting eats my week.\u201D", "Ask the CRM agent for companies that match your ideal customer."],
-    ]),
-    howItWorks: steps("lg-step", [
-      ["Database", "Create a Leads database", "Include Source, Owner, Status, and Next step date."],
-      ["Connect", "Build your form and connect channels", "Embed a form on your site, then connect Meta lead ads, WhatsApp, or Tally."],
-      ["Merge", "Let leads land and merge", "Exact duplicates merge on their own, and likely ones wait for your review."],
-      ["Prospect", "Prospect with AI", "Describe your ideal customer, ask the CRM agent for matching companies, and approve what it adds."],
-    ]),
-    outcomes: outcomes("lg-out", "Every lead has a source, an owner, and a next step.", [
-      ["No lead left sitting", "Every lead gets an owner and a next step the moment it arrives.", "Speed", 2],
-      ["Channels you can compare", "Group by source and campaign, then compare with the deals you won.", "Attribution", 1],
-      ["Less time hunting", "AI finds starting points, and you approve every batch.", "AI prospecting", 1],
-      ["Works in place of", "Lead spreadsheets, copy and paste from ad platforms, and a separate form tool.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("lg-know", "Good to know", [
-        ["No sequences or dialer", "A person sends every message, so heavy outbound teams will want a sequencing tool alongside."],
-        ["No routing or campaign dashboard", "Assign leads by hand or with a saved view, and group by source to compare campaigns."],
-        ["Test links on a phone", "Form links and booking pages show a desktop-only screen on phones."],
-      ]),
-      ctaLabel: "Explore CRM",
-      ctaHref: "/features/crm",
+    theme: "gold",
+    highlights: {
+      title: "Give every enquiry a place to land",
+      panels: [
+        { id: "capture-highlights-1", title: "See new enquiries together", description: "Give your team one list to check when someone fills out a form or reaches out through a connected channel.", visualKey: "capture-out-1" },
+        { id: "capture-highlights-2", title: "Spend less time copying details", description: "Capture information from connected sources directly in your CRM.", visualKey: "lg-step-2" },
+        { id: "capture-highlights-3", title: "Know where each lead came from", description: "See which source brought in an enquiry when you decide how to follow up.", visualKey: "capture-out-2" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "capture-step-1", label: "Set up", title: "Set up a lead list", description: "Add fields for contact details, source, owner, and status.", visualKey: "lg-step-1" },
+        { id: "capture-step-2", label: "Connect", title: "Connect your lead sources", description: "Link your website form, Meta Lead Ads, or WhatsApp Business and choose where the incoming details should go.", visualKey: "lg-step-2" },
+        { id: "capture-step-3", label: "Review", title: "Review new enquiries", description: "Open the list to check what each person shared, where they came from, and any possible duplicates.", visualKey: "lg-step-3" },
+        { id: "capture-step-4", label: "Assign", title: "Assign someone to follow up", description: "Give the lead an owner and record the next step so the team can see who’s handling it.", visualKey: "capture-out-4" },
+      ],
+    },
+    showcase: {
+      title: "Connect, capture, and track",
+      panels: [
+        { id: "capture-showcase-1", title: "Connected lead sources", description: "Bring in enquiries from supported forms, Meta Lead Ads, and WhatsApp Business.", visualKey: "lg-step-2" },
+        { id: "capture-showcase-2", title: "Field mapping", description: "Choose where incoming details such as names, phone numbers, and enquiry notes go in the CRM.", visualKey: "lg-step-1" },
+        { id: "capture-showcase-3", title: "Source tracking", description: "Keep the original source with each lead and group enquiries by channel.", visualKey: "capture-out-2" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Give your team a shared list for reviewing and following up on new enquiries.",
+      cards: [
+        { id: "capture-out-1", title: "One list of new enquiries", description: "Review new leads from connected sources in the same list.", badge: "Lead list", colSpan: 1, visualKey: "capture-out-1" },
+        { id: "capture-out-2", title: "Records with the original source", description: "See the contact details and channel associated with each enquiry.", badge: "Lead records", colSpan: 1, visualKey: "capture-out-2" },
+        { id: "capture-out-3", title: "A place to review duplicates", description: "Check possible matches before treating two records as the same lead.", badge: "Duplicate review", colSpan: 1, visualKey: "lg-step-3" },
+        { id: "capture-out-4", title: "A clear owner and next step", description: "Assign someone to follow up and record what they should do next.", badge: "Follow-up", colSpan: 1, visualKey: "capture-out-4" },
+      ],
     },
   },
 
-  // ── 6. Lead management and pipeline ──────────────────────────────────────
+  {
+    slug: "ai-prospecting",
+    title: "Find the right companies and people to contact",
+    shortTitle: "Prospecting",
+    headline: "Find the right companies and people to contact",
+    subtitle: "Describe the companies you want to reach and the roles you’re looking for. KeilHQ AI searches the web for prospects and can look up available work contact details when you ask.",
+    summary: "Turn a description of your target customer into a reviewed prospect list.",
+    audience: "Founders and sales teams building a prospect list or exploring a new market.",
+    feature: { label: "CRM", href: "/features/crm" },
+    heroMockup: {
+      light: "/mockups/dashboard/ai-websearch-light.png",
+      dark: "/mockups/dashboard/ai-websearch-dark.png",
+      alt: "KeilHQ AI researching on the web",
+    },
+    theme: "coral",
+    highlights: {
+      title: "Build a list of people worth contacting",
+      panels: [
+        { id: "prospect-highlights-1", title: "Build a prospect list from a description", description: "Start with an industry, location, or company size and review businesses that fit.", visualKey: "prospect-out-1" },
+        { id: "prospect-highlights-2", title: "Find the right person to approach", description: "Look for the founder, department head, or other decision-maker relevant to what you sell.", visualKey: "prospect-out-2" },
+        { id: "prospect-highlights-3", title: "Spend less time filling in contact details", description: "Ask for an available work email or phone number when you’re ready to contact someone.", visualKey: "le-step-4" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "prospect-step-1", label: "Describe", title: "Describe who you want to reach", description: "Tell AI the industry, location, company size, and roles you care about. Use the same approach when exploring a new market.", visualKey: "prospect-step-1" },
+        { id: "prospect-step-2", label: "Review", title: "Review the suggested companies", description: "Check why each company matches and look at the sources for any details that affect your decision.", visualKey: "prospect-out-1" },
+        { id: "prospect-step-3", label: "Find contacts", title: "Find people and request contact details", description: "Ask for the role you need at a shortlisted company, then request an available work email or phone number.", visualKey: "le-step-4" },
+        { id: "prospect-step-4", label: "Save", title: "Save the prospects you want to pursue", description: "Review the matches and approve the records you want to add to your CRM.", visualKey: "prospect-step-4" },
+      ],
+    },
+    showcase: {
+      title: "Find companies, roles, and contact details",
+      panels: [
+        { id: "prospect-showcase-1", title: "AI web prospecting", description: "Find companies using criteria you describe in plain language.", visualKey: "prospect-step-1" },
+        { id: "prospect-showcase-2", title: "Role-based research", description: "Look for relevant people at a company and check the sources behind the suggestions.", visualKey: "prospect-out-2" },
+        { id: "prospect-showcase-3", title: "Contact lookup on request", description: "Ask KeilHQ to find available work contact details for selected prospects.", visualKey: "le-step-4" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Go from a target customer description to prospects you’ve reviewed and saved.",
+      cards: [
+        { id: "prospect-out-1", title: "Companies that fit your search", description: "Review a shortlist based on the industry, location, and company size you described.", badge: "Shortlist", colSpan: 1, visualKey: "prospect-out-1" },
+        { id: "prospect-out-2", title: "Relevant people and roles", description: "Identify who to approach at the companies you’ve shortlisted.", badge: "Decision-makers", colSpan: 1, visualKey: "prospect-out-2" },
+        { id: "prospect-out-3", title: "Sources and available contact details", description: "Check the sources for the research and look up work contact details when you need them.", badge: "Research", colSpan: 1, visualKey: "prospect-out-3" },
+        { id: "prospect-out-4", title: "Reviewed prospects in your CRM", description: "Approve the matches you want to save for follow-up.", badge: "Saved prospects", colSpan: 1, visualKey: "prospect-step-4" },
+      ],
+    },
+  },
+
   {
     slug: "crm",
-    title: "Never lose track of a deal",
+    title: "Track deals and know what to do next",
     shortTitle: "Pipeline",
-    headline: "A pipeline your team will actually keep up to date.",
-    subtitle:
-      "Move leads through stages you define, log every touch, and see which deals have stalled.",
-    summary: "A simple pipeline with notes, next steps, call briefs, and a stalled-deal view.",
-    audience: "Founder-led sales and small sales teams of up to about ten people.",
+    headline: "Track deals and know what to do next",
+    subtitle: "See where each deal stands on a sales board. Keep notes, owners, and follow-up tasks with the opportunity so your team knows what needs attention.",
+    summary: "See your deals by stage and keep their next steps attached.",
+    audience: "Founders and sales teams following several opportunities at once.",
     feature: { label: "CRM", href: "/features/crm" },
     heroMockup: {
-      light: `${C}/crm-overview-light.png`,
-      dark: `${C}/crm-overview-dark.png`,
-      alt: "KeilHQ CRM pipeline",
+      light: "/mockups/crm/crm-lists-light.png",
+      dark: "/mockups/crm/crm-lists-dark.png",
+      alt: "A sales list in KeilHQ CRM",
     },
-    problems: grid("crm-problem", "Sound familiar?", [
-      ["\u201CWhich deals are stuck?\u201D", "Open the Stalled view and read the time-in-stage badges."],
-      ["\u201CWhat did we last say to this prospect?\u201D", "Keep notes, calls, and emails on the record."],
-      ["\u201COur CRM is too heavy to update.\u201D", "Shape the stages and fields to match how you sell."],
-    ]),
-    howItWorks: steps("crm-step", [
-      ["Shape", "Shape your pipeline", "Create Leads, Companies, and Deals, and edit the stages to match how you sell."],
-      ["Log", "Log every touch", "Add notes and calls, send email from the record with an AI draft, and set a dated next step."],
-      ["Prepare", "Prepare for and record calls", "Ask the assistant for a call brief, then record the call and approve the CRM updates it proposes."],
-      ["Review", "Review stalled deals weekly", "Open the Stalled view, check time-in-stage badges, and add up value by stage."],
-    ]),
-    outcomes: outcomes("crm-out", "A pipeline small teams will keep current, because it stays light.", [
-      ["Clear next steps", "Every deal has an owner and a dated next step.", "Focus", 2],
-      ["History that stays", "When a rep leaves, the account history does not leave with them.", "Continuity", 1],
-      ["A pipeline you can read", "Value by stage and a stalled-deal view are a few clicks away.", "Visibility", 1],
-      ["Works in place of", "A spreadsheet pipeline and a heavy CRM that nobody updates.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("crm-know", "Good to know", [
-        ["No forecasting or scoring", "Add up value by stage, and weight it by your own win rate in a sheet."],
-        ["No sync to other CRMs", "Import open deals from a CSV, and leave old history read-only."],
-        ["Built for small teams", "Teams of more than about ten sellers will want a deeper tool."],
-      ]),
-      ctaLabel: "Explore CRM",
-      ctaHref: "/features/crm",
+    theme: "forest",
+    highlights: {
+      title: "See what’s moving and what needs a follow-up",
+      panels: [
+        { id: "pipeline-highlights-1", title: "See which deals need attention", description: "Check what’s moving, what’s waiting on a reply, and what’s been in the same stage for a while.", visualKey: "crm-step-4" },
+        { id: "pipeline-highlights-2", title: "Give each sales process its own board", description: "Use stages that fit the way you sell a particular product or service.", visualKey: "pipeline-boards" },
+        { id: "pipeline-highlights-3", title: "Make the next step clear", description: "Put the proposal, demo, or follow-up on the deal as a task with an owner and due date.", visualKey: "pipeline-task" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "pipeline-step-1", label: "Set stages", title: "Set up your stages", description: "Create a sales board with stages that match your process, such as qualified, demo scheduled, and proposal sent.", visualKey: "crm-step-1" },
+        { id: "pipeline-step-2", label: "Move deals", title: "Add deals and move them as they progress", description: "Open a deal to record the latest update, then move it to the next stage when it’s ready.", visualKey: "pipeline-deal" },
+        { id: "pipeline-step-3", label: "Link a task", title: "Link the next task", description: "Assign the action that moves the deal forward and set a due date.", visualKey: "pipeline-task" },
+        { id: "pipeline-step-4", label: "Review", title: "Review deals that need a follow-up", description: "Use saved views to check what’s due and which deals have stayed in the same stage.", visualKey: "crm-step-4" },
+      ],
+    },
+    showcase: {
+      title: "Stages, saved views, and follow-up tasks",
+      panels: [
+        { id: "pipeline-showcase-1", title: "Sales boards with custom stages", description: "Set up a board for each sales process and move deals through its stages.", visualKey: "crm-step-1" },
+        { id: "pipeline-showcase-2", title: "Saved deal views", description: "Bring due follow-ups and stalled deals into views your team can check regularly.", visualKey: "crm-step-4" },
+        { id: "pipeline-showcase-3", title: "Linked follow-up tasks", description: "Keep each task and its owner on the deal it belongs to.", visualKey: "pipeline-task" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Keep deal progress and the work needed to move it forward in the same place.",
+      cards: [
+        { id: "pipeline-out-1", title: "A board that shows deal progress", description: "See where each opportunity stands in the sales process you defined.", badge: "Sales board", colSpan: 1, visualKey: "crm-step-1" },
+        { id: "pipeline-out-2", title: "Views for deals that need attention", description: "Open a saved view for follow-ups that are due or deals that have stalled.", badge: "Saved views", colSpan: 1, visualKey: "crm-step-4" },
+        { id: "pipeline-out-3", title: "A history on each deal", description: "Read past notes and updates when you pick up a conversation.", badge: "Deal history", colSpan: 1, visualKey: "crm-out-2" },
+        { id: "pipeline-out-4", title: "Tasks with owners and due dates", description: "Give each proposal, demo, or follow-up a clear next step.", badge: "Follow-up tasks", colSpan: 1, visualKey: "pipeline-task" },
+      ],
     },
   },
 
-  // ── 7. Lead enrichment and research ──────────────────────────────────────
   {
     slug: "lead-enrichment",
-    title: "Know who you are talking to before you reach out",
-    shortTitle: "Research",
-    headline: "Research any lead from its record in a few clicks.",
-    subtitle:
-      "Ask the AI to research a company on the web, fill in the blanks, and draft a first message based on what it found.",
-    summary: "Web research with sources, filled fields, and first-message drafts you edit.",
-    audience: "SDRs, founders who sell for themselves, and RevOps.",
+    title: "Get ready for your next sales call",
+    shortTitle: "Sales call prep",
+    headline: "Get ready for your next sales call",
+    subtitle: "Ask KeilHQ AI for a briefing before a prospect or client call. It can pull together relevant CRM details, previous discussions, documents, and open tasks so you know what to bring up.",
+    summary: "Get a briefing grounded in the record and relevant company research.",
+    audience: "Anyone preparing for a prospect or client conversation.",
     feature: { label: "CRM", href: "/features/crm" },
     heroMockup: {
-      light: `${D}/ai-websearch-light.png`,
-      dark: `${D}/ai-websearch-dark.png`,
-      alt: "KeilHQ AI research",
+      light: "/mockups/crm/crm-client-notes-light.png",
+      dark: "/mockups/crm/crm-client-notes-dark.png",
+      alt: "Client notes in KeilHQ CRM",
     },
-    problems: grid("le-problem", "Sound familiar?", [
-      ["\u201CI spend my mornings opening LinkedIn and company sites.\u201D", "Run research from the record and get a sourced summary."],
-      ["\u201COur records have blank industry and size fields.\u201D", "Empty fields fill in without overwriting verified data."],
-      ["\u201CThe first email is generic.\u201D", "Draft the message from what the research found."],
-    ]),
-    howItWorks: steps("le-step", [
-      ["Fields", "Add the fields to fill", "Industry, size, website, and key people stay empty until research runs."],
-      ["Brief", "Describe a good fit", "Write a short research brief in Motion for the assistant to follow."],
-      ["Research", "Run research on a record", "It searches the web, fills empty fields, and adds a dated summary with its sources. Cheaper sources come first, and paid lookups come last."],
-      ["Draft", "Ask for contacts and draft", "Request a work email or phone for a named person, then edit the drafted message and send it."],
-    ]),
-    outcomes: outcomes("le-out", "Less time opening tabs, better first messages.", [
-      ["Sourced facts, not guesses", "Every summary shows where it came from and when.", "Evidence", 2],
-      ["Better first messages", "Drafts refer to what the research actually found.", "Relevance", 1],
-      ["Cleaner records", "Blank fields fill in without overwriting what you already verified.", "Data quality", 1],
-      ["Works in place of", "Manual LinkedIn and website research, and enrichment spreadsheets.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("le-know", "Good to know", [
-        ["Contact lookups are paid", "Email and phone lookups use a paid provider and run only when you ask, not when a lead arrives. Confirm billing before a large batch."],
-        ["A person checks every summary", "AI summaries help you prepare. Verify names and figures before they reach a proposal."],
-        ["Public data is still personal data", "Check the data protection rules in the markets you write to."],
-      ]),
-      ctaLabel: "Explore CRM",
-      ctaHref: "/features/crm",
+    theme: "cobalt",
+    highlights: {
+      title: "Start the call with the details you need",
+      panels: [
+        { id: "sales-prep-highlights-1", title: "Know who you’re meeting", description: "Get a short summary of the company, the people involved, and why you’re talking.", visualKey: "sales-prep-brief" },
+        { id: "sales-prep-highlights-2", title: "Pick up where you left off", description: "Review what the customer asked for and any commitments that are still open.", visualKey: "sales-prep-history" },
+        { id: "sales-prep-highlights-3", title: "Go in with an agenda", description: "See questions worth asking and decisions you want to move forward on the call.", visualKey: "sales-prep-agenda" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "sales-prep-step-1", label: "Open the record", title: "Open the prospect or client record", description: "Start from the company you’re meeting so the briefing uses the right context.", visualKey: "sales-prep-record" },
+        { id: "sales-prep-step-2", label: "Ask AI", title: "Ask AI to prepare a brief", description: "Tell it what kind of call you’re preparing for, such as a first conversation, a demo, or a proposal review.", visualKey: "sales-prep-brief" },
+        { id: "sales-prep-step-3", label: "Review", title: "Review the background and open items", description: "Check the previous notes and pending tasks. For a first call, ask AI to research missing company details.", visualKey: "sales-prep-history" },
+        { id: "sales-prep-step-4", label: "Set the agenda", title: "Pick what to discuss", description: "Use the brief to choose your questions and decide what you want to agree on before the call ends.", visualKey: "sales-prep-agenda" },
+      ],
+    },
+    showcase: {
+      title: "Record history, research, and talking points",
+      panels: [
+        { id: "sales-prep-showcase-1", title: "AI briefings from CRM records", description: "Pull together available contact details, notes, meeting history, and linked work.", visualKey: "sales-prep-brief" },
+        { id: "sales-prep-showcase-2", title: "Company research on request", description: "Look up missing business details and review the sources before using them.", visualKey: "le-step-3" },
+        { id: "sales-prep-showcase-3", title: "Suggested questions and talking points", description: "Ask for an agenda based on the meeting goal and any open commitments.", visualKey: "sales-prep-agenda" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Walk into the call with a short brief, a recap, and questions to ask.",
+      cards: [
+        { id: "sales-prep-out-1", title: "A brief on who you’re meeting", description: "Review the company, the people involved, and the purpose of the call.", badge: "Call brief", colSpan: 1, visualKey: "sales-prep-brief" },
+        { id: "sales-prep-out-2", title: "A recap of open commitments", description: "Pick up from the last conversation and see what your team agreed to do.", badge: "Open items", colSpan: 1, visualKey: "sales-prep-history" },
+        { id: "sales-prep-out-3", title: "Sources for new research", description: "Check the source links behind any company details AI found for the call.", badge: "Source links", colSpan: 1, visualKey: "le-out-1" },
+        { id: "sales-prep-out-4", title: "Talking points for the call", description: "Choose the questions and topics that help you move the conversation forward.", badge: "Agenda", colSpan: 1, visualKey: "sales-prep-agenda" },
+      ],
     },
   },
 
@@ -472,220 +603,268 @@ export const USE_CASES: UseCaseData[] = [
   // ── 9. Engineer and AI agent tracking ────────────────────────────────────
   {
     slug: "engineer-agent-tracking",
-    title: "See what your AI coding agents are doing",
-    shortTitle: "AI agents",
-    headline: "Keep a task current while your coding agent works.",
+    title: "Track GitHub and coding-agent work",
+    shortTitle: "Engineering",
+    headline: "Track GitHub and coding-agent work",
     subtitle:
-      "Connect Kiro or Antigravity to KeilHQ, and the agent logs plain-language progress on a task while a person confirms when it is done.",
-    summary: "Agent notes on tasks, personal tokens, and a person who confirms done.",
-    audience: "Engineering managers, tech leads, and developers who use coding agents.",
-    feature: { label: "MCP & Integrations", href: "/features/integrations" },
+      "See pull requests, issues, and coding-agent progress in your KeilHQ project so your team knows what moved and what shipped.",
+    summary: "Follow GitHub changes and coding-agent progress from your project.",
+    audience: "Developers and engineering leads who use GitHub and AI coding agents.",
+    feature: { label: "GitHub & agent integrations", href: "/features/integrations" },
     heroMockup: {
       light: `${T}/tasks-activity-light.png`,
       dark: `${T}/tasks-activity-dark.png`,
-      alt: "KeilHQ task activity",
+      alt: "Task activity in a KeilHQ project",
     },
-    problems: grid("ea-problem", "Sound familiar?", [
-      ["\u201CI can't tell what the agent changed or why.\u201D", "The agent logs short notes on the task, labeled via agent."],
-      ["\u201CTickets are never current.\u201D", "The agent keeps one task and its summary up to date."],
-      ["\u201CWe adopted AI, but delivery did not move.\u201D", "Measure merged work and reopened tasks, not AI usage."],
-    ]),
+    theme: "violet",
+    highlights: {
+      title: "See where engineering work stands",
+      panels: [
+        { id: "ea-hl-1", title: "See what moved", description: "Follow new issues, pull requests, and status changes from the project.", visualKey: "github-feed" },
+        { id: "ea-hl-2", title: "Catch up on agent work", description: "Read the task description and progress updates while the coding agent works.", visualKey: "mcp-activity" },
+        { id: "ea-hl-3", title: "Know what shipped", description: "When a pull request merges, the task linked to it is marked done in KeilHQ.", visualKey: "activity-timeline" },
+      ],
+    },
     howItWorks: steps("ea-step", [
-      ["Connect", "Connect the MCP server", "Use the hosted server or build it, and give each developer a personal token."],
-      ["Convention", "Add the team convention", "Copy the steering file and hook into the repo so every agent logs the same way."],
-      ["Log", "The agent logs as it works", "It starts or finds a task, adds short notes at milestones, and keeps a summary current."],
-      ["Confirm", "A person reviews and confirms", "Read the notes next to the pull request, and mark the task done yourself."],
+      ["Connect", "Connect GitHub and your coding agent", "Connect a GitHub repository to your project. Then connect your coding agent to KeilHQ through MCP."],
+      ["Start", "Tell your coding agent what you’re working on", "At the start of the chat, describe the work and ask the agent to create a task in KeilHQ."],
+      ["Follow", "See progress as the work happens", "The agent updates the task description and logs activity as the chat progresses. GitHub syncs comments, contributors, and status changes to linked tasks."],
+      ["Merge", "See when a pull request ships", "Merge the pull request in GitHub. KeilHQ marks its linked task done so the team can see the result from the project."],
     ]),
-    outcomes: outcomes("ea-out", "Agent work becomes visible without slowing developers down.", [
-      ["Agent work you can read", "Notes are labeled via agent, next to human comments.", "Visibility", 2],
-      ["Tickets that stay current", "The agent updates the task, so developers do not have to.", "Less admin", 1],
-      ["Control stays with people", "Marking done needs a developer's confirmation, and each token is limited to its owner.", "Governance", 1],
-      ["Works in place of", "Manual ticket updates and chasing developers for status.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("ea-know", "Good to know", [
-        ["Tasks only", "The MCP server covers tasks, not Motion pages or CRM. Put key context in the task description."],
-        ["Use a company organisation", "Personal organisations hide the Activity and History tabs."],
-        ["Kiro and Antigravity templates", "Other MCP-capable agents can use the same server, but the templates cover these two."],
-      ]),
-      ctaLabel: "Explore MCP & Integrations",
-      ctaHref: "/features/integrations",
+    showcase: {
+      title: "The tools that keep your project updated",
+      panels: [
+        { id: "ea-sc-1", title: "Tasks from GitHub", description: "New pull requests and issues create project tasks. When a task is already linked, KeilHQ updates it.", visualKey: "github-feed" },
+        { id: "ea-sc-2", title: "Automatic progress logs", description: "Once you start a task with your coding agent, it updates the description and logs activity as you work.", visualKey: "mcp-activity" },
+        // Launch copy belongs here once automatic linking between agent tasks and developer PRs ships.
+        { id: "ea-sc-3", title: "Pull request status sync", description: "See status changes as they happen and check when a linked pull request has merged.", visualKey: "activity-timeline" },
+      ],
     },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("ea-out", "A record of what changed, who contributed, and what shipped.", [
+      ["A record of agent progress", "Read the latest task description and activity when you pick the work back up.", "Agent activity", 1],
+      ["GitHub context on tasks", "See the synced comments and contributors alongside the linked work.", "GitHub sync", 1],
+      ["A clear record of what shipped", "See the task marked done when its linked pull request merges.", "Status", 1],
+      ["Fewer manual status updates", "The project reflects activity from GitHub and your coding agent as the work moves.", "Team updates", 1],
+    ]),
   },
 
   // ── 10. Meeting to action ────────────────────────────────────────────────
   {
     slug: "conversations-collaboration",
-    title: "Turn every meeting into owned work",
+    title: "Turn meeting decisions into action",
     shortTitle: "Meetings",
-    headline: "Record the call, approve the tasks, and move on.",
+    headline: "Turn meeting decisions into action",
     subtitle:
-      "KeilHQ records in your browser with no bot, writes the summary, and proposes tasks you can approve, including for calls in Indian languages.",
-    summary: "Bot-free recording, summaries, and tasks a person approves.",
-    audience: "Anyone who runs meetings, from project teams to client-facing leads.",
-    feature: { label: "Inbox & Chat", href: "/features/inbox" },
+      "Record an online or in-person meeting. KeilHQ summarizes what was said and suggests tasks, documents, CRM updates, and finance entries you can approve.",
+    summary: "Record a meeting, review the suggested actions, and approve the follow-up in KeilHQ.",
+    audience: "Teams that use meetings to make decisions and assign follow-up work.",
+    feature: { label: "Docs & Notes", href: "/features/docs-notes" },
     heroMockup: {
       light: `${MT}/meetings-summary-light.png`,
       dark: `${MT}/meetings-summary-dark.png`,
-      alt: "KeilHQ meeting summary",
+      alt: "A meeting summary and follow-up in KeilHQ",
     },
-    problems: grid("mc-problem", "Sound familiar?", [
-      ["\u201CNobody wrote down what we decided.\u201D", "Every recording gets a summary with decisions and open questions."],
-      ["\u201CThe notes email goes unread.\u201D", "Approved tasks land on the board, so follow-up is not a message."],
-      ["\u201COur calls mix English and Hindi.\u201D", "Transcription handles Indian languages and mixed calls. Test it on your own."],
-    ]),
+    theme: "cobalt",
+    highlights: {
+      title: "Leave every meeting with clear next steps",
+      panels: [
+        { id: "mc-hl-1", title: "Get the decisions in writing", description: "Read the AI summary and check who said what in the transcript.", visualKey: "call-prep" },
+        { id: "mc-hl-2", title: "See what needs to happen next", description: "Review the proposed follow-up in one list, including who should own each task.", visualKey: "task-create" },
+        { id: "mc-hl-3", title: "Put decisions into action", description: "Approve the actions so tasks, documents, leads, and finance entries land where your team works.", visualKey: "activity-timeline" },
+      ],
+    },
     howItWorks: steps("mc-step", [
-      ["Choose", "Pick the meetings worth recording", "Start with planning, reviews, and client calls, and add one line of consent to the invite."],
-      ["Record", "Record in your browser", "Use the recorder or the Chrome extension, or upload a file from a desktop app."],
-      ["Review", "Review the summary", "Read the transcript, decisions, blockers, and open questions."],
-      ["Approve", "Approve what it proposes", "Edit or skip each proposed task, update, or note, then approve the batch."],
+      ["Set up", "Set up your meeting", "Create the meeting in KeilHQ and let participants know you’ll record it."],
+      ["Record", "Record the conversation", "Use the meeting recorder for an in-person discussion or an online meeting in your browser, such as Google Meet or Zoom."],
+      ["Review", "Review the summary and action items", "After the meeting, see who said what, read the AI summary, and check the list of proposed actions."],
+      ["Approve", "Approve the follow-up", "Approve the actions you want KeilHQ to carry out. It assigns tasks, creates documents or leads, and logs finance entries based on what you approve."],
     ]),
-    outcomes: outcomes("mc-out", "Decisions turn into owned work the same day.", [
-      ["Same-day follow-up", "Tasks exist before the next meeting starts.", "Speed", 2],
-      ["Decisions you can search", "Ask what was decided in June, and get the answer with its source.", "Memory", 1],
-      ["Fewer follow-up emails", "The summary and the tasks replace the recap message, and due dates trigger due-soon emails.", "Less admin", 1],
-      ["Works in place of", "Meeting-bot note takers, follow-up recap emails, and typing action items by hand.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("mc-know", "Good to know", [
-        ["Browser meetings only", "Zoom and Teams desktop apps need an uploaded recording."],
-        ["Not live", "Transcription runs after you stop recording."],
-        ["A monthly recording quota", "Recording minutes are limited per seat, so check the quota for your plan."],
-      ]),
-      ctaLabel: "Explore Inbox & Chat",
-      ctaHref: "/features/inbox",
+    showcase: {
+      title: "From recording to follow-up",
+      panels: [
+        { id: "mc-sc-1", title: "Meeting recorder", description: "Capture in-person meetings and online calls from your browser.", visualKey: "event-create" },
+        { id: "mc-sc-2", title: "Transcript and AI summary", description: "Read a transcript that shows who said what, alongside a summary of the discussion and decisions.", visualKey: "call-prep" },
+        { id: "mc-sc-3", title: "Action items you can approve", description: "Review proposed tasks, documents, CRM changes, and finance entries before they’re created or updated.", visualKey: "task-create" },
+      ],
     },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("mc-out", "Keep the meeting record and act on the decisions from it.", [
+      ["A record of the conversation", "Look up the transcript by speaker or catch up with the AI summary.", "Meeting record", 1],
+      ["Follow-up with owners", "See approved tasks in KeilHQ with the people responsible for them.", "Assigned work", 1],
+      ["Updates in the right places", "Create the agreed documents and leads, and log the finance entries you approved.", "Workspace updates", 1],
+      ["Answers you can ask for later", "Ask KeilHQ AI what was decided or get more detail about a point in the meeting.", "Ask AI", 1],
+    ]),
   },
 
-  // ── 11. Skills and custom agents ─────────────────────────────────────────
+  // Shared AI skills
   {
     slug: "intelligence",
-    title: "Teach AI your way of working",
-    shortTitle: "Skills & AI",
-    headline: "Turn your best process into a skill anyone can use.",
-    subtitle:
-      "Write a method once as a shared skill, or build a personal agent, and get the same quality from every prompt.",
-    summary: "Shared skills and personal agents, with approval on every write.",
-    audience: "Ops leads, chiefs of staff, admins, and power users.",
+    title: "Teach AI your team’s way of working",
+    shortTitle: "Shared AI skills",
+    headline: "Teach AI your team’s way of working",
+    subtitle: "Save your team’s instructions and examples as a shared skill. Anyone on the team can use it when writing a proposal, reviewing a document, or preparing a report.",
+    summary: "Save a process as a shared skill that teammates can use in chat.",
+    audience: "Teams with recurring work that follows a set process or standard.",
     feature: { label: "AI & Intelligence", href: "/features/ai-intelligence" },
     heroMockup: {
-      light: `${D}/ai-chat-light.png`,
-      dark: `${D}/ai-chat-dark.png`,
-      alt: "KeilHQ AI assistant",
+      light: "/mockups/motion/motion-page-light.png",
+      dark: "/mockups/motion/motion-page-dark.png",
+      alt: "A document in KeilHQ Motion",
     },
-    problems: grid("in-problem", "Sound familiar?", [
-      ["\u201CEveryone prompts differently.\u201D", "A shared skill gives everyone the same method and format."],
-      ["\u201COur best process is in one person's head.\u201D", "Write it once as a Motion page anyone can use."],
-      ["\u201CI explain our format every time.\u201D", "Mention the skill with @ and skip the explaining."],
-    ]),
-    howItWorks: steps("in-step", [
-      ["Pick", "Pick one weekly process", "Do it by hand three times, and note the steps and what a good result looks like."],
-      ["Write", "Write it as a skill", "A short Motion page that says when to use it, the steps, and the output format."],
-      ["Use", "Mention it in the assistant", "Type @ and pick the skill to apply it to that message."],
-      ["Agent", "Add a personal agent if needed", "Describe it in chat, choose its tools, and approve it before it is created."],
-    ]),
-    outcomes: outcomes("in-out", "The same quality from every prompt, and control on every write.", [
-      ["Consistent output", "Everyone gets the same format and method, whoever asks.", "Quality", 2],
-      ["A process anyone can run", "New hires use the house style from day one.", "Onboarding", 1],
-      ["Control on every write", "Anything that changes data, sends a message, or deletes asks for approval.", "Governance", 1],
-      ["Works in place of", "Prompt libraries kept in docs and copy-pasted prompts.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("in-know", "Good to know", [
-        ["Runs when asked", "There is no scheduler or trigger, so remind people with recurring tasks."],
-        ["Agents are personal", "They cannot be shared with other members yet."],
-        ["Skills are readable by everyone", "Never put secrets or credentials in a skill."],
-      ]),
-      ctaLabel: "Explore AI & Intelligence",
-      ctaHref: "/features/ai-intelligence",
+    theme: "rose",
+    highlights: {
+      title: "Save the process once and reuse it",
+      panels: [
+        { id: "shared-skills-highlights-1", title: "Stop rewriting the same instructions", description: "Save the rules and format you want AI to follow for repeat work.", visualKey: "shared-skills-method" },
+        { id: "shared-skills-highlights-2", title: "Give the team a common starting point", description: "Share the skill so teammates can use the same process in their own chats.", visualKey: "in-out-1" },
+        { id: "shared-skills-highlights-3", title: "Keep your standards with the work", description: "Include examples and guidelines that show what a good result looks like.", visualKey: "shared-skills-format" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "shared-skills-step-1", label: "Pick a process", title: "Choose work your team repeats", description: "Start with something like a client proposal, a document review, or a weekly update.", visualKey: "shared-skills-method" },
+        { id: "shared-skills-step-2", label: "Write a skill", title: "Save the steps in a skill page", description: "Describe when to use the skill, what details it needs, and how the result should be organized.", visualKey: "shared-skills-format" },
+        { id: "shared-skills-step-3", label: "Use in chat", title: "Mention the skill in KeilHQ AI", description: "Type @, choose the skill, and add the details for this particular request.", visualKey: "shared-skills-use" },
+        { id: "shared-skills-step-4", label: "Refine", title: "Improve the instructions as you go", description: "Review a result, update the shared skill where needed, and let the team reuse the same instructions.", visualKey: "in-out-1" },
+      ],
+    },
+    showcase: {
+      title: "Shared instructions you can call on in chat",
+      panels: [
+        { id: "shared-skills-showcase-1", title: "Skill pages in Motion", description: "Keep a process, guidelines, and examples in one reusable page.", visualKey: "shared-skills-method" },
+        { id: "shared-skills-showcase-2", title: "Shared access", description: "Give teammates access to the same instructions so they can apply them to their work.", visualKey: "in-out-1" },
+        { id: "shared-skills-showcase-3", title: "Skill mentions", description: "Choose a skill in chat to apply its instructions to your request.", visualKey: "shared-skills-use" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Give your team a repeatable way to guide AI through familiar work.",
+      cards: [
+        { id: "shared-skills-out-1", title: "A reusable set of instructions", description: "Keep the process in a shared page your team can return to.", badge: "Skill", colSpan: 1, visualKey: "shared-skills-method" },
+        { id: "shared-skills-out-2", title: "A format for the result", description: "Describe the sections, tone, or checks each output should include.", badge: "Format", colSpan: 1, visualKey: "shared-skills-format" },
+        { id: "shared-skills-out-3", title: "A skill ready to use in chat", description: "Mention it whenever a request calls for the same process.", badge: "In chat", colSpan: 1, visualKey: "shared-skills-use" },
+        { id: "shared-skills-out-4", title: "A common standard for the team", description: "Give everyone the same starting point for the work.", badge: "Team standard", colSpan: 1, visualKey: "in-out-1" },
+      ],
     },
   },
 
-  // ── 12. Shared context for humans and agents ─────────────────────────────
+  // Workspace answers
   {
     slug: "knowledge-base",
-    title: "Stop asking where did we decide that",
-    shortTitle: "Shared context",
-    headline: "One place for decisions, specs, and context that people and AI can read.",
-    subtitle:
-      "Keep specs, decisions, meeting transcripts, and tasks linked, so you find answers fast and your AI assistant answers from your real work.",
-    summary: "Linked specs, decisions, and meetings you can search and ask questions of.",
-    audience: "Founders, chiefs of staff, and tech leads.",
-    feature: { label: "Motion Docs", href: "/features/docs-notes" },
+    title: "Ask AI about your work",
+    shortTitle: "Workspace answers",
+    headline: "Ask AI about your work",
+    subtitle: "Ask KeilHQ a question about a project, a customer, or a past decision. It looks through the workspace information it can access and helps you find the answer.",
+    summary: "Find answers in your workspace with a question in plain language.",
+    audience: "Teams looking for information across projects, documents, and client records.",
+    feature: { label: "AI & Intelligence", href: "/features/ai-intelligence" },
     heroMockup: {
-      light: `${M}/motion-page-light.png`,
-      dark: `${M}/motion-page-dark.png`,
-      alt: "KeilHQ Motion page",
+      light: "/mockups/motion/motion-AIchat-light.png",
+      dark: "/mockups/motion/motion-AIchat-dark.png",
+      alt: "A Motion document with KeilHQ AI chat",
     },
-    problems: grid("kb-problem", "Sound familiar?", [
-      ["\u201CThe context is in someone's head.\u201D", "Write the decision down once, and link it from the task."],
-      ["\u201CI paste the same background into every AI chat.\u201D", "The assistant reads your tasks, pages, and meetings itself."],
-      ["\u201CWe built on a wrong assumption.\u201D", "Keep the reason behind each decision where people can find it."],
-    ]),
-    howItWorks: steps("kb-step", [
-      ["Decide", "Decide where things live", "Specs and decisions in Motion, work in tasks, customers in CRM, code in GitHub."],
-      ["Structure", "Use one folder tree per space", "Brief, Specs, Meetings, Decisions, and Archive, in the same order everywhere."],
-      ["Link", "Link everything", "Connect specs to tasks, meeting notes to specs, and pull requests to tasks."],
-      ["Ask", "Ask, don't hunt", "Press Cmd+K or ask the assistant, and get answers with links to the source."],
-    ]),
-    outcomes: outcomes("kb-out", "Answers in seconds, and AI that cites your own work.", [
-      ["Answers in seconds", "Search covers tasks, pages, files, CRM, mail, and meeting transcripts.", "Search", 2],
-      ["Faster onboarding", "A new joiner reads a short list of pages instead of asking around.", "Onboarding", 1],
-      ["AI that knows your work", "The assistant cites your tasks, pages, and meetings instead of guessing.", "Grounded AI", 1],
-      ["Works in place of", "A wiki nobody updates, decisions buried in chat, and pasting context into AI chats.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("kb-know", "Good to know", [
-        ["Chat is not indexed", "The AI index covers tasks, Motion pages, and meetings."],
-        ["Outside agents read tasks only", "Put key context in the task description, or link the page."],
-        ["Pages go stale", "Give important pages an owner and a review date."],
-      ]),
-      ctaLabel: "Explore Motion Docs",
-      ctaHref: "/features/docs-notes",
+    theme: "champagne",
+    highlights: {
+      title: "Find answers with a question",
+      panels: [
+        { id: "work-answers-highlights-1", title: "Find a decision you missed", description: "Ask what the team agreed to and find where it was discussed.", visualKey: "kb-step-4" },
+        { id: "work-answers-highlights-2", title: "Start with context you already have", description: "Ask about your work without gathering the notes and records yourself.", visualKey: "kb-step-1" },
+        { id: "work-answers-highlights-3", title: "Check where the answer came from", description: "Open the relevant document or task when you need the exact wording or more detail.", visualKey: "work-answers-sources" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "work-answers-step-1", label: "Ask", title: "Ask a question about your work", description: "Start with something specific, such as why the team changed the pricing model.", visualKey: "kb-step-4" },
+        { id: "work-answers-step-2", label: "Narrow it down", title: "Name the project or customer if it helps", description: "Give AI enough detail to distinguish between similar projects or conversations.", visualKey: "work-answers-context" },
+        { id: "work-answers-step-3", label: "Read", title: "Review the answer and its sources", description: "Read the explanation and open any records you want to check.", visualKey: "work-answers-sources" },
+        { id: "work-answers-step-4", label: "Follow up", title: "Ask for more detail", description: "Ask what happened next, who owns a task, or what is still open.", visualKey: "kb-out-3" },
+      ],
+    },
+    showcase: {
+      title: "Answers from workspace information",
+      panels: [
+        { id: "work-answers-showcase-1", title: "Questions in plain language", description: "Ask about the information you need even when you don’t know where it’s stored.", visualKey: "work-answers-context" },
+        { id: "work-answers-showcase-2", title: "Workspace context", description: "Find relevant information in supported documents, tasks, meetings, and other records available to the assistant.", visualKey: "kb-step-1" },
+        { id: "work-answers-showcase-3", title: "Source links", description: "Open the records cited in an answer to confirm the details.", visualKey: "work-answers-sources" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Get an answer you can trace back to your team’s work.",
+      cards: [
+        { id: "work-answers-out-1", title: "An answer to your question", description: "See the key details together in one response.", badge: "Answer", colSpan: 1, visualKey: "kb-step-4" },
+        { id: "work-answers-out-2", title: "Context from your workspace", description: "Bring related notes and tasks into the same conversation.", badge: "Context", colSpan: 1, visualKey: "work-answers-context" },
+        { id: "work-answers-out-3", title: "Sources you can open", description: "Go back to the records that informed the answer.", badge: "Sources", colSpan: 1, visualKey: "work-answers-sources" },
+        { id: "work-answers-out-4", title: "A place for follow-up questions", description: "Ask for more detail while you’re still in the conversation.", badge: "Follow-up", colSpan: 1, visualKey: "kb-out-3" },
+      ],
     },
   },
 
-  // ── 13. Deal to invoice to cash ──────────────────────────────────────────
+  // Client invoicing
   {
     slug: "finance",
-    title: "Go from deal to invoice to cash without the spreadsheet",
+    title: "Send invoices and track payments",
     shortTitle: "Invoicing",
-    headline: "Send the invoice the day the work is done.",
-    subtitle:
-      "Create invoices beside the client's work, email them as PDFs, track who has paid, and import bank statements to reconcile.",
-    summary: "Invoices, recurring retainers, bank import, and a runway view.",
-    audience: "Founders, finance leads, and account managers.",
+    headline: "Send invoices and track payments",
+    subtitle: "Create and email client invoices from KeilHQ. Record payments as they come in and see which invoices are still open or overdue.",
+    summary: "Create invoices, send PDFs, and record payments in KeilHQ.",
+    audience: "Teams that invoice clients for projects, milestones, or retainers.",
     feature: { label: "Finance", href: "/features/finance" },
     heroMockup: {
-      light: `${F}/finance-overview-light.png`,
-      dark: `${F}/finance-overview-dark.png`,
-      alt: "KeilHQ Finance overview",
+      light: `${F}/finance-invoices-light.png`,
+      dark: `${F}/finance-invoice-dark.png`,
+      alt: "Client invoices in KeilHQ Finance",
     },
-    problems: grid("fin-problem", "Sound familiar?", [
-      ["\u201CWe delivered in March and invoiced in April.\u201D", "Invoice on a trigger such as a done milestone."],
-      ["\u201CI don't know which invoices are overdue.\u201D", "Filter by overdue status and chase from one list."],
-      ["\u201CI rebuild the same invoice every month.\u201D", "Mark retainers as recurring with an interval."],
-    ]),
-    howItWorks: steps("fin-step", [
-      ["Book", "Create a finance book", "One per company or client group, with your currency and invoice template."],
-      ["Link", "Link it to the client space", "Delivery and finance see the same client record."],
-      ["Invoice", "Invoice on a trigger", "A deposit, a done milestone, or month end. Email the PDF from the invoice."],
-      ["Reconcile", "Record payments and reconcile", "Mark invoices paid, then upload the bank statement and match its lines."],
-    ]),
-    outcomes: outcomes("fin-out", "Billing that starts from the work, with cash in view.", [
-      ["Invoices on time", "Billing starts from the work, not from a late reminder.", "Speed", 2],
-      ["Overdue at a glance", "Filter by overdue status and chase with a recurring reminder.", "Collections", 1],
-      ["Cash and runway in view", "See income, spend, and runway in months on one dashboard.", "Cash flow", 1],
-      ["Works in place of", "Invoice templates in documents and billing spreadsheets.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("fin-know", "Good to know", [
-        ["No online payment link", "Record payments by hand, and add your payment instructions in the invoice notes."],
-        ["Client details are typed in", "Invoices do not pull the customer name, email, or address from the CRM."],
-        ["Not accounting software", "Tax filing and payroll stay with your accountant."],
-      ]),
-      ctaLabel: "Explore Finance",
-      ctaHref: "/features/finance",
+    theme: "rose",
+    highlights: {
+      title: "Know what’s billed and what’s still owed",
+      panels: [
+        { id: "billing-highlights-1", title: "Create an invoice when work is ready to bill", description: "Use an invoice template and enter the client, line items, and payment terms.", visualKey: "billing-create" },
+        { id: "billing-highlights-2", title: "Send the invoice from your workspace", description: "Email a PDF to the client from KeilHQ.", visualKey: "fin-step-3" },
+        { id: "billing-highlights-3", title: "See what still needs a follow-up", description: "Review sent, partially paid, and overdue invoices in one place.", visualKey: "fin-out-2" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "billing-step-1", label: "Create", title: "Create the client invoice", description: "Choose a template and add the client’s details, charges, and due date.", visualKey: "billing-create" },
+        { id: "billing-step-2", label: "Send", title: "Email the invoice as a PDF", description: "Review the invoice and send it from KeilHQ.", visualKey: "fin-step-3" },
+        { id: "billing-step-3", label: "Record", title: "Record the payment", description: "When a payment arrives, enter the amount and date against the invoice.", visualKey: "billing-payment" },
+        { id: "billing-step-4", label: "Follow up", title: "Check what’s still outstanding", description: "Review open balances and overdue invoices to see where you need to follow up.", visualKey: "fin-out-2" },
+      ],
+    },
+    showcase: {
+      title: "Invoice creation, delivery, and payment tracking",
+      panels: [
+        { id: "billing-showcase-1", title: "Invoice templates", description: "Start with a template and add the charges and payment terms for each client.", visualKey: "billing-create" },
+        { id: "billing-showcase-2", title: "PDF invoice delivery", description: "Send the invoice to the client by email from KeilHQ.", visualKey: "fin-step-3" },
+        { id: "billing-showcase-3", title: "Full and partial payment records", description: "Record the amount received and see what remains due.", visualKey: "billing-payment" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Keep the invoice, payment record, and balance together.",
+      cards: [
+        { id: "billing-out-1", title: "A client invoice ready to send", description: "Review the line items, due date, and terms in a PDF invoice.", badge: "Invoice", colSpan: 1, visualKey: "billing-create" },
+        { id: "billing-out-2", title: "A record of what you’ve sent", description: "See the invoice status after sending it to the client.", badge: "Sent invoices", colSpan: 1, visualKey: "fin-step-3" },
+        { id: "billing-out-3", title: "A record of payments received", description: "Keep the amount and date with the related invoice.", badge: "Payments", colSpan: 1, visualKey: "billing-payment" },
+        { id: "billing-out-4", title: "An overview of unpaid invoices", description: "See what’s outstanding and what’s overdue.", badge: "Open balances", colSpan: 1, visualKey: "fin-out-2" },
+      ],
     },
   },
 
@@ -780,132 +959,633 @@ export const USE_CASES: UseCaseData[] = [
   // ── 16. Plan roadmaps, sprints and milestones ────────────────────────────
   {
     slug: "roadmap-planning",
-    title: "Turn a goal into a plan with dates",
+    title: "Plan work around your team’s availability",
     shortTitle: "Planning",
-    headline: "Plan the work, see what is at risk, and hit the date.",
+    headline: "Plan work around your team’s availability",
     subtitle:
-      "Break a goal into milestones, ordered tasks, and dates, then check progress on a calendar and a track view every week.",
-    summary: "Milestones, dependencies, and a calendar view, with the assistant drafting the first plan.",
-    audience: "Project managers, product leads, and founders who plan launches.",
+      "Give KeilHQ a roadmap or backlog. It suggests what to tackle first, who could take each task, and when it could fit around deadlines and existing work. You review the plan and make the final assignments.",
+    summary: "Get a draft team plan with suggested priorities, owners, and dates.",
+    audience: "Team leads and project managers planning work around existing commitments.",
+    feature: { label: "Project Management", href: "/features/task-management" },
+    heroMockup: {
+      light: "/use-cases-mockups/planning.png",
+      dark: "/use-cases-mockups/planning.png",
+      alt: "Project planning in KeilHQ",
+    },
+    theme: "forest",
+    highlights: {
+      title: "Start with a plan your team can review",
+      panels: [
+        { id: "rm-hl-1", title: "Know what to tackle first", description: "Start with a suggested order based on what matters most and what’s due soon.", visualKey: "project-views" },
+        { id: "rm-hl-2", title: "Spot overload before work starts", description: "Review the proposed assignments alongside work already underway and adjust where needed.", visualKey: "task-create" },
+        { id: "rm-hl-3", title: "Give the team a clear plan", description: "Agree on who owns each task and when it’s due before starting.", visualKey: "project-stack" },
+      ],
+    },
+    howItWorks: {
+      ...steps("rm-step", [
+        ["Share", "Share the work", "Give KeilHQ your roadmap or backlog and call out the priorities and deadlines that matter."],
+        ["Plan", "Ask for a plan", "KeilHQ suggests task priorities, owners, and dates around the team’s availability and existing work."],
+        ["Review", "Review and assign", "Adjust the suggestions with your team, then make the final assignments."],
+      ]),
+      headlineAccent: "in three steps",
+    },
+    showcase: {
+      title: "How KeilHQ helps you plan",
+      panels: [
+        { id: "rm-sc-1", title: "Task breakdown", description: "Turn roadmap goals into smaller tasks the team can review and assign.", visualKey: "task-create" },
+        { id: "rm-sc-2", title: "Assignment suggestions", description: "See who could take each task based on availability and current commitments.", visualKey: "project-stack" },
+        { id: "rm-sc-3", title: "Scheduling suggestions", description: "Get proposed dates that account for priorities, deadlines, and work already planned.", visualKey: "project-views" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("rm-out", "A draft team plan you can review before committing to it.", [
+      ["A prioritized task list", "See what to tackle first and what can wait.", "Priorities", 1],
+      ["Suggested owners", "Review who could take each task alongside their other work.", "Owners", 1],
+      ["Proposed dates", "See when tasks could fit around existing commitments.", "Dates", 1],
+      ["A plan you can adjust", "Change the order, owners, or dates before assigning work.", "Review", 1],
+    ]),
+  },
+
+  {
+    slug: "daily-scheduling",
+    title: "Plan your day when priorities change",
+    shortTitle: "Daily scheduling",
+    headline: "Plan your day when priorities change",
+    subtitle:
+      "Ask KeilHQ to schedule your tasks around meetings and deadlines. When an urgent task comes up or a meeting runs long, ask it to rework the rest of your day.",
+    summary: "Schedule tasks around meetings and replan when the day changes.",
+    audience: "Anyone balancing meetings, deadlines, and changing priorities.",
     feature: { label: "Project Management", href: "/features/task-management" },
     heroMockup: {
       light: `${T}/tasks-calendarview-light.png`,
       dark: `${T}/tasks-calendarview-dark.png`,
-      alt: "KeilHQ calendar view of milestones",
+      alt: "Tasks and meetings on the KeilHQ calendar",
     },
-    problems: grid("rm-problem", "Sound familiar?", [
-      ["\u201CWe have a launch date but no plan.\u201D", "Draft milestones and tasks from your goal with the assistant."],
-      ["\u201CI can't tell which milestone is late.\u201D", "Check milestone tasks against dates on the Track and Calendar views."],
-      ["\u201CMarketing and engineering use different tools.\u201D", "One task type works for a simple checklist or a plan with dependencies."],
-    ]),
-    howItWorks: steps("rm-step", [
-      ["Space", "Create a space for the project", "Use one space per project, or one shared space with a parent task for each project."],
-      ["Draft", "Write the goal and milestones", "Ask the assistant to draft milestones and tasks from your goal, then edit the draft."],
-      ["Order", "Add milestones and dependencies", "Name each milestone parent task with an outcome and a date, and link handoffs between people or teams only."],
-      ["Review", "Review each cycle", "Keep a saved view for the next 14 days, check Track and Calendar weekly, and record the cycle review."],
-    ]),
-    outcomes: outcomes("rm-out", "Milestones, owners, and dates in one place instead of in someone's head.", [
-      ["A plan people can follow", "Everyone sees the milestones, who owns them, and what leads to the date.", "Clarity", 2],
-      ["Late work seen early", "Milestone tasks against their dates show what is at risk this week.", "Early signal", 1],
-      ["One tool for every team", "Simple checklists and dependency-heavy work use the same tasks.", "Shared tool", 1],
-      ["Works in place of", "A planning spreadsheet, a separate roadmap document, and a second planning tool.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("rm-know", "Good to know", [
-        ["No sprint object", "Backlog-to-sprint planning, burndown, and velocity are not built. Use a two-week due-date window and a saved view."],
-        ["No milestone object", "A milestone is a parent task with a label and subtasks under it."],
-        ["No roadmap page", "Track and Calendar show dated tasks. There are no themes or quarters, so keep Linear or Jira beside it if you need sprints."],
+    theme: "ice",
+    highlights: {
+      title: "Keep your day workable when plans change",
+      panels: [
+        { id: "ds-hl-1", title: "Start with a plan you can follow", description: "See when you’ll work on tasks alongside the meetings already on your calendar.", visualKey: "project-views" },
+        { id: "ds-hl-2", title: "Adjust when the day changes", description: "Make room for an urgent task or a meeting that runs over without rebuilding the whole schedule.", visualKey: "calendar-sync" },
+        { id: "ds-hl-3", title: "Know what to do next", description: "See what still fits today and what can move to another day.", visualKey: "task-create" },
+      ],
+    },
+    howItWorks: {
+      ...steps("ds-step", [
+        ["Plan", "Ask KeilHQ to plan your day", "KeilHQ uses your calendar, pending tasks, work in progress, deadlines, and priorities to schedule your tasks."],
+        ["Update", "Tell it what changed", "Say, ‘My client call ran 30 minutes over, and I need to review a proposal before 3.’"],
+        ["Replan", "Get an updated schedule", "KeilHQ reorganizes your remaining tasks around the time you have left."],
       ]),
-      ctaLabel: "Explore Project Management",
-      ctaHref: "/features/task-management",
+      headlineAccent: "in three steps",
+    },
+    showcase: {
+      title: "How KeilHQ helps you schedule your day",
+      panels: [
+        { id: "ds-sc-1", title: "Calendar-aware scheduling", description: "Fit tasks into open time around existing meetings.", visualKey: "calendar-sync" },
+        { id: "ds-sc-2", title: "Scheduling around priorities and deadlines", description: "Plan around what’s due, what matters most, and what’s already on your plate.", visualKey: "task-create" },
+        { id: "ds-sc-3", title: "Replanning on request", description: "Ask KeilHQ to reorganize your schedule when a meeting moves, a task takes longer, or something more urgent comes in.", visualKey: "project-views" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("ds-out", "A schedule that reflects the day you’re actually having.", [
+      ["A plan for the whole day", "See your meetings and tasks together on your calendar.", "Daily plan", 1],
+      ["Time for focused work", "Set aside calendar time for the tasks you need to finish.", "Focus time", 1],
+      ["A revised schedule", "See which tasks can still fit after priorities change.", "Updated plan", 1],
+      ["A clear next task", "Know what to pick up when you return to your work.", "Next up", 1],
+    ]),
+  },
+
+  // Finance books and reporting
+  {
+    slug: "finance-books",
+    title: "See what you earn, spend, and keep",
+    shortTitle: "Income & expenses",
+    headline: "See what you earn, spend, and keep",
+    subtitle: "Track income and expenses in KeilHQ and see how much is left. Review profit and loss without rebuilding a spreadsheet every month.",
+    summary: "Review income, spending, and profit in one finance book.",
+    audience: "Founders and small teams that review their business finances regularly.",
+    feature: { label: "Finance", href: "/features/finance" },
+    heroMockup: {
+      light: `${F}/finance-overview-light.png`,
+      dark: `${F}/finance-overview-dark.png`,
+      alt: "The KeilHQ Finance overview",
+    },
+    theme: "champagne",
+    highlights: {
+      title: "Understand how the business is doing",
+      panels: [
+        { id: "money-highlights-1", title: "See what came in", description: "Review recorded income for the period you’re looking at.", visualKey: "money-income" },
+        { id: "money-highlights-2", title: "Know where the money went", description: "Review spending by category so you can see which costs add up.", visualKey: "money-spending" },
+        { id: "money-highlights-3", title: "See what’s left after expenses", description: "Compare income and expenses to see whether the business made a profit.", visualKey: "money-profit" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "money-step-1", label: "Open a book", title: "Open your finance book", description: "Choose the book where you keep the income and expenses you want to review.", visualKey: "bk-step-1" },
+        { id: "money-step-2", label: "Record activity", title: "Record income and expenses", description: "Add transactions to the book and check that they’re marked as income or expenses.", visualKey: "money-activity" },
+        { id: "money-step-3", label: "Review spending", title: "See where you spent money", description: "Review the expense categories and open transactions you want to check.", visualKey: "money-spending" },
+        { id: "money-step-4", label: "Check profit", title: "Read your profit and loss", description: "Compare income and expenses for the period and see how much is left.", visualKey: "money-profit" },
+      ],
+    },
+    showcase: {
+      title: "Transactions and reports in one place",
+      panels: [
+        { id: "money-showcase-1", title: "Finance books", description: "Keep related income and expenses in the same book.", visualKey: "bk-step-1" },
+        { id: "money-showcase-2", title: "Categorized transactions", description: "Record and review spending by category, such as software or marketing.", visualKey: "money-activity" },
+        { id: "money-showcase-3", title: "Profit and loss reports", description: "See how recorded income and costs add up for a period.", visualKey: "money-profit" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "See how recorded transactions add up to the business’s results.",
+      cards: [
+        { id: "money-out-1", title: "Income for the period", description: "See how much the business earned from recorded income.", badge: "Income", colSpan: 1, visualKey: "money-income" },
+        { id: "money-out-2", title: "A spending breakdown", description: "See which categories account for your expenses.", badge: "Expenses", colSpan: 1, visualKey: "money-spending" },
+        { id: "money-out-3", title: "The transactions behind the totals", description: "Open individual entries when a number needs a closer look.", badge: "Transactions", colSpan: 1, visualKey: "money-activity" },
+        { id: "money-out-4", title: "A view of profit and loss", description: "See how much was left after expenses.", badge: "Profit and loss", colSpan: 1, visualKey: "money-profit" },
+      ],
     },
   },
 
-  // ── 17. Books, transactions and finance reports ──────────────────────────
   {
-    slug: "finance-books",
-    title: "Keep your books and cash flow in one place",
-    shortTitle: "Books",
-    headline: "Know what you spend, what renews, and how long your cash lasts.",
-    subtitle:
-      "Record income and expenses across books, import bank statements, track recurring costs, and read profit and runway.",
-    summary: "Books, vendors, recurring costs, statement import, and profit and runway reports.",
-    audience: "Founders and finance leads who run the books themselves.",
+    slug: "recurring-bills",
+    title: "Track subscriptions and recurring bills",
+    shortTitle: "Recurring bills",
+    headline: "Track subscriptions and recurring bills",
+    subtitle: "Keep subscriptions, rent, and other recurring costs in KeilHQ. See what each bill costs, how often it repeats, and when it’s due next.",
+    summary: "See the cost and next due date for recurring payments.",
+    audience: "Teams with software subscriptions and other ongoing business expenses.",
+    feature: { label: "Finance", href: "/features/finance" },
+    heroMockup: {
+      light: `${F}/finance-transaction-light.png`,
+      dark: `${F}/finance-transactions-dark.png`,
+      alt: "Transactions in KeilHQ Finance",
+    },
+    theme: "jade",
+    highlights: {
+      title: "Know what you pay for regularly",
+      panels: [
+        { id: "bills-highlights-1", title: "See recurring costs together", description: "Keep subscriptions and bills in one place for review.", visualKey: "bk-out-1" },
+        { id: "bills-highlights-2", title: "Know when a bill is due", description: "Check the next date before planning your upcoming spending.", visualKey: "bills-dates" },
+        { id: "bills-highlights-3", title: "See what each vendor costs", description: "Check the amount and frequency of a payment before deciding whether to keep it.", visualKey: "bills-entry" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "bills-step-1", label: "Add a bill", title: "Record the recurring cost", description: "Add an expense for a subscription, rent, or other bill and enter the vendor and amount.", visualKey: "bills-entry" },
+        { id: "bills-step-2", label: "Set frequency", title: "Choose how often it repeats", description: "Mark the expense as recurring and set the interval, such as monthly or yearly.", visualKey: "bk-step-3" },
+        { id: "bills-step-3", label: "Set the date", title: "Enter the next payment date", description: "Add the next date so you can check when the bill is due.", visualKey: "bills-dates" },
+        { id: "bills-step-4", label: "Review", title: "Review your recurring costs", description: "Check vendors, amounts, and upcoming dates as you plan expenses.", visualKey: "bk-out-1" },
+      ],
+    },
+    showcase: {
+      title: "Vendor, frequency, and due date",
+      panels: [
+        { id: "bills-showcase-1", title: "Recurring transactions", description: "Record ongoing payments in the finance book where you track expenses.", visualKey: "bk-step-3" },
+        { id: "bills-showcase-2", title: "Payment intervals", description: "Set how often a payment repeats, such as each month or year.", visualKey: "bk-out-1" },
+        { id: "bills-showcase-3", title: "Next payment dates", description: "Keep the next date with each recurring expense.", visualKey: "bills-dates" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Open your finance book to see the costs that come back each month or year.",
+      cards: [
+        { id: "bills-out-1", title: "A list of recurring expenses", description: "See the subscriptions, rent, and other bills you’ve recorded.", badge: "Recurring costs", colSpan: 1, visualKey: "bk-out-1" },
+        { id: "bills-out-2", title: "A record for each bill", description: "See the vendor and amount on the expense.", badge: "Bill details", colSpan: 1, visualKey: "bills-entry" },
+        { id: "bills-out-3", title: "A payment schedule", description: "Know how often each bill repeats.", badge: "Frequency", colSpan: 1, visualKey: "bk-step-3" },
+        { id: "bills-out-4", title: "Upcoming due dates", description: "Check when each recurring payment is due next.", badge: "Next dates", colSpan: 1, visualKey: "bills-dates" },
+      ],
+    },
+  },
+
+  {
+    slug: "bank-statement-import",
+    title: "Import transactions from bank statements",
+    shortTitle: "Bank imports",
+    headline: "Import transactions from bank statements",
+    subtitle: "Upload a CSV or PDF bank statement to KeilHQ. Review the transactions it reads and add them to your finance book without typing each line.",
+    summary: "Bring transactions into Finance from a CSV or PDF statement.",
+    audience: "Teams that download bank statements to update their finance books.",
+    feature: { label: "Finance", href: "/features/finance" },
+    heroMockup: {
+      light: `${F}/finance-banking-light.png`,
+      dark: `${F}/finance-banking-dark.png`,
+      alt: "Banking in KeilHQ Finance",
+    },
+    theme: "ocean",
+    highlights: {
+      title: "Spend less time entering transactions",
+      panels: [
+        { id: "statement-highlights-1", title: "Start with the statement you have", description: "Upload a bank’s CSV or PDF statement and review the lines KeilHQ reads.", visualKey: "statement-upload" },
+        { id: "statement-highlights-2", title: "Check how each line will be recorded", description: "Review dates, descriptions, and amounts before importing them.", visualKey: "statement-mapping" },
+        { id: "statement-highlights-3", title: "Review imported transactions together", description: "See what was brought into your finance book and check lines that need attention.", visualKey: "bk-step-4" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "statement-step-1", label: "Upload", title: "Upload a CSV or PDF", description: "Open Banking in the right finance book and choose the statement file to import.", visualKey: "statement-upload" },
+        { id: "statement-step-2", label: "Map fields", title: "Check the statement fields", description: "Review which values KeilHQ found for dates, descriptions, and amounts.", visualKey: "statement-mapping" },
+        { id: "statement-step-3", label: "Import", title: "Add the reviewed lines", description: "Check the extracted entries, then import the transactions into the book.", visualKey: "statement-preview" },
+        { id: "statement-step-4", label: "Verify", title: "Review the imported transactions", description: "Compare entries with the statement and verify the lines you’ve checked.", visualKey: "bk-step-4" },
+      ],
+    },
+    showcase: {
+      title: "From statement file to recorded transactions",
+      panels: [
+        { id: "statement-showcase-1", title: "CSV and PDF uploads", description: "Bring a downloaded bank statement into the book you want to update.", visualKey: "statement-upload" },
+        { id: "statement-showcase-2", title: "Column mapping and PDF extraction", description: "Read transaction details from the file and review how they map to your book.", visualKey: "statement-mapping" },
+        { id: "statement-showcase-3", title: "Transaction review", description: "Check the imported lines against your statement before marking them verified.", visualKey: "bk-step-4" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Keep statement entries in the same place as the rest of your transactions.",
+      cards: [
+        { id: "statement-out-1", title: "A statement ready to import", description: "Start from the CSV or PDF you downloaded from your bank.", badge: "Bank statement", colSpan: 1, visualKey: "statement-upload" },
+        { id: "statement-out-2", title: "Mapped transaction fields", description: "See the dates, descriptions, and amounts that will be imported.", badge: "Field mapping", colSpan: 1, visualKey: "statement-mapping" },
+        { id: "statement-out-3", title: "Transactions in your book", description: "Add reviewed lines to your finance records.", badge: "Imported entries", colSpan: 1, visualKey: "statement-preview" },
+        { id: "statement-out-4", title: "A record of what you’ve checked", description: "See which lines are verified and which still need attention.", badge: "Review status", colSpan: 1, visualKey: "bk-step-4" },
+      ],
+    },
+  },
+
+  {
+    slug: "project-and-team-budgets",
+    title: "Set budgets for projects and teammates",
+    shortTitle: "Budgets",
+    headline: "Set budgets for projects and teammates",
+    subtitle: "Allocate spending to a project or a teammate. Compare recorded expenses with the amount set aside and see how much remains.",
+    summary: "Allocate a budget and track spending against it.",
+    audience: "Teams that set aside money for projects, vendors, or team spending.",
+    feature: { label: "Finance", href: "/features/finance" },
+    heroMockup: {
+      light: `${F}/finance-overview-light.png`,
+      dark: `${F}/finance-overview-dark.png`,
+      alt: "The KeilHQ Finance overview",
+    },
+    theme: "forest",
+    highlights: {
+      title: "Know what each project or person can spend",
+      panels: [
+        { id: "budget-highlights-1", title: "Give each project a budget", description: "Set aside an amount for work such as a launch or client delivery.", visualKey: "budget-project" },
+        { id: "budget-highlights-2", title: "Allocate funds to a teammate", description: "Give someone a defined amount for expenses such as travel, software, or marketing.", visualKey: "budget-person" },
+        { id: "budget-highlights-3", title: "See how much is left", description: "Compare recorded expenses with the allocation before committing to another cost.", visualKey: "budget-spending" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "budget-step-1", label: "Choose", title: "Choose who or what the budget is for", description: "Start with a project or the teammate responsible for the spending.", visualKey: "budget-project" },
+        { id: "budget-step-2", label: "Allocate", title: "Set the amount", description: "Enter how much you want to allocate for the work or expense.", visualKey: "budget-person" },
+        { id: "budget-step-3", label: "Record", title: "Keep expenses with the budget", description: "Record spending and check that the expenses are associated with the right allocation.", visualKey: "money-activity" },
+        { id: "budget-step-4", label: "Review", title: "Check spending against the budget", description: "Compare recorded costs with the allocated amount and see what remains.", visualKey: "budget-spending" },
+      ],
+    },
+    showcase: {
+      title: "Allocations and recorded spending",
+      panels: [
+        { id: "budget-showcase-1", title: "Project budgets", description: "Set aside spending for a specific project.", visualKey: "budget-project" },
+        { id: "budget-showcase-2", title: "Budgets for teammates", description: "Allocate an amount to a person for planned expenses.", visualKey: "budget-person" },
+        { id: "budget-showcase-3", title: "Budget and expense comparison", description: "Review recorded spending against the amount set aside.", visualKey: "budget-spending" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "See who or what each budget is for and how much of it has been used.",
+      cards: [
+        { id: "budget-out-1", title: "A budget for each project", description: "See the amount set aside for the project you’re tracking.", badge: "Project budget", colSpan: 1, visualKey: "budget-project" },
+        { id: "budget-out-2", title: "A record of each person’s allocation", description: "Keep the amount and intended use with the person responsible.", badge: "Team budget", colSpan: 1, visualKey: "budget-person" },
+        { id: "budget-out-3", title: "Expenses at a glance", description: "Review the costs associated with the budget.", badge: "Recorded costs", colSpan: 1, visualKey: "money-activity" },
+        { id: "budget-out-4", title: "A remaining balance", description: "See how much room is left in the budget.", badge: "Budget balance", colSpan: 1, visualKey: "budget-spending" },
+      ],
+    },
+  },
+
+  {
+    slug: "receipt-photo-expenses",
+    title: "Log an expense from a photo",
+    shortTitle: "Receipt capture",
+    headline: "Log an expense from a photo",
+    subtitle: "Take a photo of a bill, receipt, or invoice and add it to KeilHQ. Review the details it reads and log the expense with the image attached.",
+    summary: "Turn a photo of a receipt, bill, or invoice into a reviewed expense entry.",
+    audience: "Teams that collect receipts for purchases and business expenses.",
+    feature: { label: "Finance", href: "/features/finance" },
+    heroMockup: {
+      light: `${F}/finance-transaction-light.png`,
+      dark: `${F}/finance-transactions-dark.png`,
+      alt: "Expense transactions in KeilHQ",
+    },
+    theme: "indigo",
+    highlights: {
+      title: "Record an expense while the details are handy",
+      panels: [
+        { id: "receipt-highlights-1", title: "Start with a photo", description: "Capture a receipt, bill, or invoice when you have it in front of you.", visualKey: "receipt-upload" },
+        { id: "receipt-highlights-2", title: "Save time entering details", description: "Review the vendor, date, and total KeilHQ reads from the image.", visualKey: "receipt-details" },
+        { id: "receipt-highlights-3", title: "Keep proof with the expense", description: "Open the image from the transaction when you need to check it later.", visualKey: "receipt-saved" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "receipt-step-1", label: "Capture", title: "Take a clear photo", description: "Photograph the bill, receipt, or invoice so the date and total are legible.", visualKey: "receipt-upload" },
+        { id: "receipt-step-2", label: "Add", title: "Add the image to KeilHQ", description: "Upload it to the finance book where you want to log the expense.", visualKey: "receipt-upload" },
+        { id: "receipt-step-3", label: "Review", title: "Check the extracted details", description: "Review the vendor, date, and amount and correct anything that needs fixing.", visualKey: "receipt-details" },
+        { id: "receipt-step-4", label: "Save", title: "Save the expense with the image", description: "Log the transaction and keep the original image attached for later reference.", visualKey: "receipt-saved" },
+      ],
+    },
+    showcase: {
+      title: "Image capture, review, and expense logging",
+      panels: [
+        { id: "receipt-showcase-1", title: "Receipt, bill, and invoice images", description: "Start an expense from a clear photo of the source document.", visualKey: "receipt-upload" },
+        { id: "receipt-showcase-2", title: "Extracted transaction details", description: "Review the fields KeilHQ reads and edit them before saving.", visualKey: "receipt-details" },
+        { id: "receipt-showcase-3", title: "Image attachments", description: "Keep the source image with the recorded expense.", visualKey: "receipt-saved" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Keep the expense details and the document you got them from together.",
+      cards: [
+        { id: "receipt-out-1", title: "An image of the original document", description: "Keep a photo of the receipt, bill, or invoice.", badge: "Source image", colSpan: 1, visualKey: "receipt-upload" },
+        { id: "receipt-out-2", title: "Expense details ready to review", description: "Check the vendor, date, and amount before logging the expense.", badge: "Extracted details", colSpan: 1, visualKey: "receipt-details" },
+        { id: "receipt-out-3", title: "A saved expense entry", description: "Record the reviewed transaction in your finance book.", badge: "Transaction", colSpan: 1, visualKey: "receipt-saved" },
+        { id: "receipt-out-4", title: "The image attached to the expense", description: "Find the proof of purchase when you open the transaction.", badge: "Attachment", colSpan: 1, visualKey: "receipt-attachment" },
+      ],
+    },
+  },
+
+  {
+    slug: "revenue-forecasting",
+    title: "See revenue reports and forecasts",
+    shortTitle: "Revenue forecasts",
+    headline: "See revenue reports and forecasts",
+    subtitle: "Review how much revenue the business has recorded and see what it could bring in over the coming months. Use the forecast when planning ahead.",
+    summary: "Review recorded revenue alongside an estimate of future earnings.",
+    audience: "Founders and finance leads who use revenue figures to plan upcoming spending.",
     feature: { label: "Finance", href: "/features/finance" },
     heroMockup: {
       light: `${F}/finance-reports-light.png`,
       dark: `${F}/finance-reports-dark.png`,
-      alt: "KeilHQ finance reports",
+      alt: "Finance reports in KeilHQ",
     },
-    problems: grid("bk-problem", "Sound familiar?", [
-      ["\u201CI don't know what we spend on subscriptions.\u201D", "Mark recurring costs with an interval and a next date."],
-      ["\u201CMonth-end reconciliation eats a weekend.\u201D", "Import the statement monthly and set each line's status."],
-      ["\u201CI want a runway number without a model.\u201D", "Read income, spend, and runway on the Finance dashboard."],
-    ]),
-    howItWorks: steps("bk-step", [
-      ["Books", "Create a book for each company", "Set the currency, and keep personal and company money apart."],
-      ["Accounts", "Add accounts and vendors", "Add bank, UPI, and card accounts, plus vendors for every recurring cost."],
-      ["Record", "Record spend and attach receipts", "Add each transaction and attach the receipt file when you record it, not at month end."],
-      ["Reconcile", "Import and reconcile each month", "Upload the statement, check the column mapping, then mark lines matched or reconciled."],
-    ]),
-    outcomes: outcomes("bk-out", "Every cost on one list, and cash you can read.", [
-      ["Every cost in one list", "Expenses, subscriptions, and income across books, accounts, and vendors.", "One place", 2],
-      ["A faster month end", "Receipts are attached and statements imported, so matching is not done from memory.", "Time saved", 1],
-      ["Profit and runway in view", "Reports show income, spend, profit, and runway in months.", "Cash flow", 1],
-      ["Works in place of", "Expense spreadsheets, receipt folders, and subscription trackers.", "Replaces", 2],
-    ]),
-    goodToKnow: {
-      ...grid("bk-know", "Good to know", [
-        ["Statement upload, not a live feed", "Import monthly. Bank and UPI lines come from the file you upload."],
-        ["You set the status", "Matched and reconciled are set by a person. Automatic month-end matching is not confirmed."],
-        ["Not accounting software", "Tax filing, payroll, and statutory books stay with your accountant."],
-      ]),
-      ctaLabel: "Explore Finance",
-      ctaHref: "/features/finance",
+    theme: "coral",
+    highlights: {
+      title: "Use your revenue figures to plan ahead",
+      panels: [
+        { id: "revenue-highlights-1", title: "See what the business has earned", description: "Review recorded revenue by period and compare recent months.", visualKey: "revenue-history" },
+        { id: "revenue-highlights-2", title: "Get a view of what could come in", description: "Look at estimated future revenue alongside the figures you’ve already recorded.", visualKey: "revenue-forecast" },
+        { id: "revenue-highlights-3", title: "Plan upcoming commitments", description: "Refer to the estimate when weighing a hire, an expansion, or another expense.", visualKey: "revenue-plan" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "revenue-step-1", label: "Open reports", title: "Open your finance reports", description: "Choose the book with the revenue you want to review.", visualKey: "bk-out-3" },
+        { id: "revenue-step-2", label: "Review actuals", title: "Review recorded revenue", description: "Look at recent periods and check the figures that explain any changes.", visualKey: "revenue-history" },
+        { id: "revenue-step-3", label: "Check forecasts", title: "Look ahead at projected revenue", description: "Review what the business could earn in the coming months.", visualKey: "revenue-forecast" },
+        { id: "revenue-step-4", label: "Plan", title: "Use the estimate in your plans", description: "Compare the outlook with upcoming spending and revisit it as new revenue is recorded.", visualKey: "revenue-plan" },
+      ],
+    },
+    showcase: {
+      title: "Recorded revenue and the outlook ahead",
+      panels: [
+        { id: "revenue-showcase-1", title: "Revenue reports", description: "Review how much the business recorded for each period.", visualKey: "revenue-history" },
+        { id: "revenue-showcase-2", title: "Revenue forecasts", description: "See estimated future revenue in your finance workspace.", visualKey: "revenue-forecast" },
+        { id: "revenue-showcase-3", title: "Revenue by period", description: "Use monthly figures as you plan when to take on new expenses.", visualKey: "revenue-plan" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Use past revenue and a future estimate when making plans for the next few months.",
+      cards: [
+        { id: "revenue-out-1", title: "A view of recorded revenue", description: "See the business’s recent revenue by period.", badge: "Actual revenue", colSpan: 1, visualKey: "revenue-history" },
+        { id: "revenue-out-2", title: "A forecast for upcoming months", description: "See an estimate you can use when planning ahead.", badge: "Forecast", colSpan: 1, visualKey: "revenue-forecast" },
+        { id: "revenue-out-3", title: "Monthly figures you can compare", description: "Use recent reports to see how revenue changed between periods.", badge: "Month-to-month", colSpan: 1, visualKey: "revenue-months" },
+        { id: "revenue-out-4", title: "Revenue figures to refer to when planning", description: "Review the outlook as you consider new costs or investments.", badge: "Planning", colSpan: 1, visualKey: "revenue-plan" },
+      ],
     },
   },
 
-  // ── 18. Team chat and one triaged inbox ──────────────────────────────────
   {
-    slug: "inbox-triage",
-    title: "Check one inbox, not three",
-    shortTitle: "Inbox",
-    headline: "One inbox for your mail, with the important messages first.",
-    subtitle:
-      "Connect your email accounts, sort mail into views and rules, and turn requests into tasks without leaving the workspace.",
-    summary: "Several mailboxes, views, and rules in one place, with chat beside the work.",
-    audience: "Account managers, founders, and anyone with several inboxes.",
+    slug: "email-accounts",
+    title: "Manage all your email accounts in one place",
+    shortTitle: "Email accounts",
+    headline: "Manage all your email accounts in one place",
+    subtitle: "Connect your Gmail and Zoho accounts to KeilHQ. Check them together in one inbox, or open each account on its own when you want to focus.",
+    summary: "Read your connected Gmail and Zoho accounts together or one at a time.",
+    audience: "Anyone who checks more than one work or personal inbox.",
     feature: { label: "Inbox & Chat", href: "/features/inbox" },
     heroMockup: {
-      light: "/mockups/messages/message-light.png",
-      dark: "/mockups/messages/message-dark.png",
-      alt: "KeilHQ inbox and team chat",
+      light: "/use-cases-mockups/inbox.png",
+      dark: "/use-cases-mockups/inbox.png",
+      alt: "Connected accounts in KeilHQ Mailbox",
     },
-    problems: grid("ib-problem", "Sound familiar?", [
-      ["\u201CI check three inboxes.\u201D", "Connect your Google and Zoho mailboxes in one place."],
-      ["\u201CImportant mail drowns in newsletters.\u201D", "Mark senders Important and keep promotions out of the main view."],
-      ["\u201CA teammate asked in chat and I forgot.\u201D", "Ask the assistant to create a task from the thread."],
+    theme: "ocean",
+    highlights: {
+      title: "One place to check your email",
+      panels: [
+        { id: "mail-accounts-hl-1", title: "Check email in one place", description: "Catch up on messages from your connected accounts in a single inbox.", visualKey: "ib-out-1" },
+        { id: "mail-accounts-hl-2", title: "Focus on one account at a time", description: "Open just your work or personal inbox when you want to see those conversations on their own.", visualKey: "mail-accounts-step-3" },
+        { id: "mail-accounts-hl-3", title: "Keep email close to your work", description: "Check a client conversation while you’re in the same workspace as your projects and documents.", visualKey: "mail-accounts-out-3" },
+      ],
+    },
+    howItWorks: steps("mail-accounts-step", [
+      ["Connect", "Connect your accounts", "Add the Gmail and Zoho accounts you check regularly."],
+      ["Read", "See them together", "Open the combined inbox to read messages across your connected accounts."],
+      ["Switch", "Switch when you need to", "Choose an individual account to focus on its messages."],
+    ], { headlineAccent: "in three steps" }),
+    showcase: {
+      title: "Inbox views for every account",
+      panels: [
+        { id: "mail-accounts-sc-1", title: "Gmail and Zoho connections", description: "Add your supported email accounts to KeilHQ Mailbox.", visualKey: "mail-accounts-step-1" },
+        { id: "mail-accounts-sc-2", title: "Combined inbox", description: "See mail from your connected accounts in one view.", visualKey: "mail-accounts-step-2" },
+        { id: "mail-accounts-sc-3", title: "Individual inboxes", description: "Open a specific account from the Mailbox sidebar.", visualKey: "mail-accounts-step-3" },
+      ],
+    },
+    outcomesGrid: {},
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Check your connected inboxes from the same place you manage your work.",
+      cards: [
+        { id: "mail-accounts-out-1", title: "A single inbox", description: "Read across your connected Gmail and Zoho accounts in the same view.", badge: "Combined inbox", colSpan: 1, visualKey: "ib-out-1" },
+        { id: "mail-accounts-out-2", title: "A view for each account", description: "Open one inbox when you want to focus on work or personal conversations.", badge: "Account views", colSpan: 1, visualKey: "mail-accounts-step-3" },
+        { id: "mail-accounts-out-3", title: "Mail beside your work", description: "Keep email within reach while you work on projects, tasks, and documents.", badge: "Workspace", colSpan: 1, visualKey: "mail-accounts-out-3" },
+      ],
+    },
+  },
+  {
+    slug: "inbox-triage",
+    title: "Catch up on the emails that matter",
+    shortTitle: "Inbox catch-up",
+    headline: "Catch up on the emails that matter",
+    subtitle: "Give client emails, newsletters, and other messages their own views. When you’re catching up, ask KeilHQ AI to summarize what came in and flag messages that may need a reply.",
+    summary: "Organize your inbox and ask AI what you missed while you were away.",
+    audience: "Anyone who needs to find important requests in a busy inbox.",
+    feature: { label: "Inbox & Chat", href: "/features/inbox" },
+    heroMockup: {
+      light: "/use-cases-mockups/inbox.png",
+      dark: "/use-cases-mockups/inbox.png",
+      alt: "Email messages in KeilHQ Mailbox",
+    },
+    theme: "jade",
+    highlights: {
+      title: "Get back on top of your inbox",
+      panels: [
+        { id: "mail-catchup-hl-1", title: "See important conversations first", description: "Go straight to client messages and other mail you’ve marked as important.", visualKey: "ib-out-2" },
+        { id: "mail-catchup-hl-2", title: "Catch up after time away", description: "Read a summary of new requests and updates, then open the messages you want to review.", visualKey: "mail-catchup-step-3" },
+        { id: "mail-catchup-hl-3", title: "Leave newsletters for later", description: "Keep reading material in its own view so you can return to it when you have time.", visualKey: "mail-catchup-out-4" },
+      ],
+    },
+    howItWorks: steps("mail-catchup-step", [
+      ["Create views", "Create views around your work", "Set up views for the messages you check often, such as client emails or vendor updates."],
+      ["Set rules", "Decide what goes where", "Use rules to put priority senders in your Important view and keep newsletters and promotions apart."],
+      ["Ask AI", "Ask AI what you missed", "Ask for a roundup covering the time you were away, including requests and conversations that may need a response."],
+      ["Review", "Open the messages you need", "Review the threads you want to act on and leave the rest for later."],
     ]),
-    howItWorks: steps("ib-step", [
-      ["Connect", "Connect your accounts", "Add each Google or Zoho mailbox."],
-      ["Rules", "Create views and rules", "Make a view for each client or project, and mark the senders that matter as Important."],
-      ["Triage", "Read the Important view first", "Reply with snippets from slash commands, then move on to everything else."],
-      ["Tasks", "Turn requests into tasks", "Ask the assistant to create a task from a thread, and use team chat for the rest."],
+    showcase: {
+      title: "Views, rules, and AI summaries",
+      panels: [
+        { id: "mail-catchup-sc-1", title: "Custom inbox views", description: "Group messages around the people and topics that matter to you.", visualKey: "mail-catchup-step-1" },
+        { id: "mail-catchup-sc-2", title: "Email rules", description: "Choose which senders belong in Important and which messages can sit outside your main inbox.", visualKey: "mail-catchup-step-2" },
+        { id: "mail-catchup-sc-3", title: "AI catch-up", description: "Ask for a summary of recent emails and a list of messages to review first.", visualKey: "mail-catchup-step-3" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "See what needs a response and save the rest for later.",
+      cards: [
+        { id: "mail-catchup-out-1", title: "Priority conversations", description: "Open the view you’ve set up for important senders and conversations.", badge: "Important", colSpan: 1, visualKey: "ib-out-2" },
+        { id: "mail-catchup-out-2", title: "A recap of what you missed", description: "Ask AI to summarize requests and updates from the time you were away.", badge: "Recap", colSpan: 1, visualKey: "mail-catchup-step-3" },
+        { id: "mail-catchup-out-3", title: "Replies to review", description: "See which recent messages may need a response.", badge: "Follow-up", colSpan: 1, visualKey: "mail-catchup-step-4" },
+        { id: "mail-catchup-out-4", title: "A place for newsletters", description: "Keep newsletters and other reading in a view you can return to later.", badge: "Reading", colSpan: 1, visualKey: "mail-catchup-out-4" },
+      ],
+    },
+  },
+  {
+    slug: "ai-email-writing",
+    title: "Write emails that sound like you",
+    shortTitle: "AI email writing",
+    headline: "Write emails that sound like you",
+    subtitle: "Ask KeilHQ AI to draft an email in your tone and style. It can use relevant conversations, project updates, and company documents from your workspace, so you don’t have to look up the details before writing.",
+    summary: "Get a draft in your voice, with relevant workplace details already included.",
+    audience: "Anyone who writes client updates, follow-ups, or replies using information from their team’s work.",
+    feature: { label: "Inbox & Chat", href: "/features/inbox" },
+    heroMockup: {
+      light: "/mockups/dashboard/ai-chat-light.png",
+      dark: "/mockups/dashboard/ai-chat-dark.png",
+      alt: "KeilHQ AI chat",
+    },
+    theme: "rose",
+    highlights: {
+      title: "Draft emails in your own voice",
+      panels: [
+        { id: "mail-writing-hl-1", title: "Keep your voice", description: "Ask for a short, direct note or a warmer reply. You decide how the email should sound.", visualKey: "mail-writing-step-2" },
+        { id: "mail-writing-hl-2", title: "Skip the search for updates", description: "Give the AI the goal of the email and ask it to pull in relevant details from work already in KeilHQ.", visualKey: "mail-writing-out-2" },
+        { id: "mail-writing-hl-3", title: "Start with a draft you can use", description: "Check the details, edit the wording, and send it when you’re happy with it.", visualKey: "mail-writing-step-3" },
+      ],
+    },
+    howItWorks: steps("mail-writing-step", [
+      ["Set the goal", "Say what the email needs to do", "Ask for a new message or a reply, such as a short client update on what shipped this week."],
+      ["Choose the tone", "Set the tone", "Describe how you’d say it, or give the AI a short example of your writing."],
+      ["Review", "Review the draft", "Check that the AI used the right project details and that the message sounds like you."],
+      ["Send", "Edit and send", "Make any last changes and send it from KeilHQ."],
     ]),
-    outcomes: outcomes("ib-out", "One place to look, and requests that do not get forgotten.", [
-      ["One place to look", "Every connected mailbox shows up in one inbox.", "Simplicity", 2],
-      ["Important mail first", "Views and rules put the messages that matter at the top.", "Focus", 1],
-      ["Requests that become tasks", "Anything with an owner and a date moves into a task.", "Follow-through", 1],
-      ["Works in place of", "Several mail tabs, rules set up in each inbox, and forgotten chat requests.", "Replaces", 2],
+    showcase: {
+      title: "Tone, business context, and edits",
+      panels: [
+        { id: "mail-writing-sc-1", title: "Tone and style instructions", description: "Guide the draft with a description of your voice or a sample you provide.", visualKey: "mail-writing-step-2" },
+        { id: "mail-writing-sc-2", title: "Business context for drafts", description: "Draw on relevant email conversations, project work, and company documents available to KeilHQ AI.", visualKey: "mail-writing-out-2" },
+        { id: "mail-writing-sc-3", title: "Editable email drafts", description: "Check wording, facts, and recipients before sending.", visualKey: "mail-writing-step-4" },
+      ],
+    },
+    outcomesGrid: {},
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Start with a draft that uses your voice and your team’s context.",
+      cards: [
+        { id: "mail-writing-out-1", title: "An email in your tone", description: "Get a draft guided by your instructions or a writing sample you provide.", badge: "Your voice", colSpan: 1, visualKey: "mail-writing-step-3" },
+        { id: "mail-writing-out-2", title: "Updates already in the draft", description: "Bring in relevant details from the business context available to KeilHQ AI.", badge: "Business context", colSpan: 1, visualKey: "mail-writing-out-2" },
+        { id: "mail-writing-out-3", title: "A message you can edit and send", description: "Review the draft and make the final choices before you send it.", badge: "Ready to review", colSpan: 1, visualKey: "mail-writing-step-4" },
+      ],
+    },
+  },
+  {
+    slug: "email-to-action",
+    title: "Turn emails into tasks, events, and notes",
+    shortTitle: "Email follow-up",
+    headline: "Turn emails into tasks, events, and notes",
+    subtitle: "When an email includes a request, a meeting time, or a decision worth keeping, ask KeilHQ AI to turn it into a project task, a calendar event, or a Motion document.",
+    summary: "Give email requests, meeting details, and decisions a place in KeilHQ.",
+    audience: "Teams that receive requests, meeting details, and decisions by email.",
+    feature: { label: "Inbox & Chat", href: "/features/inbox" },
+    heroMockup: {
+      light: "/mockups/project-tasks-events/tasks-listview-light.png",
+      dark: "/mockups/project-tasks-events/tasks-listview-dark.png",
+      alt: "A project task list in KeilHQ",
+    },
+    theme: "slate",
+    highlights: {
+      title: "Follow through on what’s in your inbox",
+      panels: [
+        { id: "mail-action-hl-1", title: "Give requests a next step", description: "Turn a client change request into a task with a clear owner and due date.", visualKey: "mail-action-out-1" },
+        { id: "mail-action-hl-2", title: "Put agreed meetings on the calendar", description: "Use the details from the thread to set up the event.", visualKey: "mail-action-out-2" },
+        { id: "mail-action-hl-3", title: "Keep decisions where your team can find them", description: "Save useful feedback and decisions in a shared document.", visualKey: "mail-action-out-3" },
+      ],
+    },
+    howItWorks: steps("mail-action-step", [
+      ["Open", "Open the email", "Start with the thread that contains the request, appointment, or decision."],
+      ["Ask AI", "Ask for the action you want", "Tell AI to create a task, set up an event, or capture the details in a document."],
+      ["Review", "Check the details", "Review what AI pulled from the thread and fill in anything missing, such as the task owner or meeting time zone."],
+      ["Confirm", "Confirm the result", "Approve the action and see it in the project, calendar, or document where it belongs."],
     ]),
-    goodToKnow: {
-      ...grid("ib-know", "Good to know", [
-        ["Google and Zoho only", "Titan Mail and generic IMAP are not supported."],
-        ["Rules are yours", "You set Important and category rules. Automatic spam or marketing classification is not built."],
-        ["No one-click email to task", "Inbound mail is not linked to CRM records, so ask the assistant to create the task."],
-      ]),
-      ctaLabel: "Explore Inbox & Chat",
-      ctaHref: "/features/inbox",
+    showcase: {
+      title: "Turn a thread into work",
+      panels: [
+        { id: "mail-action-sc-1", title: "Tasks from email threads", description: "Turn a request into a project task with the owner and deadline you confirm.", visualKey: "mail-action-out-1" },
+        { id: "mail-action-sc-2", title: "Calendar events from email", description: "Use the agreed meeting details to prepare a calendar event.", visualKey: "mail-action-out-2" },
+        { id: "mail-action-sc-3", title: "Documents from email", description: "Capture feedback, decisions, and useful context in a Motion document.", visualKey: "mail-action-out-3" },
+      ],
+    },
+    outcomesGrid: {},
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Put the follow-up where your team can act on it.",
+      cards: [
+        { id: "mail-action-out-1", title: "A task your team can track", description: "Keep the request, owner, and due date in the project where the work happens.", badge: "Task", colSpan: 1, visualKey: "mail-action-out-1" },
+        { id: "mail-action-out-2", title: "A calendar event", description: "Use the time, attendees, and other meeting details you confirmed.", badge: "Event", colSpan: 1, visualKey: "mail-action-out-2" },
+        { id: "mail-action-out-3", title: "A record your team can revisit", description: "Keep feedback and decisions in a Motion document.", badge: "Document", colSpan: 1, visualKey: "mail-action-out-3" },
+      ],
     },
   },
 
@@ -997,47 +1677,262 @@ export const USE_CASES: UseCaseData[] = [
     },
   },
 
-  // ── 21. AI assistant for research and workspace work ─────────────────────
+  // From conversation to project work
   {
     slug: "ai-research",
-    title: "Let the AI do the research and the legwork",
-    shortTitle: "AI research",
-    headline: "Ask once, and get research, a written doc, and the follow-up tasks.",
-    subtitle:
-      "The assistant reads your tasks, docs, meetings, and CRM, runs web research, and does multi-step work that you approve.",
-    summary: "Questions with sources, web research, and multi-step work with approvals.",
-    audience: "Everyone, from founders to sales and product teams.",
+    title: "Turn an AI conversation into work",
+    shortTitle: "AI task creation",
+    headline: "Turn an AI conversation into work",
+    subtitle: "Talk through a plan with KeilHQ AI, then ask it to create a document and tasks. Review the details before the work goes into your project.",
+    summary: "Turn a conversation into a shared plan and assigned tasks.",
+    audience: "Teams turning an idea, request, or decision into project work.",
     feature: { label: "AI & Intelligence", href: "/features/ai-intelligence" },
     heroMockup: {
-      light: `${D}/ai-chat-light.png`,
-      dark: `${D}/ai-chat-dark.png`,
-      alt: "KeilHQ AI assistant",
+      light: "/mockups/project-tasks-events/tasks-overviewpage-light.png",
+      dark: "/mockups/project-tasks-events/tasks-overviewpage-dark.png",
+      alt: "A project task in KeilHQ",
     },
-    problems: grid("ar-problem", "Sound familiar?", [
-      ["\u201CThe chatbot doesn't know our customers.\u201D", "The assistant reads your own tasks, pages, meetings, and CRM."],
-      ["\u201CI paste the same context every time.\u201D", "Your workspace context is already there, with sources."],
-      ["\u201CI want research written up as a doc.\u201D", "Ask for the research and the Motion doc in one request."],
+    theme: "violet",
+    highlights: {
+      title: "Give an idea a clear next step",
+      panels: [
+        { id: "conversation-work-highlights-1", title: "Put the plan in writing", description: "Capture what you’ve agreed to and what needs to happen in a document.", visualKey: "conversation-work-plan" },
+        { id: "conversation-work-highlights-2", title: "Give work an owner and a date", description: "Create tasks with clear descriptions, assignees, and deadlines.", visualKey: "conversation-work-task" },
+        { id: "conversation-work-highlights-3", title: "Check what goes into the project", description: "Review the proposed document and tasks before approving the changes.", visualKey: "conversation-work-review" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "conversation-work-step-1", label: "Discuss", title: "Explain what you want to get done", description: "Talk through the goal and any constraints, such as the launch date or who’s available to help.", visualKey: "conversation-work-goal" },
+        { id: "conversation-work-step-2", label: "Request", title: "Ask for a document and tasks", description: "Ask AI to capture the plan and break it into tasks. Include the owners and deadlines you already know.", visualKey: "conversation-work-task" },
+        { id: "conversation-work-step-3", label: "Review", title: "Check the proposed details", description: "Review the draft plan, task descriptions, assignees, and dates. Fill in anything that’s missing.", visualKey: "conversation-work-review" },
+        { id: "conversation-work-step-4", label: "Approve", title: "Put the approved work in the project", description: "Confirm the changes, then open the document and tasks in KeilHQ.", visualKey: "conversation-work-saved" },
+      ],
+    },
+    showcase: {
+      title: "Create and review work from chat",
+      panels: [
+        { id: "conversation-work-showcase-1", title: "Document creation", description: "Ask AI to turn the discussion into a Motion document.", visualKey: "conversation-work-plan" },
+        { id: "conversation-work-showcase-2", title: "Task creation and assignment", description: "Ask for project tasks with descriptions, owners, and due dates.", visualKey: "conversation-work-task" },
+        { id: "conversation-work-showcase-3", title: "Review before applying", description: "Check what AI proposes before approving it.", visualKey: "conversation-work-review" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Keep the plan, tasks, and responsibilities where your team works.",
+      cards: [
+        { id: "conversation-work-out-1", title: "A written plan", description: "Summarize the goal, decisions, and next steps in a document.", badge: "Plan", colSpan: 1, visualKey: "conversation-work-plan" },
+        { id: "conversation-work-out-2", title: "Tasks in the project", description: "Give each piece of work a description the team can use.", badge: "Tasks", colSpan: 1, visualKey: "conversation-work-task" },
+        { id: "conversation-work-out-3", title: "Owners and due dates", description: "See who’s responsible and when each task is due.", badge: "Assignments", colSpan: 1, visualKey: "conversation-work-review" },
+        { id: "conversation-work-out-4", title: "A record the team can work from", description: "Open the approved document and tasks from your workspace.", badge: "Workspace", colSpan: 1, visualKey: "conversation-work-saved" },
+      ],
+    },
+  },
+  {
+    slug: "team-brainstorming",
+    title: "Brainstorm with your team and AI",
+    shortTitle: "Brainstorming",
+    headline: "Brainstorm with your team and AI",
+    subtitle: "Work together in a shared document. Ask KeilHQ AI to use your team’s existing notes and documents to suggest ideas and help you compare them.",
+    summary: "Collect ideas with your team, explore options with AI, and agree on what to try.",
+    audience: "Teams exploring a new idea or solving a problem together.",
+    feature: { label: "Docs & Notes", href: "/features/docs-notes" },
+    heroMockup: {
+      light: `${M}/motion-AIchat-light.png`,
+      dark: `${M}/motion-AIchat-dark.png`,
+      alt: "A KeilHQ document with the AI chat open",
+    },
+    theme: "indigo",
+    highlights: {
+      title: "Find an idea worth trying",
+      panels: [
+        { id: "bs-hl-1", title: "Hear from the whole team", description: "Give everyone one place to add ideas, even if they’re working at different times.", visualKey: "bs-step-2" },
+        { id: "bs-hl-2", title: "Build on what you already know", description: "Use past research and notes to explore ideas without briefing AI from scratch.", visualKey: "bs-step-3" },
+        { id: "bs-hl-3", title: "Agree on what to try next", description: "Compare your options and write down the one the team wants to test.", visualKey: "bs-out-4" },
+      ],
+    },
+    howItWorks: steps("bs-step", [
+      ["Start", "Write down the question", "Open a shared document and describe the problem you want to solve. Include any constraints the team should consider."],
+      ["Collect", "Invite your team to add ideas", "Share the document so teammates can add ideas and build on each other’s suggestions."],
+      ["Explore", "Ask AI for more options", "Ask KeilHQ AI to draw on relevant workspace documents, suggest other approaches, or help compare the ideas you already have."],
+      ["Decide", "Record what you’ll try", "Pick an option together and capture the decision and next step in the same document."],
     ]),
-    howItWorks: steps("ar-step", [
-      ["Ask", "Ask a workspace question", "Get an answer with sources from your own work."],
-      ["Research", "Run web research", "Ask for a researched brief, then open the sources."],
-      ["Do", "Ask for multi-step work", "Research a topic, write a Motion doc, and assign a review task in one request."],
-      ["Approve", "Approve and review", "Writes show approval cards. Edit the doc and tasks, then turn repeat work into a skill."],
+    showcase: {
+      title: "Tools for a team brainstorm",
+      panels: [
+        { id: "bs-sc-1", title: "Shared documents", description: "Invite teammates to edit the same page and contribute as ideas take shape.", visualKey: "bs-step-1" },
+        { id: "bs-sc-2", title: "AI that uses workspace context", description: "Draw on relevant notes, research, and earlier decisions when you ask for suggestions.", visualKey: "bs-out-2" },
+        { id: "bs-sc-3", title: "AI prompts for exploring ideas", description: "Ask for alternatives, group similar suggestions, or compare options against your constraints.", visualKey: "bs-out-3" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("bs-out", "Keep the ideas, the reasoning, and the next step in one document.", [
+      ["A shared list of ideas", "See what the team suggested and build on ideas that are worth exploring.", "Ideas", 1],
+      ["Context for the discussion", "Keep the relevant notes and research close to the ideas they informed.", "References", 1],
+      ["A shortlist to compare", "See how the most promising ideas fit the problem and your constraints.", "Shortlist", 1],
+      ["A decision you can revisit", "Write down what you chose, why you chose it, and what you’ll try next.", "Decision", 1],
     ]),
-    outcomes: outcomes("ar-out", "Answers from your own data, and chores done in one request.", [
-      ["Answers from your own data", "The assistant cites your tasks, pages, meetings, and CRM records.", "Grounded", 2],
-      ["Research without tab hopping", "Web research and the write-up happen in the same place.", "Research", 1],
-      ["Chores done in one request", "Research, a doc, and a task, each approved by you.", "Legwork", 1],
-      ["Works in place of", "A separate chatbot for work questions, copy and paste into AI chats, and manual research write-ups.", "Replaces", 2],
+  },
+  {
+    slug: "file-management",
+    title: "Keep your work files in one place",
+    shortTitle: "Files",
+    headline: "Keep your work files in one place",
+    subtitle: "Organize documents, presentations, PDFs, and images in folders. Link files from Google Drive and preview supported files directly in KeilHQ.",
+    summary: "Organize, link, and preview work files in your workspace.",
+    audience: "Teams that keep project materials in Google Drive and across other folders.",
+    feature: { label: "Docs & Notes", href: "/features/docs-notes" },
+    heroMockup: {
+      light: `${M}/motion-folder-light.png`,
+      dark: `${M}/motion-folder-dark.png`,
+      alt: "Folders and their contents in KeilHQ",
+    },
+    theme: "champagne",
+    highlights: {
+      title: "Find and review the files you need",
+      panels: [
+        { id: "fm-hl-1", title: "Know where to look", description: "Group related materials so the team knows where to find the brief, research, or latest deck.", visualKey: "fm-step-1" },
+        { id: "fm-hl-2", title: "Keep using your Drive files", description: "Link existing Google Drive files alongside new work without uploading another copy.", visualKey: "fm-step-2" },
+        { id: "fm-hl-3", title: "Review files as you work", description: "Open supported previews to check what’s in a file without starting a download.", visualKey: "fm-step-4" },
+      ],
+    },
+    howItWorks: steps("fm-step", [
+      ["Organize", "Set up folders for your work", "Make folders for a project or topic, such as customer research, product docs, or launch materials."],
+      ["Link", "Link files from Google Drive", "Connect Google Drive and link the files you want to access from your workspace. The originals stay in Drive."],
+      ["Upload", "Add the rest of your files", "Upload the documents, PDFs, presentations, or images you want to keep with the rest of the material."],
+      ["Preview", "Open a file when you need it", "Go to its folder and open the file. When a preview is available, review it directly in KeilHQ."],
     ]),
-    goodToKnow: {
-      ...grid("ar-know", "Good to know", [
-        ["Token use is pooled", "Each seat has a monthly token pool, so check the quota for your plan."],
-        ["Check the research", "Open the sources before you use a finding."],
-        ["No schedules or finished decks", "Agents run when asked, and a finished slide deck is not confirmed."],
-      ]),
-      ctaLabel: "Explore AI & Intelligence",
-      ctaHref: "/features/ai-intelligence",
+    showcase: {
+      title: "Folders, file links, and previews",
+      panels: [
+        { id: "fm-sc-1", title: "Folders and uploads", description: "Keep uploaded files and related KeilHQ documents together by project or topic.", visualKey: "fm-step-3" },
+        { id: "fm-sc-2", title: "Google Drive links", description: "Add links to existing Drive files so the team can reach the originals from the right folder.", visualKey: "fm-out-2" },
+        { id: "fm-sc-3", title: "In-app file previews", description: "Check the contents of supported files while staying in your workspace.", visualKey: "fm-step-4" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: outcomes("fm-out", "Open one folder to find the files that go with the work.", [
+      ["Folders your team can navigate", "Give related materials a predictable place, from early research to the final deck.", "Folders", 1],
+      ["Links to the original Drive files", "Get back to the source documents already stored in Google Drive.", "Google Drive", 1],
+      ["Supporting files beside your docs", "Keep uploads such as PDFs and images alongside the notes your team already uses.", "Uploads", 1],
+      ["A quick look inside a file", "Use an available preview to check the contents before moving on.", "Previews", 1],
+    ]),
+  },
+
+  {
+    slug: "ai-updates-and-reports",
+    title: "Get updates and write reports with AI",
+    shortTitle: "AI updates & reports",
+    headline: "Get updates and write reports with AI",
+    subtitle: "Ask KeilHQ what changed across your work. Get a quick update or turn it into a project, sales, or finance report using information already in your workspace.",
+    summary: "Turn workspace updates into a brief or a shareable report.",
+    audience: "Team leads and founders who regularly collect project or business updates.",
+    feature: { label: "AI & Intelligence", href: "/features/ai-intelligence" },
+    heroMockup: {
+      light: "/mockups/project-tasks-events/tasks-activity-light.png",
+      dark: "/mockups/project-tasks-events/tasks-activity-dark.png",
+      alt: "Project activity in KeilHQ",
+    },
+    theme: "ocean",
+    highlights: {
+      title: "Know what changed and what needs attention",
+      panels: [
+        { id: "work-reports-highlights-1", title: "Catch up on the work that matters", description: "Ask what moved, what’s due, and what’s still open for the period you care about.", visualKey: "work-reports-update" },
+        { id: "work-reports-highlights-2", title: "Build a report from existing work", description: "Use the tasks, notes, and records your team already keeps in KeilHQ.", visualKey: "work-reports-sources" },
+        { id: "work-reports-highlights-3", title: "Share an update others can read", description: "Turn the key points and next steps into a document.", visualKey: "work-reports-document" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "work-reports-step-1", label: "Choose a scope", title: "Say what you want to review", description: "Name the project, pipeline, or finance book and the period to cover.", visualKey: "work-reports-scope" },
+        { id: "work-reports-step-2", label: "Get an update", title: "Ask for progress and open items", description: "Ask what changed, what’s coming up, and what needs follow-up.", visualKey: "work-reports-update" },
+        { id: "work-reports-step-3", label: "Draft a report", title: "Ask AI to organize the findings", description: "Pick the audience and format, such as a weekly project update with progress, blockers, and next steps.", visualKey: "work-reports-document" },
+        { id: "work-reports-step-4", label: "Review", title: "Check the details and share the report", description: "Review the source records and edit the document before sharing it.", visualKey: "work-reports-sources" },
+      ],
+    },
+    showcase: {
+      title: "Summaries and reports on request",
+      panels: [
+        { id: "work-reports-showcase-1", title: "Updates for a project or period", description: "Ask for a roundup of the work you want to review.", visualKey: "work-reports-scope" },
+        { id: "work-reports-showcase-2", title: "Relevant workspace records", description: "Use available task, CRM, and finance information to shape the update.", visualKey: "work-reports-sources" },
+        { id: "work-reports-showcase-3", title: "Editable Motion reports", description: "Turn the summary into a document the team can review and share.", visualKey: "work-reports-document" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Go from a status question to a report with clear follow-up.",
+      cards: [
+        { id: "work-reports-out-1", title: "A summary of what changed", description: "See progress and recent updates for the scope you chose.", badge: "Status update", colSpan: 1, visualKey: "work-reports-update" },
+        { id: "work-reports-out-2", title: "A list of open items", description: "See what’s due, blocked, or waiting for a decision.", badge: "Follow-up", colSpan: 1, visualKey: "kb-out-3" },
+        { id: "work-reports-out-3", title: "Records to verify the details", description: "Go back to the tasks and records behind the report.", badge: "Sources", colSpan: 1, visualKey: "work-reports-sources" },
+        { id: "work-reports-out-4", title: "A report you can share", description: "Keep the finished update in an editable Motion document.", badge: "Report", colSpan: 1, visualKey: "work-reports-document" },
+      ],
+    },
+  },
+
+  {
+    slug: "custom-ai-agents",
+    title: "Build an AI agent for a specific job",
+    shortTitle: "Custom AI agents",
+    headline: "Build an AI agent for a specific job",
+    subtitle: "Set up a personal agent for work you do often, such as competitor research. Give it a job, instructions, and the tools it needs, then call on it from chat.",
+    summary: "Create a personal agent you can invoke for a recurring type of work.",
+    audience: "People who regularly ask AI to do a specific kind of research or review.",
+    feature: { label: "AI & Intelligence", href: "/features/ai-intelligence" },
+    heroMockup: {
+      light: "/mockups/dashboard/ai-websearch-light.png",
+      dark: "/mockups/dashboard/ai-websearch-dark.png",
+      alt: "KeilHQ AI researching on the web",
+    },
+    theme: "cobalt",
+    highlights: {
+      title: "Set up an assistant around the job",
+      panels: [
+        { id: "personal-agents-highlights-1", title: "Give the agent one clear responsibility", description: "Describe the kind of work it should handle and what a good result looks like.", visualKey: "personal-agents-purpose" },
+        { id: "personal-agents-highlights-2", title: "Choose the tools it needs", description: "Set the tools it can use for the job, such as web research.", visualKey: "personal-agents-tools" },
+        { id: "personal-agents-highlights-3", title: "Call on it when you need help", description: "Use the same agent for the next request and give it the details for that run.", visualKey: "personal-agents-result" },
+      ],
+    },
+    howItWorks: {
+      variant: "segmented",
+      headline: "How it works",
+      headlineAccent: "in four steps",
+      tabs: [
+        { id: "personal-agents-step-1", label: "Describe", title: "Describe the agent you want", description: "Tell KeilHQ AI what the agent should do, such as compare competitors’ pricing and link to sources.", visualKey: "personal-agents-purpose" },
+        { id: "personal-agents-step-2", label: "Configure", title: "Review the instructions and tools", description: "Check the agent’s draft, adjust the instructions, and choose the tools it needs.", visualKey: "personal-agents-tools" },
+        { id: "personal-agents-step-3", label: "Create", title: "Save your personal agent", description: "Create the agent once the job and tool choices are clear.", visualKey: "personal-agents-save" },
+        { id: "personal-agents-step-4", label: "Run", title: "Mention the agent and give it a request", description: "Choose it in chat, tell it what to work on this time, and review the result.", visualKey: "personal-agents-result" },
+      ],
+    },
+    showcase: {
+      title: "Personal agents you configure and invoke",
+      panels: [
+        { id: "personal-agents-showcase-1", title: "Custom agent instructions", description: "Give the agent a role, a set of instructions, and a format for the result.", visualKey: "personal-agents-purpose" },
+        { id: "personal-agents-showcase-2", title: "Tool selection", description: "Choose the supported tools the agent needs for the job.", visualKey: "personal-agents-tools" },
+        { id: "personal-agents-showcase-3", title: "On-demand use in chat", description: "Mention the agent when you want it to work on a request.", visualKey: "personal-agents-result" },
+      ],
+    },
+    outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
+    outcomes: {
+      variant: "bento",
+      title: "What you get",
+      description: "Keep a personal agent ready for the next time you have the same kind of work.",
+      cards: [
+        { id: "personal-agents-out-1", title: "A personal agent for your job", description: "Save the role and instructions so you can use them again.", badge: "Agent", colSpan: 1, visualKey: "personal-agents-save" },
+        { id: "personal-agents-out-2", title: "Tools chosen for the task", description: "Give the agent the tools it needs to work within your access.", badge: "Tools", colSpan: 1, visualKey: "personal-agents-tools" },
+        { id: "personal-agents-out-3", title: "A job you can request in chat", description: "Add the specific details when you call on the agent.", badge: "Request", colSpan: 1, visualKey: "personal-agents-purpose" },
+        { id: "personal-agents-out-4", title: "A result you can review", description: "Read the brief or research output and check the sources it provides.", badge: "Result", colSpan: 1, visualKey: "personal-agents-result" },
+      ],
     },
   },
 ];

@@ -1,5 +1,5 @@
 import React from "react";
-import { ShowcaseVisual } from "./showcase-visuals";
+import { VisualPreview } from "./visual-preview";
 import { FLUTED_PRESETS, type FlutedPreset } from "./fluted-gradient";
 
 export interface ShowcasePanel {
@@ -7,7 +7,7 @@ export interface ShowcasePanel {
   /** Bold heading under the visual. */
   title: string;
   description: string;
-  /** Key of the faux UI. Register new ones in showcase-visuals.tsx. */
+  /** Key of a showcase or feature visual. */
   visualKey: string;
   /** Image path that overrides the grid background for this panel only. */
   background?: string;
@@ -88,7 +88,7 @@ export function FeatureShowcaseGrid({ data }: { data: ShowcaseGridData }) {
                   />
                 )}
                 <div className="relative">
-                  <ShowcaseVisual visualKey={panel.visualKey} />
+                  <VisualPreview visualKey={panel.visualKey} />
                 </div>
                 <div
                   aria-hidden

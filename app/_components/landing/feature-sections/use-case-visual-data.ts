@@ -55,6 +55,147 @@ const replaces = (items: string[]): VisualSpec => ({
 });
 
 export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
+  // Workspace answers
+  "work-answers-context": { t: "ask", q: "Why did we change pricing for the June launch?", a: "The launch team chose simpler tiers after reviewing customer feedback.", chips: ["June launch", "Pricing review"] },
+  "work-answers-sources": { t: "list", title: "Sources for the pricing decision", icon: "link", rows: [["June 12 pricing review", "Meeting"], ["Pricing tiers", "Motion doc"], ["PRC-12 Update tiers", "Task"]] },
+
+  // Work created from chat
+  "conversation-work-goal": { t: "ask", q: "Help me plan next Friday’s launch.", a: "Start with the release notes, then review and schedule the customer announcement.", chips: ["Launch project", "Friday deadline"] },
+  "conversation-work-plan": { t: "list", title: "Friday launch plan", icon: "file", rows: [["Goal", "Announce the new signup flow"], ["Before launch", "Review release notes"], ["On Friday", "Send customer announcement"]] },
+  "conversation-work-task": { t: "table", cols: ["Task", "Owner", "Due"], rows: [["Draft release notes", "Maya", "Wednesday"], ["Review announcement", "Priya", "Thursday"], ["Send customer update", "Sam", "Friday"]] },
+  "conversation-work-review": { t: "approve", title: "Review proposed changes", items: [["Create Friday launch plan", "Motion document"], ["Draft release notes", "Maya · Wednesday"], ["Review announcement", "Priya · Thursday"]], cta: "Approve" },
+  "conversation-work-saved": { t: "list", title: "Launch project", icon: "folder", rows: [["Friday launch plan", "Document", "ok"], ["Draft release notes", "Assigned to Maya", "ok"], ["Review announcement", "Assigned to Priya", "ok"]] },
+
+  // On-demand updates and reports
+  "work-reports-scope": { t: "ask", q: "What changed in the launch project this week?", a: "I’ll focus on finished work, open blockers, and deadlines for next week.", chips: ["Launch project", "This week"] },
+  "work-reports-update": { t: "list", title: "Launch project this week", icon: "file", rows: [["Signup flow", "Shipped", "ok"], ["Help page", "In review", "info"], ["Release announcement", "Waiting on approval", "warn"]] },
+  "work-reports-sources": { t: "list", title: "Records behind the update", icon: "link", rows: [["Signup rollout", "Completed task"], ["Help page draft", "Motion document"], ["Launch review", "Meeting notes"]] },
+  "work-reports-document": { t: "list", title: "Weekly launch update", icon: "file", right: "Motion document", rows: [["Progress", "Signup flow shipped"], ["Open item", "Approve the announcement"], ["Next week", "Publish the help page"]] },
+
+  // Shared AI skills
+  "shared-skills-method": { t: "list", title: "Write a client proposal", icon: "file", rows: [["Use when", "A client asks for a proposal"], ["Start with", "Client goals and known requirements"], ["Check", "Scope and assumptions"]] },
+  "shared-skills-format": { t: "list", title: "Proposal guidelines", icon: "file", rows: [["Sections", "Goals, scope, timeline, next steps"], ["Tone", "Clear and direct"], ["If a detail is missing", "Flag it for review"]] },
+  "shared-skills-use": { t: "ask", q: "@write-client-proposal Draft a proposal for Northstar.", a: "I’ll use the shared format and flag the dates that still need confirmation.", chips: ["Proposal skill", "Northstar brief"] },
+
+  // Personal agents
+  "personal-agents-purpose": { t: "list", title: "Competitor research agent", icon: "spark", rows: [["Job", "Compare competitor pricing"], ["Output", "A short table with source links"], ["Priority", "Use official pricing pages"]] },
+  "personal-agents-tools": { t: "check", title: "Tools for competitor research", items: [["Search the web", true], ["Read accessible workspace documents", true]] },
+  "personal-agents-save": { t: "list", title: "My agents", icon: "spark", rows: [["Competitor research", "Ready", "ok"], ["Instructions", "Saved"], ["Web research", "Selected"]] },
+  "personal-agents-result": { t: "ask", q: "@Competitor Research Compare these three pricing pages.", a: "I’ve summarized each entry plan and linked the source for you to review.", chips: ["Three pricing pages", "Comparison table"] },
+
+  // Income, spending, and profit
+  "money-income": { t: "table", cols: ["Income", "Amount"], rows: [["Client projects", "₹36,000"], ["Retainers", "₹12,000"], ["Total", "₹48,000"]] },
+  "money-spending": { t: "table", cols: ["Category", "Spend"], rows: [["Contractors", "₹22,000"], ["Software", "₹6,000"], ["Marketing", "₹3,000"]] },
+  "money-activity": { t: "list", title: "Recent transactions", icon: "receipt", rows: [["Northstar retainer", "+₹12,000", "ok"], ["Design tools", "−₹6,000"], ["Launch assets", "−₹3,000"]] },
+  "money-profit": { t: "stats", title: "Profit and loss", tiles: [["Income", "₹48k"], ["Expenses", "₹31k"], ["Profit", "₹17k"]] },
+
+  // Subscriptions and bills
+  "bills-entry": { t: "list", title: "Design tools", icon: "receipt", rows: [["Vendor", "Studio tools"], ["Amount", "₹1,200"], ["Repeats", "Monthly"]] },
+  "bills-dates": { t: "table", cols: ["Bill", "Next due"], rows: [["Design tools", "May 5"], ["Office rent", "May 10"], ["Domain", "June 1"]] },
+
+  // Bank statement imports
+  "statement-upload": { t: "form", title: "Import statement", fields: [["Account", "Business checking"], ["File", "april-statement.pdf"]], cta: "Review statement" },
+  "statement-mapping": { t: "list", title: "Map statement fields", icon: "file", rows: [["Transaction date", "Date"], ["Details", "Description"], ["Debit and credit", "Amount"]] },
+  "statement-preview": { t: "table", cols: ["Date", "Description", "Amount"], rows: [["Apr 2", "Design tools", "−₹1,200"], ["Apr 8", "Client payment", "+₹24,000"], ["Apr 9", "Hosting", "−₹4,500"]] },
+
+  // Invoicing
+  "billing-create": { t: "form", title: "New invoice", fields: [["Client", "Northstar"], ["Line item", "Website milestone"], ["Total", "₹48,000"], ["Terms", "Net 15"]], cta: "Save invoice" },
+  "billing-payment": { t: "list", title: "Invoice INV-102", icon: "receipt", rows: [["Invoice total", "₹48,000"], ["Payment recorded", "₹24,000", "ok"], ["Balance due", "₹24,000", "warn"]] },
+
+  // Project and team budgets
+  "budget-project": { t: "list", title: "Website launch budget", icon: "folder", rows: [["Project", "Website launch"], ["Allocated", "₹30,000"]] },
+  "budget-person": { t: "list", title: "Team budget", icon: "users", rows: [["Teammate", "Priya"], ["Purpose", "Event travel"], ["Allocated", "₹12,000"]] },
+  "budget-spending": { t: "stats", title: "Website launch", tiles: [["Allocated", "₹30k"], ["Spent", "₹18k"], ["Remaining", "₹12k"]] },
+
+  // Receipt photo expenses
+  "receipt-upload": { t: "form", title: "Add a receipt image", fields: [["Image", "office-supplies.jpg"], ["Book", "Studio Co"]], cta: "Review details" },
+  "receipt-details": { t: "list", title: "Details from the receipt", icon: "receipt", rows: [["Vendor", "Stationery shop"], ["Date", "April 9"], ["Total", "₹1,250"]] },
+  "receipt-saved": { t: "list", title: "Office supplies", icon: "receipt", rows: [["Amount", "₹1,250"], ["Expense", "Logged", "ok"], ["Receipt image", "Attached", "ok"]] },
+  "receipt-attachment": { t: "list", title: "Expense attachments", icon: "file", rows: [["office-supplies.jpg", "Receipt image", "ok"]] },
+
+  // Revenue reports and forecasts
+  "revenue-history": { t: "table", cols: ["Month", "Recorded revenue"], rows: [["February", "₹42,000"], ["March", "₹45,000"], ["April", "₹48,000"]] },
+  "revenue-forecast": { t: "table", cols: ["Month", "Estimated revenue"], rows: [["May", "₹52,000"], ["June", "₹55,000"], ["July", "₹59,000"]] },
+  "revenue-months": { t: "stats", title: "Recorded revenue", tiles: [["February", "₹42k"], ["March", "₹45k"], ["April", "₹48k"]] },
+  "revenue-plan": { t: "list", title: "June planning", icon: "calendar", rows: [["Revenue estimate", "₹55,000"], ["Upcoming cost", "Launch materials"], ["Next review", "After month end"]] },
+
+  // CRM lead capture
+  "capture-out-1": { t: "table", cols: ["Enquiry", "Source", "Status"], rows: [["Northstar", "Website form", "New"], ["Verve", "Meta Lead Ads", "New"], ["Acme", "WhatsApp", "In review"]] },
+  "capture-out-2": { t: "list", title: "Northstar enquiry", icon: "users", rows: [["Contact", "Maya Chen"], ["Source", "Website form"], ["Enquiry", "Asked for a demo"]] },
+  "capture-out-4": { t: "list", title: "Northstar follow-up", icon: "users", rows: [["Owner", "Priya"], ["Next step", "Reply to demo request"], ["Due", "Thursday"]] },
+
+  // AI prospecting
+  "prospect-step-1": { t: "ask", q: "Find UK logistics software companies with 50–200 employees.", a: "Here’s a shortlist with company websites and evidence for each match.", chips: ["Logistics software", "United Kingdom", "50–200 employees"] },
+  "prospect-out-1": { t: "table", cols: ["Company", "Location", "Focus"], rows: [["Northstar", "London", "Freight software"], ["Verve", "Bristol", "Fleet operations"], ["Acme", "Leeds", "Warehouse software"]] },
+  "prospect-out-2": { t: "list", title: "People at Northstar", icon: "users", rows: [["Maya Chen", "Head of Operations"], ["Sam Patel", "Founder"], ["Company team page", "Source"]] },
+  "prospect-out-3": { t: "list", title: "Contact research", icon: "link", rows: [["Maya Chen", "Head of Operations"], ["Company team page", "Role source"], ["Work email", "Available", "ok"]] },
+  "prospect-step-4": { t: "approve", title: "Save reviewed prospects", items: [["Northstar", "Logistics software"], ["Verve", "Fleet operations"]], cta: "Add to CRM" },
+
+  // Deal tracking
+  "pipeline-boards": { t: "list", title: "Sales boards", icon: "folder", rows: [["New business", "6 open deals"], ["Renewals", "4 open deals"]] },
+  "pipeline-deal": { t: "list", title: "Northstar deal", icon: "file", rows: [["Stage", "Proposal sent", "info"], ["Latest update", "Proposal sent on Tuesday"], ["Next step", "Confirm review date"]] },
+  "pipeline-task": { t: "list", title: "Northstar follow-up", icon: "file", rows: [["Task", "Send revised proposal"], ["Owner", "Priya"], ["Due", "Friday"]] },
+
+  // Sales call preparation
+  "sales-prep-record": { t: "list", title: "Northstar", icon: "users", rows: [["Contact", "Maya Chen"], ["Meeting", "Proposal review"], ["Previous call", "Demo on Tuesday"]] },
+  "sales-prep-brief": { t: "ask", q: "Prepare me for Northstar’s proposal review.", a: "Maya asked how invoice downloads work in the demo. The revised proposal is ready to review. Confirm who needs to sign off.", chips: ["Northstar record", "Demo notes", "Proposal task"] },
+  "sales-prep-history": { t: "list", title: "Since the last call", icon: "clock", rows: [["Demo completed", "Tuesday", "ok"], ["Invoice downloads discussed", "Demo notes"], ["Confirm sign-off owner", "Open", "warn"]] },
+  "sales-prep-agenda": { t: "check", title: "Proposal review agenda", items: [["Review invoice download requirements", false], ["Confirm who signs off", false], ["Agree on a decision date", false]] },
+
+  // Connected email accounts
+  "mail-accounts-step-1": { t: "list", title: "Connected accounts", icon: "plug", rows: [["Personal Gmail", "Connected", "ok"], ["Work Zoho", "Connected", "ok"]] },
+  "mail-accounts-step-2": { t: "list", title: "All inboxes", icon: "mail", rows: [["Northstar launch update", "Work Zoho"], ["Your appointment details", "Personal Gmail"], ["Proposal review", "Work Zoho"]] },
+  "mail-accounts-step-3": { t: "list", title: "Work Zoho", icon: "mail", rows: [["Northstar launch update", "New", "info"], ["Proposal review", "Read"]] },
+  "mail-accounts-out-3": { t: "list", title: "KeilHQ workspace", icon: "folder", rows: [["Projects"], ["Mailbox", "Open", "info"], ["Documents"]] },
+
+  // Inbox catch-up
+  "mail-catchup-step-1": { t: "list", title: "Mailbox views", icon: "folder", rows: [["Important"], ["Client conversations"], ["Newsletters"]] },
+  "mail-catchup-step-2": { t: "list", title: "Email rules", icon: "mail", rows: [["Northstar team", "Important", "info"], ["Design Weekly", "Newsletters"], ["Store offers", "Promotions"]] },
+  "mail-catchup-step-3": { t: "ask", q: "What did I miss this morning?", a: "Northstar asked for the updated launch date. Verve confirmed the proposal review for Thursday.", chips: ["Northstar launch", "Verve proposal"] },
+  "mail-catchup-step-4": { t: "list", title: "Messages to review", icon: "mail", rows: [["Northstar launch date", "May need reply", "warn"], ["Verve proposal review", "Confirmed", "ok"]] },
+  "mail-catchup-out-4": { t: "list", title: "Newsletters", icon: "mail", rows: [["Design Weekly"], ["Product Brief"], ["Industry Roundup"]] },
+
+  // AI email writing
+  "mail-writing-step-1": { t: "ask", q: "Draft a short client update on what shipped this week.", a: "The new signup flow shipped on Tuesday. The help page is next, with a draft ready for review.", chips: ["Launch project", "Help page task"] },
+  "mail-writing-step-2": { t: "list", title: "Draft instructions", icon: "file", rows: [["Tone", "Warm and direct"], ["Length", "Three sentences"], ["Include", "What shipped and what’s next"]] },
+  "mail-writing-step-3": { t: "list", title: "Client update", icon: "mail", right: "Draft", rows: [["Hi Maya, a quick update from us."], ["The new signup flow shipped Tuesday."], ["We’ll share the help page for review next."]] },
+  "mail-writing-step-4": { t: "form", title: "Review email", fields: [["To", "Maya at Northstar"], ["Subject", "This week’s launch update"], ["Message", "Edited draft"]], cta: "Send" },
+  "mail-writing-out-2": { t: "list", title: "Context for the draft", icon: "file", rows: [["Launch project", "Signup flow shipped"], ["Help page task", "Draft ready"], ["Client thread", "Weekly update requested"]] },
+
+  // Email follow-up
+  "mail-action-step-1": { t: "list", title: "Northstar change request", icon: "mail", rows: [["From", "Maya at Northstar"], ["Request", "Add invoice downloads"], ["Requested by", "Friday"]] },
+  "mail-action-step-2": { t: "ask", q: "Turn this request into a task for Priya.", a: "Add invoice downloads to the Billing project. Priya is the proposed owner and Friday is the requested deadline.", chips: ["Northstar change request", "Billing project"] },
+  "mail-action-step-3": { t: "check", title: "Review the task details", items: [["Billing project", true], ["Priya owns the task", true], ["Due Friday", true]] },
+  "mail-action-step-4": { t: "approve", title: "Create project task", items: [["Add invoice downloads", "Priya · Friday"]], cta: "Approve" },
+  "mail-action-out-1": { t: "list", title: "Billing project task", icon: "file", rows: [["Add invoice downloads", "To do", "info"], ["Owner", "Priya"], ["Due", "Friday"]] },
+  "mail-action-out-2": { t: "list", title: "Northstar review", icon: "calendar", rows: [["When", "Thursday, 2 PM"], ["Attendees", "Maya and Priya"], ["Agenda", "Review the proposal"]] },
+  "mail-action-out-3": { t: "list", title: "Customer feedback", icon: "file", rows: [["Source", "Northstar email"], ["Request", "Download invoices"], ["Reason", "Faster month-end reporting"]] },
+  // Team brainstorming
+  "bs-step-1": { t: "list", title: "Improve new-user onboarding", icon: "file", rows: [["Question", "Where do people get stuck?"], ["Goal", "Help users reach their first project"], ["Constraint", "One week to test"]] },
+  "bs-step-2": { t: "list", title: "Team ideas", icon: "users", rows: [["Start with a sample project", "Maya"], ["Add a short checklist", "Sam"], ["Offer a quick walkthrough", "Priya"]] },
+  "bs-step-3": { t: "ask", q: "What could we try based on user interviews?", a: "Several users asked for an example. Try a sample project they can explore and edit.", chips: ["User interviews", "Onboarding notes"] },
+  "bs-step-4": { t: "list", title: "Decision", icon: "file", rows: [["Try a sample project", "Selected", "ok"], ["Build one example", "Next step"], ["Test with new users", "Follow-up"]] },
+  "bs-out-1": { t: "list", title: "Ideas we explored", icon: "file", rows: [["Sample project"], ["Getting-started checklist"], ["Quick walkthrough"]] },
+  "bs-out-2": { t: "list", title: "What we learned", icon: "file", rows: [["User interviews", "People wanted examples"], ["Onboarding notes", "Blank projects stalled users"]] },
+  "bs-out-3": { t: "table", cols: ["Idea", "What it helps with"], rows: [["Sample project", "Show what finished work looks like"], ["Checklist", "Guide the first few steps"]] },
+  "bs-out-4": { t: "list", title: "What we’ll try", icon: "file", rows: [["Sample project", "Chosen", "ok"], ["Why", "Users can learn by exploring"], ["Next step", "Test one example"]] },
+
+  // File management
+  "fm-step-1": { t: "list", title: "Launch materials", icon: "folder", rows: [["Customer research", "Folder"], ["Product docs", "Folder"], ["Creative assets", "Folder"]] },
+  "fm-step-2": { t: "list", title: "Google Drive", icon: "link", rows: [["Launch deck", "Linked", "ok"], ["Customer interviews", "Linked", "ok"]] },
+  "fm-step-3": { t: "list", title: "Creative assets", icon: "folder", rows: [["Brand guide.pdf", "PDF"], ["Product screenshot.png", "Image"], ["Launch brief", "KeilHQ doc"]] },
+  "fm-step-4": { t: "list", title: "Brand guide.pdf", icon: "file", right: "Preview", rows: [["Logo usage"], ["Color palette"], ["Typography"]] },
+  "fm-out-1": { t: "list", title: "Launch materials", icon: "folder", rows: [["Launch brief", "Document"], ["Research summary.pdf", "PDF"], ["Launch deck", "Drive link"]] },
+  "fm-out-2": { t: "list", title: "Linked source files", icon: "link", rows: [["Launch deck", "Google Drive"], ["Customer interviews", "Google Drive"]] },
+  "fm-out-3": { t: "list", title: "Product docs", icon: "folder", rows: [["Product notes", "KeilHQ doc"], ["Release checklist.pdf", "Upload"], ["Setup screenshot.png", "Upload"]] },
+  "fm-out-4": { t: "list", title: "Research summary.pdf", icon: "file", right: "Preview", rows: [["Key findings"], ["Interview notes"], ["Open questions"]] },
+  "ds-step-1": { t: "ask", q: "Plan my day around my meetings", a: "Scheduled time to finish the project brief and review the proposal around your client call.", chips: ["Calendar", "Tasks"] },
+  "ds-step-2": { t: "thread", title: "Change of plans", msgs: [["You", "My client call ran 30 minutes over, and I need to review a proposal before 3."]] },
+  "ds-step-3": { t: "list", title: "Revised afternoon", icon: "calendar", rows: [["Review proposal", "2:15 PM", "warn"], ["Finish project brief", "3:15 PM", "info"], ["Organize notes", "Tomorrow", "mute"]] },
+  "ds-out-1": { t: "list", title: "Today", icon: "calendar", rows: [["Client call", "1:00 PM", "mute"], ["Review proposal", "2:15 PM", "warn"], ["Finish project brief", "3:15 PM", "info"]] },
+  "ds-out-2": { t: "list", title: "Focus time", icon: "clock", rows: [["Finish project brief", "3:15–4:00 PM", "info"]] },
+  "ds-out-3": { t: "list", title: "Schedule changes", icon: "calendar", rows: [["Review proposal", "Moved earlier", "warn"], ["Organize notes", "Tomorrow", "mute"]] },
+  "ds-out-4": { t: "check", title: "Up next", items: [["Client call", true], ["Review proposal", false], ["Finish project brief", false]] },
   // ── 1. Projects ──────────────────────────────────────────────────────────
   "pm-problem-1": { t: "thread", title: "# launch-project", msgs: [["Sam", "Where is the latest brief?"], ["Priya", "Drive? Or the old wiki page?"], ["Sam", "I found three versions"]], note: "No single source" },
   "pm-problem-2": { t: "activity", summary: "The redesign is in progress and due Friday. Maya finished the new homepage layout. Dev added checkout tokens. No blockers noted.", entries: [{ name: "Maya", initials: "MR", time: "8 days ago", via: "via agent", lines: ["Homepage layout done"] }, { name: "Dev", initials: "DK", time: "about 2 hours ago", lines: ["Added checkout tokens", "Left: mobile review"] }] },
@@ -189,13 +330,13 @@ export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
   "ea-problem-2": { t: "list", title: "AUTH-42", icon: "alert", rows: [["Status", "To do", "mute"], ["Last update", "3 weeks ago", "bad"]], foot: "Work finished, ticket stale" },
   "ea-problem-3": { t: "stats", title: "Delivery", tiles: [["AI usage", "High"], ["PRs merged", "Flat"], ["Reopened", "Up"]] },
   "ea-step-1": { t: "form", title: "Agent API token", fields: [["Name", "maya-laptop"], ["Lifetime", "90 days"]], cta: "Create token" },
-  "ea-step-2": { t: "list", title: "Repo templates", icon: "folder", rows: [["mcp.json", "Settings", "ok"], ["keil-task-sync.md", "Steering", "ok"], ["keil-task-sync.json", "Hook", "ok"]] },
+  "ea-step-2": { t: "ask", q: "Create a task for the sign-in fix", a: "Created a task to fix the sign-in error.", chips: ["Sign-in fix"] },
   "ea-step-3": { t: "list", title: "Activity", icon: "chat", rows: [["via agent", "Started rate-limit fix", "info"], ["via agent", "Tests pass, one flaky", "info"], ["via agent", "Summary updated", "info"]] },
-  "ea-step-4": { t: "approve", title: "Mark done?", items: [["AUTH-42 Rate limit fix", "PR #318 merged"]], cta: "Confirm done" },
-  "ea-out-1": { t: "list", title: "Task activity", icon: "chat", rows: [["via agent", "Added retry logic", "info"], ["Maya", "Reviewed, one comment", "mute"]], foot: "Beside the pull request" },
-  "ea-out-2": { t: "list", title: "AUTH-42", icon: "file", rows: [["Summary", "Current", "ok"], ["Notes since morning", "4", "info"]] },
-  "ea-out-3": { t: "check", title: "Controls", items: [["Token limited to one organisation", true], ["Done needs a confirmation", true], ["No delete or reassign", true]] },
-  "ea-out-4": replaces(["Manual ticket updates", "Chasing developers for status"]),
+  "ea-step-4": { t: "list", title: "Pull request #318", icon: "git", rows: [["Merged in GitHub", "Merged", "ok"], ["Linked project task", "Done", "ok"]] },
+  "ea-out-1": { t: "list", title: "Task activity", icon: "chat", rows: [["Started the sign-in fix", "via agent", "info"], ["Added a test for the error", "via agent", "info"]] },
+  "ea-out-2": { t: "list", title: "Pull request activity", icon: "git", rows: [["Maya", "Contributor", "mute"], ["Reviewed the change", "Comment", "info"]] },
+  "ea-out-3": { t: "list", title: "Linked task", icon: "git", rows: [["Pull request #318", "Merged", "ok"], ["Project task", "Done", "ok"]] },
+  "ea-out-4": { t: "list", title: "Project updates", icon: "folder", rows: [["Task description updated", "via agent", "info"], ["Pull request merged", "GitHub", "ok"]] },
   "ea-know-1": limit("file", "Motion pages and CRM", "Not exposed", "MCP covers tasks only"),
   "ea-know-2": limit("lock", "Personal organisation", "Hides the Activity tab", "Use a company organisation"),
   "ea-know-3": limit("plug", "Other agents", "Templates for two", "Kiro and Antigravity"),
@@ -207,11 +348,11 @@ export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
   "mc-step-1": { t: "list", title: "Which meetings", icon: "calendar", rows: [["Weekly planning", "Record", "ok"], ["Client reviews", "Record", "ok"], ["One-to-ones", "Skip", "mute"]], foot: "Add one line of consent to the invite" },
   "mc-step-2": { t: "list", title: "Recorder", icon: "mic", rows: [["Record in the browser", "No bot joins", "ok"], ["Upload a file", "Zoom or Teams", "info"]] },
   "mc-step-3": { t: "list", title: "Summary", icon: "file", rows: [["Ship Friday", "Decision", "ok"], ["API key sign-off", "Blocker", "warn"], ["Pricing tier?", "Open question", "info"]] },
-  "mc-step-4": { t: "approve", title: "Proposed from the call", items: [["Create task: update pricing page", "Maya, Fri"], ["Update contact: Acme", "Role changed"], ["Create task: send recap", "Sam"]], cta: "Approve batch" },
+  "mc-step-4": { t: "approve", title: "Proposed from the meeting", items: [["Update pricing page", "Assign to Maya"], ["Write the launch brief", "Create document"], ["Add Northstar", "Create CRM lead"], ["Log design expense", "Finance entry"]], cta: "Approve actions" },
   "mc-out-1": { t: "list", title: "After the call", icon: "mic", rows: [["Summary", "Ready", "ok"], ["Tasks created", "3", "ok"]], foot: "Done before the next meeting" },
   "mc-out-2": { t: "ask", q: "What did we decide about pricing in June?", a: "Ship the Pro tier in July. Source: pricing review, June 12.", chips: ["Source linked"] },
   "mc-out-3": { t: "check", title: "Follow-up", items: [["Summary shared", true], ["Tasks owned", true], ["Recap email needed", false]] },
-  "mc-out-4": replaces(["Meeting-bot note takers", "Follow-up recap emails", "Typing action items by hand"]),
+  "mc-out-4": { t: "ask", q: "What did we agree about the launch brief?", a: "Write the brief before Friday and include the revised pricing.", chips: ["Launch meeting"] },
   "mc-know-1": limit("mic", "Zoom and Teams desktop", "Not captured", "Upload the recording"),
   "mc-know-2": limit("clock", "Live transcription", "Runs after you stop", "Review after the call"),
   "mc-know-3": limit("receipt", "Recording minutes", "Limited per seat", "Check your plan quota"),
@@ -300,14 +441,14 @@ export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
   "rm-problem-1": { t: "thread", title: "# launch", msgs: [["Founder", "Launch is June 30. What leads to it?"], ["PM", "I have a doc somewhere"]], note: "No plan to point at" },
   "rm-problem-2": { t: "list", title: "Milestones", icon: "alert", rows: [["Beta ready", "?", "mute"], ["Pricing live", "?", "mute"], ["Launch", "?", "mute"]], foot: "Which one is late?" },
   "rm-problem-3": { t: "list", title: "Two tools", icon: "file", rows: [["Marketing checklist", "Tool A", "mute"], ["Engineering plan", "Tool B", "mute"]], foot: "The plan and the work drift apart" },
-  "rm-step-1": { t: "list", title: "Spaces", icon: "folder", rows: [["Launch plan", "Space", "ok"], ["Q3 campaign", "Space", "ok"]], foot: "+ New space" },
-  "rm-step-2": { t: "ask", q: "Plan the Q3 launch with milestones and tasks", a: "3 milestones and 14 tasks drafted from your goal. Review them before they are created.", chips: ["3 milestones", "14 tasks"], foot: "Review and create" },
-  "rm-step-3": { t: "list", title: "Milestones", icon: "calendar", rows: [["M1 Beta ready, Jun 5", "4 tasks", "info"], ["M2 Pricing live, Jun 19", "6 tasks", "info"], ["M3 Launch, Jun 30", "4 tasks", "info"]], foot: "M2 is blocked by pricing sign-off" },
+  "rm-step-1": { t: "list", title: "Launch backlog", icon: "folder", rows: [["Test signup", "High priority", "warn"], ["Update pricing copy", "Due Thursday", "info"], ["Draft launch email", "Due Friday", "info"]] },
+  "rm-step-2": { t: "ask", q: "Suggest a plan for this week’s launch work", a: "Start with signup testing. Here are suggested owners and dates around work already planned.", chips: ["3 tasks", "Draft plan"] },
+  "rm-step-3": { t: "approve", title: "Review the proposed plan", items: [["Test signup", "Maya · Wed"], ["Update pricing copy", "Dev · Thu"], ["Draft launch email", "Priya · Fri"]], cta: "Confirm assignments" },
   "rm-step-4": { t: "list", title: "Next 14 days", icon: "calendar", rows: [["Beta checklist", "Jun 3", "ok"], ["Pricing sign-off", "Jun 4", "warn"], ["Press kit", "Jun 8", "info"]], foot: "Cycle review on Friday" },
-  "rm-out-1": { t: "list", title: "Launch plan", icon: "calendar", rows: [["M1 Beta ready", "Done", "ok"], ["M2 Pricing live", "On track", "info"], ["M3 Launch", "Planned", "mute"]] },
-  "rm-out-2": { t: "list", title: "At risk", icon: "alert", rows: [["Pricing sign-off", "Due in 2 days", "warn"], ["Press kit", "Blocked", "bad"]] },
-  "rm-out-3": { t: "list", title: "Same tasks, two teams", icon: "users", rows: [["Marketing: send newsletter", "Jun 10", "ok"], ["Engineering: ship API v2", "Blocked by auth", "info"]] },
-  "rm-out-4": replaces(["A planning spreadsheet", "A separate roadmap document", "A second planning tool"]),
+  "rm-out-1": { t: "list", title: "Prioritized tasks", icon: "file", rows: [["Test signup", "First", "info"], ["Update pricing copy", "Next", "mute"], ["Draft launch email", "Later", "mute"]] },
+  "rm-out-2": { t: "list", title: "Suggested owners", icon: "users", rows: [["Test signup", "Maya", "info"], ["Update pricing copy", "Dev", "info"], ["Draft launch email", "Priya", "info"]] },
+  "rm-out-3": { t: "list", title: "Proposed dates", icon: "calendar", rows: [["Test signup", "Wednesday", "info"], ["Update pricing copy", "Thursday", "info"], ["Draft launch email", "Friday", "info"]] },
+  "rm-out-4": { t: "list", title: "Plan review", icon: "file", rows: [["Priorities", "Ready to review", "info"], ["Owners and dates", "Suggestions", "mute"]], foot: "Review before assigning" },
   "rm-know-1": limit("clock", "Sprints and velocity", "Not built", "Use a 14-day window"),
   "rm-know-2": limit("alert", "Milestone object", "A parent task with a label", "Name them M1, M2, M3"),
   "rm-know-3": limit("calendar", "Roadmap page", "Track and Calendar views", "No themes or quarters"),

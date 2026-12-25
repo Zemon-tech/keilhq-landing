@@ -2,24 +2,24 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import { CaseStudyCover } from "@/_components/landing/case-study-cover";
+import { UseCaseHeroFrame } from "@/_components/landing/use-case-hero-frame";
 
 export interface UseCaseCard {
   slug: string;
-  title: string;
+  headline: string;
+  subtitle: string;
   shortTitle: string;
-  summary: string;
   mockupLight: string;
   mockupDark: string;
   alt: string;
-  bgImage: string;
+  heroBackground: string;
 }
 
 export function UseCasesClient({ cards }: { cards: UseCaseCard[] }) {
   const [active, setActive] = useState<string>("All");
 
   const filters = useMemo(
-    () => ["All", ...cards.map((c) => c.shortTitle)],
+    () => [...new Set(["All", ...cards.map((card) => card.shortTitle)])],
     [cards]
   );
   const visible = useMemo(
@@ -71,35 +71,21 @@ export function UseCasesClient({ cards }: { cards: UseCaseCard[] }) {
             className="group flex flex-col gap-3"
           >
             <div className="w-full aspect-[4/3] rounded-sm overflow-hidden border border-border/80 bg-card transition-transform duration-300 group-hover:scale-[1.01]">
-              <div className="size-full dark:hidden">
-                <CaseStudyCover
-                  bgImage={uc.bgImage}
-                  mockupImage={uc.mockupLight}
-                  alt={uc.alt}
-                  variant="card"
-                  priority={i < 3}
-                />
-              </div>
-              <div className="size-full hidden dark:block">
-                <CaseStudyCover
-                  bgImage={uc.bgImage}
-                  mockupImage={uc.mockupDark}
-                  alt={uc.alt}
-                  variant="card"
-                  priority={i < 3}
-                />
-              </div>
+              <UseCaseHeroFrame
+                mockup={{ light: uc.mockupLight, dark: uc.mockupDark, alt: uc.alt }}
+                background={uc.heroBackground}
+                compact
+                priority={i < 3}
+              />
             </div>
             <div className="flex flex-col gap-1.5">
               <h2 className="font-display text-[17px] font-medium tracking-tight leading-[1.3] text-foreground group-hover:text-copper transition-colors">
-                {uc.title}
+                {uc.headline}
               </h2>
-              <p className="text-[14px] leading-[1.5] text-muted-foreground line-clamp-2">
-                {uc.summary}
+              <p className="text-[14px] leading-[1.5] text-muted-foreground">
+                {uc.subtitle}
               </p>
-              <span className="text-[12px] text-muted-foreground">
-                {uc.shortTitle}
-              </span>
+              <span className="text-[12px] text-muted-foreground">{uc.shortTitle}</span>
             </div>
           </Link>
         ))}

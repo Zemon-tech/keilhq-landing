@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { USE_CASES, getUseCaseBySlug } from "@/_lib/use-cases";
+import { getUseCaseTheme, USE_CASES, getUseCaseBySlug } from "@/_lib/use-cases";
 import { WAITLIST_URL } from "@/_lib/site-content";
 import {
   FeatureBentoShowcase,
   FeatureSegmentedShowcase,
   FeatureVisualGrid,
 } from "@/_components/landing/feature-sections";
-import { FlutedBackground } from "@/_components/landing/feature-sections/fluted-gradient";
+import { UseCaseHeroFrame } from "@/_components/landing/use-case-hero-frame";
 import { FeatureBentoGrid } from "@/_components/landing/feature-sections/feature-bento-grid";
 import { FeatureShowcaseGrid } from "@/_components/landing/feature-sections/feature-showcase-grid";
 import { FinalCta } from "@/_components/landing/final-cta";
@@ -55,39 +54,6 @@ export async function generateMetadata({
   };
 }
 
-function MockupScreenshot({
-  lightSrc,
-  darkSrc,
-  alt,
-  priority = false,
-}: {
-  lightSrc: string;
-  darkSrc: string;
-  alt: string;
-  priority?: boolean;
-}) {
-  return (
-    <>
-      <Image
-        src={lightSrc}
-        alt={alt}
-        width={1600}
-        height={1000}
-        className="w-full h-auto object-cover object-top dark:hidden"
-        priority={priority}
-      />
-      <Image
-        src={darkSrc}
-        alt={alt}
-        width={1600}
-        height={1000}
-        className="w-full h-auto object-cover object-top hidden dark:block"
-        priority={priority}
-      />
-    </>
-  );
-}
-
 export default async function UseCaseDetailPage({
   params,
 }: {
@@ -97,6 +63,7 @@ export default async function UseCaseDetailPage({
   const useCase = getUseCaseBySlug(slug);
   if (!useCase) notFound();
 
+  const theme = getUseCaseTheme(useCase);
   const howItWorks = <FeatureSegmentedShowcase data={useCase.howItWorks} />;
 
   return (
@@ -140,37 +107,11 @@ export default async function UseCaseDetailPage({
         </div>
 
         {/* Hero Mockup Frame */}
-        {useCase.heroBg || useCase.heroGradient ? (
-          <div className="relative w-full rounded-sm overflow-hidden isolate p-5 sm:p-10 lg:p-14">
-            {/* Oversized so any edge lines baked into the background are cropped */}
-            {useCase.heroGradient ? (
-              <FlutedBackground preset={useCase.heroGradient} className="-inset-3 -z-10" />
-            ) : (
-              <div
-                aria-hidden
-                className="absolute -inset-3 -z-10 bg-cover bg-center"
-                style={{ backgroundImage: `url('${useCase.heroBg}')` }}
-              />
-            )}
-            <div className="mx-auto w-full max-w-[1040px] rounded-sm border border-border bg-card overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.25)]">
-              <MockupScreenshot
-                lightSrc={useCase.heroMockup.light}
-                darkSrc={useCase.heroMockup.dark}
-                alt={useCase.heroMockup.alt}
-                priority
-              />
-            </div>
-          </div>
-        ) : (
-          <div className="w-full rounded-sm border border-border bg-card overflow-hidden shadow-[0_12px_40px_rgba(23,21,20,0.06)] dark:shadow-none">
-            <MockupScreenshot
-              lightSrc={useCase.heroMockup.light}
-              darkSrc={useCase.heroMockup.dark}
-              alt={useCase.heroMockup.alt}
-              priority
-            />
-          </div>
-        )}
+        <UseCaseHeroFrame
+          mockup={useCase.heroMockup}
+          background={theme.hero}
+          priority
+        />
 
         <p className="mt-6 text-[14px] sm:text-[15px] text-muted-foreground">
           <span className="font-medium text-foreground">Best for: </span>
@@ -179,7 +120,7 @@ export default async function UseCaseDetailPage({
       </section>
 
  
-      {useCase.highlights && <FeatureShowcaseGrid data={useCase.highlights} />}
+      {useCase.highlights && <FeatureShowcaseGrid data={{ ...useCase.highlights, gradient: theme.fluted }} />}
 
       {/* 1. How it works, one step at a time (right below the highlights when a page has them) */}
       {useCase.highlights && howItWorks}
@@ -187,7 +128,7 @@ export default async function UseCaseDetailPage({
       {/* 1. The problem, in the buyer's words */}
       {useCase.problems && <FeatureVisualGrid data={useCase.problems} />}
 
-      {useCase.showcase && <FeatureShowcaseGrid data={useCase.showcase} />}
+      {useCase.showcase && <FeatureShowcaseGrid data={{ ...useCase.showcase, gradient: theme.fluted }} />}
 
       {!useCase.highlights && howItWorks}
 
