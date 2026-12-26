@@ -33,7 +33,7 @@ export interface UseCaseData {
   /** Feature page behind this use case. */
   feature: { label: string; href: string };
   heroMockup: { light: string; dark: string; alt: string };
-  /** Optional faux UI key (see use-case-hero-visuals.tsx). Shown in place of the heroMockup images. */
+  /** Optional faux UI key (see `_components/landing/visuals/hero/registry.ts`). Shown in place of the heroMockup images. */
   heroVisual?: string;
   /** Visual theme shared by the hero, index card and fluted grids. */
   theme?: keyof typeof USE_CASE_THEMES;
@@ -54,8 +54,10 @@ export interface UseCaseData {
 
 // ── Small builders: turn compact rows into the shared section shapes ────────
 
-// The card id doubles as the visual key. The matching faux UI lives in
-// `feature-sections/use-case-visual-data.ts` under the same id.
+// The card id doubles as the visual key. It resolves in this order: the showcase
+// registry (`_components/landing/visuals/showcase`), the dashboard registry
+// (`visuals/dashboard`), then `feature-sections/use-case-visual-data.ts`, which
+// `visuals/use-case-pm` overrides. See `_components/landing/visuals/README.md`.
 type GridRow = [title: string, description: string];
 type StepRow = [label: string, title: string, description: string];
 type OutcomeRow = [title: string, description: string, badge: string, colSpan: 1 | 2];
@@ -1425,13 +1427,14 @@ export const USE_CASES: UseCaseData[] = [
       dark: "/use-cases-mockups/inbox.png",
       alt: "Email messages in KeilHQ Mailbox",
     },
+    heroVisual: "ib-hero",
     theme: "jade",
     highlights: {
       title: "Get back on top of your inbox",
       panels: [
-        { id: "mail-catchup-hl-1", title: "See important conversations first", description: "Go straight to client messages and other mail you’ve marked as important.", visualKey: "ib-out-2" },
-        { id: "mail-catchup-hl-2", title: "Catch up after time away", description: "Read a summary of new requests and updates, then open the messages you want to review.", visualKey: "mail-catchup-step-3" },
-        { id: "mail-catchup-hl-3", title: "Leave newsletters for later", description: "Keep reading material in its own view so you can return to it when you have time.", visualKey: "mail-catchup-out-4" },
+        { id: "mail-catchup-hl-1", title: "See important conversations first", description: "Go straight to client messages and other mail you’ve marked as important.", visualKey: "mail-catchup-hl-1" },
+        { id: "mail-catchup-hl-2", title: "Catch up after time away", description: "Read a summary of new requests and updates, then open the messages you want to review.", visualKey: "mail-catchup-hl-2" },
+        { id: "mail-catchup-hl-3", title: "Leave newsletters for later", description: "Keep reading material in its own view so you can return to it when you have time.", visualKey: "mail-catchup-hl-3" },
       ],
     },
     howItWorks: steps("mail-catchup-step", [
@@ -1443,9 +1446,9 @@ export const USE_CASES: UseCaseData[] = [
     showcase: {
       title: "Views, rules, and AI summaries",
       panels: [
-        { id: "mail-catchup-sc-1", title: "Custom inbox views", description: "Group messages around the people and topics that matter to you.", visualKey: "mail-catchup-step-1" },
-        { id: "mail-catchup-sc-2", title: "Email rules", description: "Choose which senders belong in Important and which messages can sit outside your main inbox.", visualKey: "mail-catchup-step-2" },
-        { id: "mail-catchup-sc-3", title: "AI catch-up", description: "Ask for a summary of recent emails and a list of messages to review first.", visualKey: "mail-catchup-step-3" },
+        { id: "mail-catchup-sc-1", title: "Custom inbox views", description: "Group messages around the people and topics that matter to you.", visualKey: "mail-catchup-sc-1" },
+        { id: "mail-catchup-sc-2", title: "Email rules", description: "Choose which senders belong in Important and which messages can sit outside your main inbox.", visualKey: "mail-catchup-sc-2" },
+        { id: "mail-catchup-sc-3", title: "AI catch-up", description: "Ask for a summary of recent emails and a list of messages to review first.", visualKey: "mail-catchup-sc-3" },
       ],
     },
     outcomesGrid: { featured: true, spans: [4, 2, 2, 4] },
@@ -1454,9 +1457,9 @@ export const USE_CASES: UseCaseData[] = [
       title: "What you get",
       description: "See what needs a response and save the rest for later.",
       cards: [
-        { id: "mail-catchup-out-1", title: "Priority conversations", description: "Open the view you’ve set up for important senders and conversations.", badge: "Important", colSpan: 1, visualKey: "ib-out-2" },
-        { id: "mail-catchup-out-2", title: "A recap of what you missed", description: "Ask AI to summarize requests and updates from the time you were away.", badge: "Recap", colSpan: 1, visualKey: "mail-catchup-step-3" },
-        { id: "mail-catchup-out-3", title: "Replies to review", description: "See which recent messages may need a response.", badge: "Follow-up", colSpan: 1, visualKey: "mail-catchup-step-4" },
+        { id: "mail-catchup-out-1", title: "Priority conversations", description: "Open the view you’ve set up for important senders and conversations.", badge: "Important", colSpan: 1, visualKey: "mail-catchup-out-1" },
+        { id: "mail-catchup-out-2", title: "A recap of what you missed", description: "Ask AI to summarize requests and updates from the time you were away.", badge: "Recap", colSpan: 1, visualKey: "mail-catchup-out-2" },
+        { id: "mail-catchup-out-3", title: "Replies to review", description: "See which recent messages may need a response.", badge: "Follow-up", colSpan: 1, visualKey: "mail-catchup-out-3" },
         { id: "mail-catchup-out-4", title: "A place for newsletters", description: "Keep newsletters and other reading in a view you can return to later.", badge: "Reading", colSpan: 1, visualKey: "mail-catchup-out-4" },
       ],
     },

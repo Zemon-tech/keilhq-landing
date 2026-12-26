@@ -1,4 +1,3 @@
-"use client";
 
 import React from "react";
 import {
@@ -24,7 +23,8 @@ import {
   X,
 } from "lucide-react";
 import { USE_CASE_VISUAL_DATA } from "./use-case-visual-data";
-import { PM_VISUALS } from "./pm-visuals";
+import { PM_VISUALS } from "@/_components/landing/visuals/use-case-pm/registry";
+import { mergeRegistries } from "@/_components/landing/visuals/_shared/merge-registries";
 import type { Tone, VisualSpec, IconName } from "./use-case-visual-data";
 
 /**
@@ -413,9 +413,31 @@ function renderSpec(spec: VisualSpec): React.ReactNode {
 }
 
 /** Visual map for use case cards, keyed by card id. */
-export const USE_CASE_VISUALS: Record<string, () => React.ReactNode> = {
-  ...Object.fromEntries(
-    Object.entries(USE_CASE_VISUAL_DATA).map(([key, spec]) => [key, () => renderSpec(spec)])
-  ),
-  ...PM_VISUALS,
-};
+/** Keys that the project-management visuals intentionally replace in the spec data. */
+const PM_OVERRIDES_SPEC_DATA = [
+  "pm-problem-1",
+  "pm-problem-2",
+  "pm-problem-3",
+  "pm-know-1",
+  "pm-know-2",
+  "pm-know-3",
+  "pm-step-1",
+  "pm-step-2",
+  "pm-step-3",
+  "pm-step-4",
+  "pm-out-1",
+  "pm-out-2",
+  "pm-out-3",
+  "pm-out-4",
+];
+
+export const USE_CASE_VISUALS: Record<string, () => React.ReactNode> = mergeRegistries(
+  "use-case",
+  [
+    Object.fromEntries(
+      Object.entries(USE_CASE_VISUAL_DATA).map(([key, spec]) => [key, () => renderSpec(spec)])
+    ),
+    PM_VISUALS,
+  ],
+  { allowOverrides: PM_OVERRIDES_SPEC_DATA }
+);

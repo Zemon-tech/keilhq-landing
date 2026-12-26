@@ -1,8 +1,7 @@
-"use client";
 
 import React from "react";
 import type { BentoShowcaseData } from "./types";
-import { FeatureVisual } from "./dashboard-visuals";
+import { FeatureVisual } from "@/_components/landing/visuals/dashboard";
 import { BENTO_SHOWCASE_BACKGROUNDS, pickSectionBackground } from "./backgrounds";
 
 export function FeatureBentoShowcase({ data }: { data: BentoShowcaseData }) {

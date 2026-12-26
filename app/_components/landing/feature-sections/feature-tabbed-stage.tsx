@@ -5,7 +5,7 @@ import Link from "next/link";
 import { CornerDownRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { TabbedStageData } from "./types";
-import { FeatureVisual } from "./dashboard-visuals";
+import { FeatureVisual } from "@/_components/landing/visuals/dashboard";
 import { TABBED_STAGE_BACKGROUNDS } from "./backgrounds";
 
 const EASE_OUT_QUINT = [0.22, 1, 0.36, 1] as const;

@@ -1,4 +1,3 @@
-"use client";
 
 import React from "react";
 import type { BentoShowcaseData } from "./types";
@@ -15,8 +14,8 @@ import { VisualPreview } from "./visual-preview";
  * `spans` to set every card's width. Any card that is two thirds or full width
  * (span 4 or 6) uses the wide layout, on the left or the right. See BentoGridOptions.
  *
- * Previews: a card uses the large faux UI from showcase-visuals.tsx when one is
- * registered for its visualKey, and the older FeatureVisual otherwise.
+ * Previews: a card uses the large faux UI from `visuals/showcase` when one is
+ * registered for its visualKey, and `visuals/dashboard` (FeatureVisual) otherwise.
  */
 const SPAN_CLASS: Record<number, string> = {
   2: "lg:col-span-2",

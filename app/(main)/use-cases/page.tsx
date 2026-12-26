@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getUseCaseTheme, getUseCaseBySlug } from "@/_lib/use-cases";
 import { UseCasesClient } from "./use-cases-client";
-import { UseCaseHeroCardVisual, hasHeroVisual } from "@/_components/landing/use-case-hero-visuals";
+import { UseCaseHeroCardVisual, hasHeroVisual } from "@/_components/landing/visuals/hero";
 import type { UseCaseCard } from "./use-cases-client";
 import { FinalCta } from "@/_components/landing/final-cta";
 

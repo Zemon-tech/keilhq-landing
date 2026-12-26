@@ -4,13 +4,11 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getUseCaseTheme, USE_CASES, getUseCaseBySlug } from "@/_lib/use-cases";
 import { WAITLIST_URL } from "@/_lib/site-content";
-import {
-  FeatureBentoShowcase,
-  FeatureSegmentedShowcase,
-  FeatureVisualGrid,
-} from "@/_components/landing/feature-sections";
+import { FeatureBentoShowcase } from "@/_components/landing/feature-sections/feature-bento-showcase";
+import { FeatureSegmentedShowcase } from "@/_components/landing/feature-sections/feature-segmented-showcase";
+import { FeatureVisualGrid } from "@/_components/landing/feature-sections/feature-visual-grid";
 import { UseCaseHeroFrame } from "@/_components/landing/use-case-hero-frame";
-import { UseCaseHeroVisual, hasHeroVisual } from "@/_components/landing/use-case-hero-visuals";
+import { UseCaseHeroVisual, hasHeroVisual } from "@/_components/landing/visuals/hero";
 import { FeatureBentoGrid } from "@/_components/landing/feature-sections/feature-bento-grid";
 import { FeatureShowcaseGrid } from "@/_components/landing/feature-sections/feature-showcase-grid";
 import { FinalCta } from "@/_components/landing/final-cta";

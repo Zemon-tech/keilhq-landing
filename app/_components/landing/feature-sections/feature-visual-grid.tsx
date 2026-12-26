@@ -1,10 +1,9 @@
-"use client";
 
 import React from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { VisualGridData, VisualTone } from "./types";
-import { FeatureVisual } from "./dashboard-visuals";
+import { FeatureVisual } from "@/_components/landing/visuals/dashboard";
 import { VISUAL_GRID_BACKGROUNDS, pickSectionBackground } from "./backgrounds";
 
 const TONE_SURFACE: Record<VisualTone, string> = {
