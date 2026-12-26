@@ -9,9 +9,11 @@ visuals/
   _shared/            types.ts (VisualComponent, VisualRender), merge-registries.ts
   showcase/           large faux UIs (ShowcaseVisual, hasShowcaseVisual in index.tsx)
     _shared/          primitives used by several domains (StatusIcon, StatusPill, TEAM, Face, SC_CARD, KeilAiTag)
-    project-work/     registry.ts + project-management/, engineer-agent/
+    project-work/     registry.ts + project-management/, engineer-agent/, ai-research/, ai-updates-and-reports/, custom-ai-agents/, intelligence/
     planning/         registry.ts + roadmap/, daily-schedule/, meetings/, brainstorming/
-    files-mail-clients/  registry.ts + files/, email-accounts/, inbox-catchup/, client-management/
+    finance/          registry.ts + receipt-expenses/, finance-books/, finance-overview/, recurring-bills/, bank-statement-import/, team-budgets/, revenue-forecasting/
+    sales/            registry.ts + prospecting/, lead-capture/, call-prep/, crm-pipeline/
+    files-mail-clients/  registry.ts + files/, email-accounts/, inbox-catchup/, ai-email-writing/, client-management/, email-to-action/, docs-wiki-forms/, support-tickets/, knowledge-base/
   dashboard/          older FeatureVisual set (registry.tsx, index.tsx), one folder per domain
   use-case-pm/        PM_VISUALS (always dark palette), merged into USE_CASE_VISUALS
   hero/               use case heroes: registry.ts (HERO_VISUALS, HERO_CARD_VISUALS), index.tsx
@@ -24,9 +26,14 @@ visuals/
 | `pm-*`, `project-stack`, `task-*`, `event-create`, `booking-page`, `mcp-activity`, `calendar-sync`, `github-feed`, `pr-merge-done`, `activity-timeline` | showcase/project-work/project-management |
 | `ea-*` | showcase/project-work/engineer-agent |
 | `rm-*`, `ds-*`, `mc-*`, `bs-*` | showcase/planning |
-| `fm-*`, `mail-accounts-*`, `mail-catchup-*`, `cm-*`, `crm-databases`, `record-activity`, `call-prep` | showcase/files-mail-clients |
+| `fm-*`, `mail-accounts-*`, `mail-catchup-*`, `mail-writing-*`, `cm-*`, `crm-databases`, `record-activity`, `call-prep` | showcase/files-mail-clients |
+| `receipt-*` | showcase/finance/receipt-expenses |
+| `fbk-*`, `fnc-*`, `rbl-*`, `bsi-*`, `ptb-*`, `rfc-*` | showcase/finance (finance-books, finance-overview, recurring-bills, bank-statement-import, team-budgets, revenue-forecasting) |
+| `prospect-*`, `capture-*`, `prep-*`, `crmp-*` | showcase/sales (prospecting, lead-capture, call-prep, crm-pipeline) |
+| `eta-*`, `dwf-*`, `stk-*`, `kbs-*` | showcase/files-mail-clients (email-to-action, docs-wiki-forms, support-tickets, knowledge-base) |
+| `air-*`, `aur-*`, `cag-*`, `int-*` | showcase/project-work (ai-research, ai-updates-and-reports, custom-ai-agents, intelligence) |
 | everything else in `dashboard/registry.tsx` | dashboard |
-| `ib-hero`, `fm-hero`, `ea-hero`, `rm-hero`, `ds-hero`, `mc-hero`, `tb-hero` | hero |
+| `rc-hero`, `ew-hero`, `ib-hero`, `fm-hero`, `ea-hero`, `rm-hero`, `ds-hero`, `mc-hero`, `tb-hero`, `pr-hero`, `lg-hero`, `cp-hero`, `eta-hero`, `crmp-hero`, `fbk-hero`, `rbl-hero`, `bsi-hero`, `fnc-hero`, `ptb-hero`, `rfc-hero`, `dwf-hero`, `stk-hero`, `air-hero`, `aur-hero`, `cag-hero`, `kbs-hero`, `int-hero` | hero |
 
 Roles in a key: `hl` highlight, `step` how it works, `sc` scenario, `out` outcome, followed by a number: `<prefix>-<role>-<n>`.
 

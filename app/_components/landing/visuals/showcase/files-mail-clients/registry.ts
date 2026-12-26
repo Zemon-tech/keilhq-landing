@@ -33,6 +33,13 @@ import { CuPriorityWide } from "@/_components/landing/visuals/showcase/files-mai
 import { CuCounts } from "@/_components/landing/visuals/showcase/files-mail-clients/inbox-catchup/cu-counts";
 import { CuReplies } from "@/_components/landing/visuals/showcase/files-mail-clients/inbox-catchup/cu-replies";
 import { CuReadingWide } from "@/_components/landing/visuals/showcase/files-mail-clients/inbox-catchup/cu-reading-wide";
+import { EwVoice } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-voice";
+import { EwContext } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-context";
+import { EwDraftEdit } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-draft-edit";
+import { EwAsk } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-ask";
+import { EwLearnTone } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-learn-tone";
+import { EwReview } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-review";
+import { EwSend } from "@/_components/landing/visuals/showcase/files-mail-clients/ai-email-writing/ew-send";
 import { CrmDatabases } from "@/_components/landing/visuals/showcase/files-mail-clients/client-management/crm-databases";
 import { RecordActivityLog } from "@/_components/landing/visuals/showcase/files-mail-clients/client-management/record-activity-log";
 import { CallPrep } from "@/_components/landing/visuals/showcase/files-mail-clients/client-management/call-prep";
@@ -83,6 +90,14 @@ export const FILES_MAIL_CLIENTS_VISUALS: Record<string, VisualComponent> = {
   "mail-catchup-out-2": CuCounts,
   "mail-catchup-out-3": CuReplies,
   "mail-catchup-out-4": CuReadingWide,
+  // AI email writing page (static).
+  "mail-writing-hl-1": EwVoice,
+  "mail-writing-hl-2": EwContext,
+  "mail-writing-hl-3": EwDraftEdit,
+  "mail-writing-step-1": EwAsk,
+  "mail-writing-step-2": EwLearnTone,
+  "mail-writing-step-3": EwReview,
+  "mail-writing-step-4": EwSend,
   // Client-management hero cards.
   "crm-databases": CrmDatabases,
   "record-activity": RecordActivityLog,
