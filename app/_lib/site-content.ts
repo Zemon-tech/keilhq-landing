@@ -4,10 +4,7 @@
 // Edit values here to update navbar, footer, homepage, about, brand, FAQ.
 
 
-export const WAITLIST_URL =
-  process.env.NEXT_PUBLIC_WAITLIST_URL || "https://tally.so/r/obJlax";
 
-export const WAITLIST_SUCCESS_PATH = "/waitlist/success";
 export const APP_LOGIN_URL = "https://app.keilhq.in/login";
 export const APP_URL = "https://app.keilhq.in";
 
@@ -100,7 +97,7 @@ export const HOMEPAGE = {
   finalCtaTitle: "Bring your team's work together.",
   finalCtaDescription: "",
   finalCtaButtonLabel: "Start free",
-  finalCtaButtonLink: WAITLIST_URL,
+  finalCtaButtonLink: APP_LOGIN_URL,
   finalCtaSecondaryButtonLabel: "Talk to sales",
   finalCtaSecondaryButtonLink: "mailto:hello@keilhq.in",
   finalCtaTrustText: "",

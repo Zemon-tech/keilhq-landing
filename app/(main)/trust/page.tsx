@@ -1,52 +1,27 @@
 import { LegalDoc, legalMetadata } from "@/_components/legal/legal-doc";
 
-export const metadata = legalMetadata(
-  "Trust",
-  "How KeilHQ protects your data and keeps AI actions under your control.",
-  "/trust"
-);
+export const metadata = legalMetadata("Trust", "KeilHQ data handling and assurance status.", "/trust");
 
 export default function TrustPage() {
-  return (
-    <LegalDoc
-      title="Trust"
-      updated="January 1, 2027"
-      sections={[
-        {
-          heading: "Your data is yours",
-          paragraphs: ["You keep all ownership rights in the content you store in KeilHQ."],
-          bullets: [
-            "We do not sell your personal data.",
-            "We access private workspace content only as required to deliver the service or when you ask us to.",
-            "You can export your workspace data and request permanent deletion.",
-          ],
-        },
-        {
-          heading: "AI and your workspace",
-          bullets: [
-            "We do not use your private workspace data to train generalized AI or machine learning foundation models.",
-            "AI agents work within the permissions of your own role.",
-            "Actions such as sending an external reply, updating a CRM record or making a financial change wait for a person to approve them.",
-          ],
-        },
-        {
-          heading: "Security",
-          bullets: [
-            "Data is encrypted in transit with TLS 1.3 and at rest with AES-256.",
-            "Role-based access controls keep organisations separate.",
-          ],
-          links: [{ label: "Security overview", href: "/security" }],
-        },
-        {
-          heading: "Policies",
-          links: [
-            { label: "Privacy Policy", href: "/privacy" },
-            { label: "Terms of Service", href: "/terms" },
-            { label: "Data Processing Addendum", href: "/dpa" },
-            { label: "Enterprise Privacy & RBAC", href: "/enterprise-privacy" },
-          ],
-        },
-      ]}
-    />
-  );
+  return <LegalDoc title="Trust" updated="January 1, 2027" sections={[
+    {
+      heading: "Your data",
+      paragraphs: ["You retain rights to your content. We do not sell personal data or use workspace data to train AI models. We use service providers to operate the platform and deliver requested AI features."],
+      links: [{ label: "Privacy Policy", href: "/privacy" }],
+    },
+    {
+      heading: "Resilience",
+      paragraphs: ["Our servers run on AWS. We maintain data backups and backup servers with different providers to support recovery from provider outages or security incidents."],
+      links: [{ label: "Security Overview", href: "/security" }],
+    },
+    {
+      heading: "Compliance plans",
+      paragraphs: ["KeilHQ currently has no SOC reports or formal compliance certifications. We are working on India’s DPDP requirements and planning for GDPR readiness and SOC 1 and SOC 2 Type 2 examinations. July 2027 is our target, subject to registration and assessment."],
+    },
+    {
+      heading: "Enterprise assurances",
+      paragraphs: ["We currently sign an RSA and NDA with enterprise clients. Contact us to discuss your requirements."],
+      links: [{ label: "Enterprise agreements", href: "/dpa" }, { label: "Contact us", href: "mailto:hello@keilhq.in" }],
+    },
+  ]} />;
 }

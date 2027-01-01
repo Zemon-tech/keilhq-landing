@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 
 const TESTIMONIALS = [
@@ -23,7 +21,24 @@ const TESTIMONIALS = [
   },
 ];
 
-export function LovedBy({ data }: { data?: any } = {}) {
+interface Testimonial {
+  quote: string;
+  authorName: string;
+  authorRole: string;
+  authorAvatar?: string;
+  isHighlighted?: boolean;
+}
+
+interface LovedByData {
+  title?: string;
+  stat1Label?: string;
+  stat1Value?: string;
+  stat2Label?: string;
+  stat2Value?: string;
+  testimonials?: Testimonial[];
+}
+
+export function LovedBy({ data }: { data?: LovedByData } = {}) {
   const title = data?.title || "Teams that run on connected work.";
   const stat1Label = data?.stat1Label || "";
   const stat1Value = data?.stat1Value || "";
@@ -77,7 +92,7 @@ export function LovedBy({ data }: { data?: any } = {}) {
 
           {/* ── Right: Side-by-side Testimonial Cards ── */}
           <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-            {testimonials.map((t: any, idx: number) => {
+            {testimonials.map((t, idx) => {
               if (t.isHighlighted) {
                 return (
                   <div key={idx} className="flex flex-col justify-between p-8 rounded-sm min-h-[300px] border border-[var(--color-marigold)]/40 bg-[var(--color-marigold)] text-[#171514]">

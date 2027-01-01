@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useLenis } from "lenis/react";
-import { WAITLIST_URL } from "@/_lib/site-content";
+import { APP_LOGIN_URL } from "@/_lib/site-content";
 import { trackStartFreeClick, trackCtaClick } from "@/_lib/analytics";
 
 interface FinalCtaProps {
@@ -40,7 +40,7 @@ export function FinalCta({
   finalCtaTitle = "AI Native Operating System for Work",
   finalCtaDescription,
   finalCtaButtonLabel = "Get started",
-  finalCtaButtonLink = WAITLIST_URL,
+  finalCtaButtonLink = APP_LOGIN_URL,
   finalCtaSecondaryButtonLabel = "Talk to sales",
   finalCtaSecondaryButtonLink = "mailto:hello@keilhq.in",
   finalCtaTrustText,

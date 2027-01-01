@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import type { SegmentedShowcaseData } from "./types";
 import { VisualPreview } from "./visual-preview";

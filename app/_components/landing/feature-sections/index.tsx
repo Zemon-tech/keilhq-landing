@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import type { RichFeatureSection } from "./types";
 import { FeatureSegmentedShowcase } from "./feature-segmented-showcase";

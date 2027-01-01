@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getManualFeature, getManualFeatures, FEATURE_FALLBACK_IMAGES as FALLBACK_IMAGES } from "@/_lib/features";
 import { FeatureLayout } from "@/_components/landing/feature-layout";
-import { WAITLIST_URL } from "@/_lib/site-content";
+import { APP_LOGIN_URL } from "@/_lib/site-content";
 
 /* ── Fallback hero titles ── */
 const FALLBACK_TITLES: Record<string, string> = {
@@ -182,7 +182,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         title={heroTitle}
         subHeroTitle={(feature as any).subHeroTitle || ""}
         subHeroDesc={(feature as any).subHeroDesc || ""}
-        subHeroLink={WAITLIST_URL}
+        subHeroLink={APP_LOGIN_URL}
         lightImage={lightSrc}
         darkImage={darkSrc}
         capabilitiesTitle={(feature as any).capabilitiesTitle || ""}

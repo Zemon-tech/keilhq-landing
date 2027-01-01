@@ -26,7 +26,7 @@ export function trackEvent(eventName: string, properties?: Record<string, any>) 
 }
 
 /**
- * Specifically track clicks on primary "Start Free" / Waitlist CTAs.
+ * Specifically track clicks on primary "Start Free" signup CTAs.
  * Used for conversion funnel analytics in PostHog.
  */
 export function trackStartFreeClick(props: CtaClickProperties) {

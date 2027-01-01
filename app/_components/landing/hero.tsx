@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { CustomerLogos } from "@/_components/landing/customer-logos";
 import { ProductShot } from "@/_components/landing/product-shot";

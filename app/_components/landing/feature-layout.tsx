@@ -1,11 +1,16 @@
-"use client";
-
 import React, { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Check } from "lucide-react";
+import { APP_LOGIN_URL } from "@/_lib/site-content";
 import { Hero } from "@/_components/landing/hero";
-import * as LucideIcons from "lucide-react";
+import { Bell, Brain, FileSearch, Mail, MessageSquare, Mic, Sparkles } from "lucide-react";
+
+const featureIcons = { Bell, Brain, FileSearch, Mail, MessageSquare, Mic, Sparkles };
+
+function getFeatureIcon(name?: string) {
+  return featureIcons[name as keyof typeof featureIcons] ?? Sparkles;
+}
 import { InteractiveViewShowcase } from "@/_components/landing/interactive-view-showcase";
 import {
   RichFeatureSectionRenderer,
@@ -357,7 +362,7 @@ export function FeatureLayout({
               {sec.gridItems && sec.gridItems.length > 0 && (
                 <div className={`grid grid-cols-1 sm:grid-cols-2 ${sec.gridItems.length <= 2 ? 'lg:grid-cols-2' : 'lg:grid-cols-4'} gap-x-8 gap-y-12 mt-4`}>
                   {sec.gridItems.map((item, idx) => {
-                    const IconComponent = (LucideIcons as any)[item.iconName || "Sparkles"] || LucideIcons.Sparkles;
+                    const IconComponent = getFeatureIcon(item.iconName);
                     return (
                       <div key={idx} className="pt-6 border-t border-border flex flex-col gap-3">
                         {item.index && (
@@ -394,7 +399,7 @@ export function FeatureLayout({
             {/* Capabilities Grid (4 clean top-border cards) */}
             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-12">
               {capabilitiesGrid.map((item, idx) => {
-                const IconComponent = (LucideIcons as any)[item.iconName] || LucideIcons.Sparkles;
+                const IconComponent = getFeatureIcon(item.iconName);
                 return (
                   <div key={idx} className="pt-6 border-t border-border flex flex-col gap-3">
                     <div className="flex items-center gap-2 text-foreground">
@@ -427,7 +432,7 @@ export function FeatureLayout({
             )}
             <div className="flex flex-col gap-2 pt-2">
               <Link
-                href={subHeroLink || "/waitlist"}
+                href={subHeroLink || APP_LOGIN_URL}
                 className="btn-pill-primary gap-1.5 w-fit max-w-full !whitespace-normal text-center"
               >
                 Start Free with {eyebrowText} &nbsp;→

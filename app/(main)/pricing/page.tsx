@@ -3,7 +3,7 @@ import { PricingClient } from "./pricing-client";
 
 const PAGE_TITLE = "Pricing - Simple Plans for Every Team";
 const PAGE_DESCRIPTION =
-  "KeilHQ is free to start. Simple, transparent pricing for teams of all sizes, currently onboarding pilot teams from the waitlist.";
+  "Explore Personal Pro, Teams Pro and Enterprise pricing, with a 7-day trial for eligible accounts.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -53,35 +53,9 @@ const softwarePricingSchema = {
   operatingSystem: "Web (Desktop-First)",
   description: PAGE_DESCRIPTION,
   offers: [
-    {
-      "@type": "Offer",
-      name: "Free Trial",
-      price: "0",
-      priceCurrency: "INR",
-      description: "1-month free trial with all features and AI assistant access. No credit card required.",
-    },
-    {
-      "@type": "Offer",
-      name: "Personal Plan",
-      price: "1800.00",
-      priceCurrency: "INR",
-      billingDuration: "P1M",
-      description: "For individuals & fast-moving professionals. First month at ₹500 intro pricing applicable after the 1-month free trial, then ₹1,800/mo regular pricing.",
-    },
-    {
-      "@type": "Offer",
-      name: "Teams Plan",
-      price: "5000.00",
-      priceCurrency: "INR",
-      billingDuration: "P1M",
-      description: "For scaling squads. Includes 5 seats. First month at ₹1,500 intro pricing applicable after the 1-month free trial, then ₹5,000/mo regular pricing. ₹1,000/extra seat/mo up to 20 seats.",
-    },
-    {
-      "@type": "Offer",
-      name: "Enterprise Plan",
-      priceCurrency: "INR",
-      description: "Custom volume pricing for teams with 20+ members, tailored SLAs, on-prem database options, and dedicated account support.",
-    },
+    { "@type": "Offer", name: "Personal Pro", price: "2000", priceCurrency: "INR", description: "Monthly, excluding tax. One seat." },
+    { "@type": "Offer", name: "Teams Pro", price: "10000", priceCurrency: "INR", description: "Monthly, excluding tax. Five seats." },
+    { "@type": "Offer", name: "Enterprise", description: "Custom pricing and allowances." },
   ],
 };
 

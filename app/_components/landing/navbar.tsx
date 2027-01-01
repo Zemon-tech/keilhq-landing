@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { WAITLIST_URL, APP_URL } from "@/_lib/site-content";
+import { APP_LOGIN_URL, APP_URL } from "@/_lib/site-content";
 import { trackStartFreeClick } from "@/_lib/analytics";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
@@ -25,7 +25,7 @@ const NAVIGATION = {
   ],
   cta: {
     label: "Start Free",
-    href: WAITLIST_URL,
+    href: APP_LOGIN_URL,
   },
 } as const;
 
@@ -267,7 +267,7 @@ export function Navbar() {
 
   const cta = isLoggedIn
     ? { label: "Open KeilHQ", href: APP_URL }
-    : navigation?.cta || { label: "Start free", href: WAITLIST_URL };
+    : navigation?.cta || { label: "Start free", href: APP_LOGIN_URL };
   const siteName = siteSettings?.siteName || "KeilHQ";
   const logo = siteSettings?.logo || "/keilhq.svg";
   const isMenuOpen = activeMenu !== null;

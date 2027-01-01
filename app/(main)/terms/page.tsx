@@ -1,123 +1,68 @@
-import { Metadata } from "next";
+import { LegalDoc, legalMetadata } from "@/_components/legal/legal-doc";
 
-export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms and conditions governing your use of the KeilHQ platform, workspaces, and services.",
-  alternates: {
-    canonical: "https://keilhq.in/terms",
-  },
-};
+export const metadata = legalMetadata("Terms of Service", "Terms for using the KeilHQ workspace.", "/terms");
 
 export default function TermsPage() {
   return (
-    <main className="flex-1 flex flex-col page-hero pb-20 sm:pb-28">
-      <section className="site-container-reading">
-        <div className="w-full">
-          {/* Header */}
-          <div className="mb-12 flex flex-col items-start gap-4">
-            <span className="type-eyebrow">
-              Legal
-            </span>
-            <h1 className="type-h1-sub">
-              Terms of Service
-            </h1>
-            <p className="text-[15px] text-muted-foreground leading-relaxed">
-              Last updated: October 24, 2026
-            </p>
-          </div>
-
-          {/* Terms Body */}
-          <div className="flex flex-col gap-10 text-[15px] leading-relaxed text-justify hyphens-auto text-muted-foreground border-t border-border pt-10">
-            <section className="flex flex-col gap-3">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                1. Acceptance of Terms
-              </h2>
-              <p>
-                By creating an account, accessing, or using KeilHQ (&quot;Services&quot;), provided by KeilHQ Inc. (&quot;KeilHQ&quot;, &quot;we&quot;, or &quot;us&quot;), you agree to be bound by these Terms of Service (&quot;Terms&quot;). If you are agreeing to these Terms on behalf of a company or other legal entity, you represent that you have the authority to bind such entity to these Terms.
-              </p>
-            </section>
-
-            <section className="flex flex-col gap-3">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                2. User Accounts & Workspace Responsibilities
-              </h2>
-              <p>
-                You are responsible for maintaining the confidentiality of your account credentials and for all activities that occur under your workspace. You agree to:
-              </p>
-              <ul className="list-disc pl-5 flex flex-col gap-2">
-                <li>Provide accurate, current, and complete registration information.</li>
-                <li>Promptly update your profile to maintain accuracy.</li>
-                <li>Notify KeilHQ immediately of any unauthorized access or breach of security.</li>
-                <li>Ensure compliance with all applicable laws and regulations when uploading content.</li>
-              </ul>
-            </section>
-
-            <section className="flex flex-col gap-3">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                3. Content Ownership & Intellectual Property
-              </h2>
-              <p>
-                <strong className="text-foreground">Your Content:</strong> You retain all ownership rights in the text, files, documents, code, images, and other materials you store or transmit through KeilHQ. You grant KeilHQ a non-exclusive, worldwide, royalty-free license to host, display, and process your content solely to provide the Services to you.
-              </p>
-              <p>
-                <strong className="text-foreground">KeilHQ Property:</strong> All intellectual property rights in the KeilHQ platform, including trademarks, design systems, software, code, and documentation, remain the exclusive property of KeilHQ Inc.
-              </p>
-            </section>
-
-            <section className="flex flex-col gap-3">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                4. Subscription, Billing & Cancellation
-              </h2>
-              <p>
-                Certain features of KeilHQ require a paid subscription. Billing terms are as follows:
-              </p>
-              <ul className="list-disc pl-5 flex flex-col gap-2">
-                <li>Subscriptions are billed in advance on a recurring monthly or annual basis.</li>
-                <li>Fees are non-refundable except as explicitly required by law or specified in a written SLA.</li>
-                <li>You may cancel your subscription at any time via workspace settings; access will continue through the end of your prepaid billing period.</li>
-              </ul>
-            </section>
-
-            <section className="flex flex-col gap-3">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                5. Prohibited Conduct
-              </h2>
-              <p>
-                You agree not to misuse the Services. Prohibited actions include:
-              </p>
-              <ul className="list-disc pl-5 flex flex-col gap-2">
-                <li>Attempting to probe, scan, or test the vulnerability of any KeilHQ system or network.</li>
-                <li>Reverse engineering, decompiling, or attempting to extract source code from the platform.</li>
-                <li>Using the platform to send unsolicited commercial messages (spam) or malware.</li>
-                <li>Interfering with or disrupting the access of any user, host, or network.</li>
-              </ul>
-            </section>
-
-            <section className="flex flex-col gap-3">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                6. Service Level & Limitation of Liability
-              </h2>
-              <p>
-                The Services are provided &quot;as is&quot; and &quot;as available&quot; without warranties of any kind, whether express or implied. To the maximum extent permitted by law, KeilHQ Inc. shall not be liable for any indirect, incidental, special, consequential, or punitive damages, or any loss of profits or revenue.
-              </p>
-            </section>
-
-            <section className="flex flex-col gap-3 border-t border-border pt-8 mt-4 font-sans">
-              <h2 className="text-[18px] font-semibold text-foreground tracking-tight font-display">
-                7. Contact & Support
-              </h2>
-              <p>
-                For questions regarding these Terms or legal notices, please reach out to:
-              </p>
-              <p className="text-[13px] text-foreground">
-                KeilHQ Inc.<br />
-                Attn: Legal Department<br />
-                Email: hello@keilhq.in
-              </p>
-            </section>
-          </div>
-        </div>
-      </section>
-    </main>
+    <LegalDoc title="Terms of Service" updated="January 1, 2027" sections={[
+      {
+        heading: "Agreement",
+        paragraphs: [
+          "These terms govern access to KeilHQ. By creating an account or using the service, you agree to these terms. If you act for an organisation, you must have authority to bind it.",
+          "KeilHQ currently operates as an unregistered business. Contact hello@keilhq.in with questions about these terms.",
+        ],
+      },
+      {
+        heading: "Accounts and workspaces",
+        paragraphs: [
+          "Provide accurate account information, protect your credentials and notify us of suspected unauthorized access. Workspace administrators may manage membership and access to workspace content.",
+          "You are responsible for having the rights and permissions needed to submit content and connect third-party accounts.",
+        ],
+      },
+      {
+        heading: "Content and intellectual property",
+        paragraphs: [
+          "You retain rights to your content. You authorize us to host, process and display it as needed to provide the service, including through relevant service providers.",
+          "KeilHQ and its licensors retain rights to the platform, software and branding. These terms grant you a limited right to use the service while your access is valid.",
+        ],
+      },
+      {
+        heading: "Acceptable use",
+        paragraphs: [
+          "Do not use KeilHQ unlawfully, infringe others’ rights, distribute malware or spam, attempt unauthorized access, or disrupt the service. Do not reverse engineer the service except where applicable law permits it.",
+          "We may restrict access when reasonably necessary to protect users or the service or to comply with law.",
+        ],
+      },
+      {
+        heading: "Subscriptions and payments",
+        paragraphs: [
+          "Paid plans are subject to the prices, billing periods and renewal terms shown at checkout. Dodo Payments handles payments and billing as merchant of record where applicable.",
+          "You can request cancellation or a refund through the Dodo customer portal or by contacting hello@keilhq.in. Refunds are subject to applicable law and the terms presented at purchase. Cancelling renewal does not by itself guarantee a refund.",
+        ],
+        links: [{ label: "Dodo buyer support", href: "https://dodopayments.com/support" }],
+      },
+      {
+        heading: "AI features",
+        paragraphs: [
+          "AI output may be inaccurate or incomplete. Review it before relying on it or taking consequential action. AI and voice features may send relevant inputs to the providers listed in our Privacy Policy.",
+        ],
+        links: [{ label: "Privacy Policy", href: "/privacy" }],
+      },
+      {
+        heading: "Enterprise agreements",
+        paragraphs: ["Enterprise customers may enter into a separate RSA and NDA with us. Signed agreements govern the matters they cover and take precedence over conflicting terms for those matters."],
+      },
+      {
+        heading: "Availability and liability",
+        paragraphs: [
+          "The service is provided as available. We do not promise uninterrupted or error-free operation. To the extent permitted by law, we disclaim implied warranties and liability for indirect or consequential losses. Nothing here excludes rights or liability that cannot legally be excluded.",
+        ],
+      },
+      {
+        heading: "Changes and contact",
+        paragraphs: ["We may revise these terms and update the date above. For questions or notices, email hello@keilhq.in."],
+        links: [{ label: "Contact KeilHQ", href: "mailto:hello@keilhq.in" }],
+      },
+    ]} />
   );
 }

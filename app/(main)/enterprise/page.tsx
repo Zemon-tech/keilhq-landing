@@ -56,6 +56,22 @@ const PILLARS = [
   },
 ] as const;
 
+// Company descriptions from the companies' public materials.
+const CUSTOMER_DESCRIPTIONS: Record<string, string> = {
+  "guardex-ai-unified-operations":
+    "AI-powered CCTV analytics",
+  "unmaster-creative-pipeline":
+    "AI exam preparation",
+  "visomni-ai-intelligence-workflows":
+    "Industrial vision AI",
+  "milopure-ai-finance-ops":
+    "Fuel quality verification",
+  "nuzio-ai-knowledge-hub":
+    "Personalized audio news",
+  "qeno-ai-calm-collaboration":
+    "AI-generated video ads",
+};
+
 export default function EnterprisePage() {
 
   return (
@@ -152,7 +168,7 @@ export default function EnterprisePage() {
                 )}
               </div>
               <span className="text-[14px] font-medium leading-snug text-foreground line-clamp-3">
-                {s.title}
+                {CUSTOMER_DESCRIPTIONS[s.slug] ?? s.title}
               </span>
             </div>
           ))}

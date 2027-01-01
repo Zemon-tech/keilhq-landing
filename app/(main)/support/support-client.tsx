@@ -26,7 +26,7 @@ import {
   Zap,
 } from "lucide-react";
 import { FAQ_SECTION } from "@/_lib/site-content";
-import { WAITLIST_URL } from "@/_lib/site-content";
+import { APP_LOGIN_URL } from "@/_lib/site-content";
 import { trackStartFreeClick, trackCtaClick } from "@/_lib/analytics";
 
 const SUPPORT_EMAIL = "hello@keilhq.in";
@@ -82,8 +82,8 @@ const resources = [
   },
   {
     title: "Start free",
-    desc: "Join the waitlist for pilot access",
-    href: WAITLIST_URL,
+    desc: "Create your KeilHQ account",
+    href: APP_LOGIN_URL,
     external: true,
     icon: Zap,
   },
@@ -283,7 +283,7 @@ export function SupportClient() {
               href={r.href}
               onClick={() => {
                 const props = { location: "support_resources", label: r.title, href: r.href };
-                if (r.href === WAITLIST_URL) trackStartFreeClick(props);
+                if (r.href === APP_LOGIN_URL) trackStartFreeClick(props);
                 else trackCtaClick(props);
               }}
               {...(r.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
@@ -428,11 +428,11 @@ export function SupportClient() {
               <ExternalLink className="size-3.5 opacity-60" />
             </a>
             <a
-              href={WAITLIST_URL}
+              href={APP_LOGIN_URL}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
-                trackStartFreeClick({ location: "support_cta", label: "Get started", href: WAITLIST_URL })
+                trackStartFreeClick({ location: "support_cta", label: "Get started", href: APP_LOGIN_URL })
               }
               className="px-5 py-2.5 rounded-full bg-secondary hover:bg-secondary/80 text-foreground border border-border/60 text-xs font-semibold transition-transform duration-150 active:scale-[0.97]"
             >
