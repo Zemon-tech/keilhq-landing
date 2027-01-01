@@ -43,7 +43,7 @@ export function ConnectSources() {
       </span>
       <span className={`mt-2.5 ${label}`}>KeilHQ</span>
 
-      <Link text="MCP" />
+      <Link text="Agent" />
 
       {/* Branch out to the three coding agents */}
       <div className="relative w-full">

@@ -76,8 +76,8 @@
         {
           "id": "mcp-ready",
           "tone": "sand",
-          "title": "Connected via MCP",
-          "description": "Extend intelligence to external tools and AI IDEs using the KeilHQ MCP server and org connectors.",
+          "title": "Connected to your tools",
+          "description": "Extend intelligence to external tools and AI coding tools through org connectors.",
           "visualKey": "trust-control"
         }
       ]
@@ -112,7 +112,7 @@
   "checklistItems": [
     "Customer workspace data is never used to train foundation models",
     "Every external write requires explicit user confirmation",
-    "Full audit trail for agent actions and MCP tool calls",
+    "Full audit trail for agent actions and tool calls",
     "Scoped strictly to each member's workspace permissions"
   ]
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { Hero } from "@/_components/landing/hero";
 import { BrandColorPalette } from "@/_components/brand/brand-color-palette";
 import { BrandTypographySpecimen } from "@/_components/brand/brand-typography-specimen";
 import { BrandAssetDownload } from "@/_components/brand/brand-asset-download";
@@ -70,28 +71,20 @@ export default function BrandPage() {
   ];
 
   return (
-    <main className="min-h-screen bg-background text-foreground page-hero pb-32 selection:bg-[#2B6F6A]/20">
-      <div className="site-container space-y-28 sm:space-y-36">
-        
-        {/* 1. Hero Image */}
-        <section className="w-full">
-          <div className="w-full relative surface-frame">
-            <Image
-              src={heroImage}
-              alt="KeilHQ Brand Identity Hero"
-              width={1600}
-              height={1000}
-              className="w-full h-auto object-cover object-top"
-              priority
-            />
-          </div>
-        </section>
+    <main className="min-h-screen bg-background text-foreground pb-32 selection:bg-[#2B6F6A]/20">
+      <Hero
+        heroTitle={heroTitle}
+        heroSubtitle=""
+        heroLightImage={heroImage}
+        heroDarkImage={heroImage}
+        heroAlt="KeilHQ Brand Identity Hero"
+        crop="none"
+      />
 
+      <div className="site-container space-y-28 sm:space-y-36 pt-16">
+        
         {/* 2. What is KeilHQ Section */}
         <section className="space-y-8 max-w-[760px] mx-auto">
-          <h1 className="type-h1-sub text-center">
-            {heroTitle}
-          </h1>
 
           <div className="space-y-6 text-base sm:text-lg text-muted-foreground font-sans leading-relaxed text-left">
             {heroIntro.map((p: string, idx: number) => (

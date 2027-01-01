@@ -6,7 +6,7 @@ export function OrgBentoTokensVisual() {
         <span className="text-[10px] text-copper">Active</span>
       </div>
       <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px] text-foreground/90">
-        keil_mcp_••••8f2a · Revoke anytime
+        keil_••••8f2a · Revoke anytime
       </div>
     </div>
   );

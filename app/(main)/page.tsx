@@ -91,6 +91,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
       />
       <Hero
+        trustedBy
         heroTitle={homepageData?.heroTitle || undefined}
         heroSubtitle={homepageData?.heroSubtitle || undefined}
         announcementEnabled={homepageData?.announcementEnabled || undefined}

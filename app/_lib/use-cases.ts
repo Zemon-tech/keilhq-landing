@@ -188,7 +188,7 @@ export const USE_CASES: UseCaseData[] = [
         { id: "pm-sc-1", title: "Tasks as simple or detailed as you need", description: "Start with a title and description. Add due dates, files, assignees, repeats, and categories when the work calls for it.", visualKey: "task-create" },
         { id: "pm-sc-2", title: "Events with your team and guests", description: "Schedule a meeting, add your team, attach a Google Meet link, and invite external guests from the same project.", visualKey: "event-create" },
         { id: "pm-sc-3", title: "Let others book your time", description: "Share open calendar slots so clients or teammates pick a time directly from your availability.", visualKey: "booking-page" },
-        { id: "pm-sc-4", title: "Your work logs itself", description: "Connect KeilHQ MCP to your AI IDE and keep coding. Tasks are created, activity is logged, and status updates as you ship.", visualKey: "mcp-activity" },
+        { id: "pm-sc-4", title: "Your work logs itself", description: "Connect your coding agent to KeilHQ and keep coding. Tasks are created, activity is logged, and status updates as you ship.", visualKey: "mcp-activity" },
         { id: "pm-sc-5", title: "Synced with Google Calendar", description: "Tasks and events added in KeilHQ appear in Google Calendar, and changes in Google Calendar sync back automatically.", visualKey: "calendar-sync" },
         { id: "pm-sc-6", title: "GitHub inside the project feed", description: "Connect a repository to see pull requests, issues, and commits directly inside the project feed.", visualKey: "github-feed" },
       ],
@@ -574,7 +574,7 @@ export const USE_CASES: UseCaseData[] = [
       ],
     },
     howItWorks: steps("ea-step", [
-      ["Connect", "Connect GitHub and your coding agent", "Connect a GitHub repository to your project. Then connect your coding agent to KeilHQ through MCP."],
+      ["Connect", "Connect GitHub and your coding agent", "Connect a GitHub repository to your project. Then connect your coding agent to KeilHQ."],
       ["Start", "Tell your coding agent what you’re working on", "At the start of the chat, describe the work and ask the agent to create a task in KeilHQ."],
       ["Follow", "See progress as the work happens", "The agent updates the task description and logs activity as the chat progresses. GitHub syncs comments, contributors, and status changes to linked tasks."],
       ["Merge", "See when a pull request ships", "Merge the pull request in GitHub. KeilHQ marks its linked task done so the team can see the result from the project."],

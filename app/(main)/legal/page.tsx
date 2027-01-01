@@ -85,31 +85,31 @@ const LEGAL_DOCUMENTS = [
   },
   {
     title: "RSA & Data Processing Addendum",
-    subtitle: "Regional service agreements, GDPR/DPDP terms, and subprocessor commitments.",
+    subtitle: "How to request a regional service agreement or data processing addendum.",
     bgImage: "/backgrounds/04-deep-ocean.png",
     icon: FileCheck2,
-    href: "mailto:legal@keilhq.in?subject=RSA%20%26%20DPA%20Request",
+    href: "/dpa",
   },
   {
     title: "Security & Audit Overview",
-    subtitle: "Encryption standards, third-party audit scope, and incident response protocols.",
+    subtitle: "Encryption standards, access controls, and how to report a vulnerability.",
     bgImage: "/backgrounds/03-violet-nebula.png",
     icon: ShieldCheck,
-    href: "mailto:security@keilhq.in?subject=Security%20Audit%20Report%20Request",
+    href: "/security",
   },
   {
     title: "Enterprise Privacy & RBAC",
-    subtitle: "Organisation isolation, data residency, and admin connector policies.",
+    subtitle: "Organisation isolation, team roles, and admin connector controls.",
     bgImage: "/backgrounds/13-amber-coral-violet.png",
     icon: SlidersHorizontal,
-    href: "/features/workspace",
+    href: "/enterprise-privacy",
   },
   {
-    title: "Acceptable Use & AI Governance",
-    subtitle: "Human-in-the-loop guarantees and boundaries for AI agents and MCP connectors.",
+    title: "Trust",
+    subtitle: "How we protect your data and keep AI actions under your control.",
     bgImage: "/backgrounds/12-amber-rose-classic.png",
     icon: FileText,
-    href: "/use-cases/intelligence",
+    href: "/trust",
   },
 ] as const;
 
@@ -198,7 +198,6 @@ export default function LegalPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {LEGAL_DOCUMENTS.map((doc) => {
             const Icon = doc.icon;
-            const isMail = doc.href.startsWith("mailto:");
             const cardInner = (
               <>
                 <div
@@ -225,20 +224,8 @@ export default function LegalPage() {
               </>
             );
 
-            return isMail ? (
-              <a
-                key={doc.title}
-                href={doc.href}
-                className="group flex flex-col"
-              >
-                {cardInner}
-              </a>
-            ) : (
-              <Link
-                key={doc.title}
-                href={doc.href}
-                className="group flex flex-col"
-              >
+            return (
+              <Link key={doc.title} href={doc.href} className="group flex flex-col">
                 {cardInner}
               </Link>
             );

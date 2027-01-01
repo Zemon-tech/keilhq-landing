@@ -38,7 +38,7 @@ export function FeedSources() {
         </span>
       ),
       text: <><b className="font-semibold">Shivang</b> logged work from the IDE</>,
-      source: "KeilHQ MCP",
+      source: "Coding agent",
       time: "1h",
     },
     {

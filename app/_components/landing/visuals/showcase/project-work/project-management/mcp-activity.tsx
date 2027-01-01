@@ -6,7 +6,7 @@ import { Face } from "@/_components/landing/visuals/showcase/_shared/face";
 import { SC_CARD } from "@/_components/landing/visuals/showcase/_shared/sc-card";
 import type { Member } from "@/_components/landing/visuals/showcase/_shared/team";
 
-/* 4. Activity that logs itself from the IDE through the KeilHQ MCP */
+/* 4. Activity that logs itself from the IDE through a coding agent */
 export function McpActivity() {
   const entries: {
     who: Member;
@@ -17,7 +17,7 @@ export function McpActivity() {
     {
       who: "Shivang",
       time: "2m ago",
-      lines: ["Added token auth to the MCP", "Left: OAuth login"],
+      lines: ["Added token auth to the API", "Left: OAuth login"],
       task: { title: "Add OAuth login", pill: "In Progress", tone: "progress" },
     },
     {
@@ -34,7 +34,7 @@ export function McpActivity() {
         <span className="font-display text-[14px] font-semibold text-foreground">Activity</span>
         <span className="inline-flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
           <span className="size-1.5 rounded-full bg-copper" />
-          KeilHQ MCP connected
+          Coding agent connected
         </span>
       </div>
       <div className="divide-y divide-border">

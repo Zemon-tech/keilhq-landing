@@ -26,12 +26,12 @@ export function AgentTerminal() {
           <span>{prompt}</span>
         </div>
 
-        {/* The agent calls the KeilHQ MCP */}
+        {/* The agent calls KeilHQ */}
         <div className="mt-4 flex gap-2.5">
           <span className="text-emerald-400">&#9679;</span>
           <span>
             <span className="font-semibold">keilhq</span>
-            <span className="text-white/55"> &middot; create_task (MCP)</span>
+            <span className="text-white/55"> &middot; create_task</span>
           </span>
         </div>
         <div className="flex gap-2.5 pl-1 text-white/60">

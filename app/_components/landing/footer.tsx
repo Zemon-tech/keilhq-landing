@@ -29,7 +29,6 @@ const FOOTER_COLUMNS = [
     title: "Product",
     links: [
       { label: "Pricing", href: "/pricing" },
-      { label: "Enterprise", href: "/enterprise" },
       { label: "Now", href: "/now" },
       { label: "Changelog", href: "/now?tab=changelog" },
       { label: "Press", href: "/now?tab=press" },
@@ -39,6 +38,7 @@ const FOOTER_COLUMNS = [
     title: "Resources",
     links: [
       { label: "Use Cases", href: "/use-cases" },
+      { label: "Enterprise", href: "/enterprise" },
       { label: "Manifesto", href: "/manifesto" },
       { label: "Brand", href: "/brand" },
     ],
@@ -47,6 +47,7 @@ const FOOTER_COLUMNS = [
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
+      { label: "Support", href: "mailto:hello@keilhq.in?subject=Support%20request" },
       { label: "Legal", href: "/legal" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },

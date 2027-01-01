@@ -24,8 +24,8 @@ export const ORG_SESSIONS_SECURITY: PmStageCardProps = {
 
 export const ORG_CONNECTORS_TOKENS: PmStageCardProps = {
   heading: "Connectors, Custom AI & Agent API Tokens",
-  meta: "Control connected apps, Gamma MCP, custom AI agents, and personal coding tokens",
-  badge: "API & MCP",
+  meta: "Control connected apps, Gamma, custom AI agents, and personal coding tokens",
+  badge: "API",
   rows: [
     { left: "Google, Microsoft, Notion & GitHub", middle: "Per-user connected accounts", right: "Active" },
     { left: "AI Connectors (Gamma & upcoming)", middle: "Admin policy + user approval", right: "Enabled" },

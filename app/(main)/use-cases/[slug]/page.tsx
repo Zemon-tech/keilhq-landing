@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { getUseCaseTheme, USE_CASES, getUseCaseBySlug } from "@/_lib/use-cases";
-import { WAITLIST_URL } from "@/_lib/site-content";
+import { Hero } from "@/_components/landing/hero";
 import { FeatureBentoShowcase } from "@/_components/landing/feature-sections/feature-bento-showcase";
 import { FeatureSegmentedShowcase } from "@/_components/landing/feature-sections/feature-segmented-showcase";
 import { FeatureVisualGrid } from "@/_components/landing/feature-sections/feature-visual-grid";
@@ -67,60 +67,41 @@ export default async function UseCaseDetailPage({
 
   return (
     <main className="flex-1 flex flex-col">
-      {/* Hero Section */}
-      <section className="site-container page-hero text-left">
-        <Link
-          href="/use-cases"
-          className="inline-block type-eyebrow hover:text-foreground transition-colors mb-4"
-        >
-          Use cases / {useCase.shortTitle}
-        </Link>
+      {/* Hero, same as the homepage */}
+      <Hero
+        eyebrow={
+          <Link href="/use-cases" className="hover:text-foreground transition-colors">
+            Use cases / {useCase.shortTitle}
+          </Link>
+        }
+        heroTitle={useCase.headline}
+        heroSubtitle={useCase.subtitle}
+        heroLightImage={useCase.heroMockup.light}
+        heroDarkImage={useCase.heroMockup.dark}
+        heroAlt={useCase.heroMockup.alt}
+        crop={useCase.heroMockup.light.startsWith("/use-cases-mockups/") ? "screen" : "window"}
+      >
+        {hasHeroVisual(useCase.heroVisual) ? (
+          <UseCaseHeroFrame mockup={useCase.heroMockup} background={theme.hero} priority hero>
+            <UseCaseHeroVisual visualKey={useCase.heroVisual} />
+          </UseCaseHeroFrame>
+        ) : undefined}
+      </Hero>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-end mb-10 sm:mb-12">
-          <div className="lg:col-span-7">
-            <h1 className="type-h1">
-              {useCase.headline}
-            </h1>
-          </div>
-
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            <p className="type-lead">
-              {useCase.subtitle}
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              <a
-                href={WAITLIST_URL}
-                className="btn-pill-primary"
-              >
-                Start free
-              </a>
-              <Link
-                href={useCase.feature.href}
-                className="btn-pill-secondary gap-1.5"
-              >
-                <span>{useCase.feature.label}</span>
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Hero Mockup Frame */}
-        <UseCaseHeroFrame
-          mockup={useCase.heroMockup}
-          background={theme.hero}
-          priority
-        >
-          {hasHeroVisual(useCase.heroVisual) && <UseCaseHeroVisual visualKey={useCase.heroVisual} />}
-        </UseCaseHeroFrame>
-
-        <p className="mt-6 text-[14px] sm:text-[15px] text-muted-foreground">
+      <section className="site-container pt-6 flex flex-col items-center gap-3 text-center">
+        <p className="text-[14px] sm:text-[15px] text-muted-foreground max-w-[65ch]">
           <span className="font-medium text-foreground">Best for: </span>
           {useCase.audience}
         </p>
+        <Link
+          href={useCase.feature.href}
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground hover:text-foreground transition-colors"
+        >
+          <span>{useCase.feature.label}</span>
+          <ArrowRight className="size-3.5" />
+        </Link>
       </section>
 
- 
       {useCase.highlights && <FeatureShowcaseGrid data={{ ...useCase.highlights, gradient: theme.fluted }} />}
 
       {/* 1. How it works, one step at a time (right below the highlights when a page has them) */}

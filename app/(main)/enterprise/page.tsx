@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CASE_STUDIES } from "@/_lib/case-studies";
-import { CustomerLogos } from "@/_components/landing/customer-logos";
+import { Hero } from "@/_components/landing/hero";
 import { FinalCta } from "@/_components/landing/final-cta";
 import { AppWindowShot } from "./app-window-shot";
 
@@ -60,32 +60,15 @@ export default function EnterprisePage() {
 
   return (
     <main className="flex-1 flex flex-col bg-background text-foreground">
-      {/* 1. Hero */}
-      <section className="text-center page-hero pb-24">
-        <div className={WRAP}>
-          <h1 className="type-h1 mx-auto max-w-[20ch]">
-            One AI workspace for the most ambitious enterprises
-          </h1>
-          <p className="mt-6 type-lead max-w-[56ch] mx-auto">
-            KeilHQ gives organizations the connected context, governance, and
-            multi-agent AI to tackle work that once felt out of reach.
-          </p>
-
-          <CustomerLogos className="mt-16" />
-
-          <div className="mt-16 rounded-[4px] border border-border bg-card overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)]">
-            <AppWindowShot
-              light="/mockups/home-hero-light.png"
-              dark="/mockups/home-hero-dark.png"
-              alt="KeilHQ workspace in use"
-              priority
-            />
-          </div>
-        </div>
-      </section>
+      {/* 1. Hero, same as the homepage */}
+      <Hero
+        heroTitle="One AI workspace for the most ambitious enterprises"
+        heroSubtitle="KeilHQ gives organizations the connected context, governance, and multi-agent AI to tackle work that once felt out of reach."
+        heroAlt="KeilHQ workspace in use"
+      />
 
       {/* 2. Built for business */}
-      <section className={`${WRAP} pb-24 text-center`}>
+      <section className={`${WRAP} pt-16 sm:pt-20 pb-24 text-center`}>
         <h2 className={H2}>Built for business. Backed by intelligence.</h2>
         <p className={LEAD}>
           KeilHQ combines projects, knowledge, CRM, and enterprise permissions
@@ -125,7 +108,7 @@ export default function EnterprisePage() {
       <section className={`${WRAP} pb-24 text-center`}>
         <h2 className={H2}>AI for every team</h2>
         <p className={LEAD}>
-          Connect Google, Microsoft, Notion, and GitHub via MCP so employees work
+          Connect Google, Microsoft, Notion, and GitHub so employees work
           across systems, data, and approvals without switching tools.
         </p>
         <div
@@ -183,7 +166,7 @@ export default function EnterprisePage() {
             <h2 className={H2}>Deployment: Make AI part of everyday work</h2>
             <p className="text-[15px] sm:text-[17px] leading-[1.5] text-muted-foreground max-w-[44ch] text-pretty">
               We work alongside your team to configure role permissions, connect
-              MCP data sources, and roll out governed workflows with confidence.
+              data sources, and roll out governed workflows with confidence.
             </p>
             <div className="pt-1">
               <Link href="/legal" className={PILL}>

@@ -54,6 +54,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: "/legal",      priority: 0.5, freq: "monthly" },
     { route: "/privacy",    priority: 0.4, freq: "yearly" },
     { route: "/terms",      priority: 0.4, freq: "yearly" },
+    ...["/trust", "/security", "/dpa", "/enterprise-privacy"].map((route) => ({
+      route,
+      priority: 0.4,
+      freq: "yearly" as const,
+    })),
   ];
 
   const staticEntries: MetadataRoute.Sitemap = staticRoutes.map(({ route, priority, freq, images }) => ({

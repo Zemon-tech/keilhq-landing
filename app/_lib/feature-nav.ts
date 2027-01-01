@@ -18,7 +18,7 @@ export const featureNavColumns: FeatureCategoryColumn[] = [
   {
     id: "core-intelligence",
     title: "Core & Intelligence",
-    subtitle: "Daily command, Mastra AI & MCP",
+    subtitle: "Daily command and Mastra AI",
     iconName: "Brain",
     items: [
       {

@@ -337,7 +337,7 @@ export const USE_CASE_VISUAL_DATA: Record<string, VisualSpec> = {
   "ea-out-2": { t: "list", title: "Pull request activity", icon: "git", rows: [["Maya", "Contributor", "mute"], ["Reviewed the change", "Comment", "info"]] },
   "ea-out-3": { t: "list", title: "Linked task", icon: "git", rows: [["Pull request #318", "Merged", "ok"], ["Project task", "Done", "ok"]] },
   "ea-out-4": { t: "list", title: "Project updates", icon: "folder", rows: [["Task description updated", "via agent", "info"], ["Pull request merged", "GitHub", "ok"]] },
-  "ea-know-1": limit("file", "Motion pages and CRM", "Not exposed", "MCP covers tasks only"),
+  "ea-know-1": limit("file", "Motion pages and CRM", "Not exposed", "Agents see tasks only"),
   "ea-know-2": limit("lock", "Personal organisation", "Hides the Activity tab", "Use a company organisation"),
   "ea-know-3": limit("plug", "Other agents", "Templates for two", "Kiro and Antigravity"),
 
