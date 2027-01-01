@@ -165,13 +165,13 @@ export function IntegrationCloud() {
                       return (
                         <div
                           key={logo.name}
-                          className="absolute left-1/2 top-1/2 -ml-6 -mt-6 sm:-ml-7 sm:-mt-7 size-12 sm:size-14"
+                          className="absolute left-1/2 top-1/2 -ml-[22px] -mt-[22px] sm:-ml-6 sm:-mt-6 size-11 sm:size-12"
                           style={{
                             transform: `rotate(${angle}deg) translateY(-${ring.radius}px) rotate(-${angle}deg)`,
                           }}
                         >
                           <div
-                            className={`size-full rounded-sm bg-background border border-border flex items-center justify-center p-2 sm:p-2.5 ${tileAnimationClass}`}
+                            className={`size-full flex items-center justify-center ${tileAnimationClass}`}
                             style={{
                               animationDuration: ring.duration,
                               animationPlayState: shouldAnimate ? "running" : "paused",
@@ -183,7 +183,7 @@ export function IntegrationCloud() {
                               alt={logo.name}
                               loading="lazy"
                               decoding="async"
-                              className="size-full object-contain rounded-sm"
+                              className="size-full object-contain"
                             />
                           </div>
                         </div>

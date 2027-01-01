@@ -4,7 +4,6 @@ import { Hero } from "@/_components/landing/hero";
 import { IntegrationCloud } from "@/_components/landing/integration-cloud";
 import { ConnectedWorkSection } from "@/_components/landing/connected-work";
 import { Features, StickyScrollSection } from "@/_components/landing/features";
-import { LovedBy } from "@/_components/landing/loved-by";
 import { FinalCta } from "@/_components/landing/final-cta";
 import { HOMEPAGE } from "@/_lib/site-content";
 
@@ -147,7 +146,6 @@ export default function Home() {
       <ConnectedWorkSection />
       <Features data={featuresData} />
       <IntegrationCloud />
-      <LovedBy />
       <FinalCta
         finalCtaTitle={homepageData?.finalCtaTitle || undefined}
         finalCtaDescription={homepageData?.finalCtaDescription || undefined}
