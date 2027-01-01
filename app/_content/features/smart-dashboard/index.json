@@ -58,9 +58,7 @@
           "tone": "slate",
           "title": "Reads your live workspace",
           "description": "KeilHQ's AI pulls answers directly from your tasks, docs, CRM records, meeting notes, and financial Books.",
-          "visualKey": "trust-grounded",
-          "linkLabel": "See integrations",
-          "linkHref": "/features/integrations"
+          "visualKey": "trust-grounded"
         },
         {
           "id": "respects-permissions",

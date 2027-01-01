@@ -14,8 +14,6 @@
       "variant": "tabbed-stage",
       "title": "Everything in Settings, built for clarity.",
       "description": "Inside Settings, you manage your team, their roles and access, your connected apps, active login sessions, billing, and how your workspace looks and notifies you.",
-      "linkLabel": "See Integrations & MCP",
-      "linkHref": "/features/integrations",
       "tabs": [
         {
           "id": "roles",
@@ -110,9 +108,7 @@
           "tone": "sand",
           "title": "No shared logins or mystery access",
           "description": "Every person has their own account, their own app connections, and their own role, and you can revoke access or end active sessions instantly.",
-          "visualKey": "org-trust-logins",
-          "linkLabel": "Integrations & MCP",
-          "linkHref": "/features/integrations"
+          "visualKey": "org-trust-logins"
         },
         {
           "id": "data-stays-yours",

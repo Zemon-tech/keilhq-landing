@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "@/_components/ui/avatar";
 import { BrandLogo, type BrandKey } from "@/_components/brand-logo";
+import { ConnectedWorkMobile } from "@/_components/landing/connected-work-mobile";
 import { cn } from "@/_lib/utils";
 
 /* ─────────────────────────────────────────────────────────────────────────
@@ -24,7 +25,8 @@ import { cn } from "@/_lib/utils";
    Six primary objects joined by one continuous relationship thread. The cards
    are HTML (accessible, interactive); the thread is an SVG layer behind them,
    drawn from the measured card positions so the same code handles the
-   desktop row, the two-row tablet layout and the mobile vertical stack.
+   desktop row and the two-row tablet layout. Phones get their own compact
+   layout in connected-work-mobile.tsx.
    All names and figures are illustrative sample data.
    ───────────────────────────────────────────────────────────────────────── */
 
@@ -38,7 +40,7 @@ const FOREST    = "#1D3429"; // growth · project
 const SANDSTONE = "#A98563"; // enterprise · task · customer
 const CLAY      = "#744739"; // humanity · person
 
-type Mode = "mobile" | "tablet" | "desktop";
+type Mode = "tablet" | "desktop";
 
 interface Segment {
   d: string;
@@ -54,8 +56,6 @@ interface Geometry {
   mode: Mode;
   wide: boolean;
   segments: Segment[];
-  ticks: string[];
-  anchors: { x: number; y: number }[];
 }
 
 /* Placeholder portrait photos, same set as company-context for consistency */
@@ -361,7 +361,7 @@ function buildGeometry(canvas: HTMLElement, cards: (HTMLElement | null)[]): Geom
 
   const c = canvas.getBoundingClientRect();
   const vw = window.innerWidth;
-  const mode: Mode = vw < 768 ? "mobile" : vw < 1280 ? "tablet" : "desktop";
+  const mode: Mode = vw < 1280 ? "tablet" : "desktop";
 
   const boxes = cards.map((el) => {
     const r = (el as HTMLElement).getBoundingClientRect();
@@ -371,53 +371,31 @@ function buildGeometry(canvas: HTMLElement, cards: (HTMLElement | null)[]): Geom
   });
 
   const segments: Segment[] = [];
-  const ticks: string[] = [];
-  const anchors: { x: number; y: number }[] = [];
-
-  if (mode === "mobile") {
-    const gx = 10;
-    boxes.forEach((b) => {
-      ticks.push(`M ${gx} ${b.cy} H ${b.l}`);
-      anchors.push({ x: gx, y: b.cy });
-    });
-    for (let i = 0; i < boxes.length - 1; i++) {
-      const y1 = boxes[i].cy;
-      const y2 = boxes[i + 1].cy;
+  for (let i = 0; i < boxes.length - 1; i++) {
+    const a = boxes[i];
+    const b = boxes[i + 1];
+    if (b.t >= a.b - 8) {
+      const k = (b.t - a.b) / 2;
       segments.push({
-        d: `M ${gx} ${y1} L ${gx} ${y2}`,
-        end: { x: gx, y: y2 },
-        start: { x: gx, y: y1 },
-        mid: { x: gx, y: (y1 + y2) / 2 },
+        d: `M ${a.cx} ${a.b} C ${a.cx} ${a.b + k}, ${b.cx} ${b.t - k}, ${b.cx} ${b.t}`,
+        end: { x: b.cx, y: b.t },
+        start: { x: a.cx, y: a.b },
+        mid: { x: (a.cx + b.cx) / 2, y: (a.b + b.t) / 2 },
         vertical: true,
       });
-    }
-  } else {
-    for (let i = 0; i < boxes.length - 1; i++) {
-      const a = boxes[i];
-      const b = boxes[i + 1];
-      if (b.t >= a.b - 8) {
-        const k = (b.t - a.b) / 2;
-        segments.push({
-          d: `M ${a.cx} ${a.b} C ${a.cx} ${a.b + k}, ${b.cx} ${b.t - k}, ${b.cx} ${b.t}`,
-          end: { x: b.cx, y: b.t },
-          start: { x: a.cx, y: a.b },
-          mid: { x: (a.cx + b.cx) / 2, y: (a.b + b.t) / 2 },
-          vertical: true,
-        });
-      } else {
-        const k = (b.l - a.r) / 2;
-        segments.push({
-          d: `M ${a.r} ${a.cy} C ${a.r + k} ${a.cy}, ${b.l - k} ${b.cy}, ${b.l} ${b.cy}`,
-          end: { x: b.l, y: b.cy },
-          start: { x: a.r, y: a.cy },
-          mid: { x: (a.r + b.l) / 2, y: (a.cy + b.cy) / 2 },
-          vertical: false,
-        });
-      }
+    } else {
+      const k = (b.l - a.r) / 2;
+      segments.push({
+        d: `M ${a.r} ${a.cy} C ${a.r + k} ${a.cy}, ${b.l - k} ${b.cy}, ${b.l} ${b.cy}`,
+        end: { x: b.l, y: b.cy },
+        start: { x: a.r, y: a.cy },
+        mid: { x: (a.r + b.l) / 2, y: (a.cy + b.cy) / 2 },
+        vertical: false,
+      });
     }
   }
 
-  return { w: c.width, h: c.height, mode, wide: vw >= 1536, segments, ticks, anchors };
+  return { w: c.width, h: c.height, mode, wide: vw >= 1536, segments };
 }
 
 /* ── Section ───────────────────────────────────────────────────────────── */
@@ -432,33 +410,8 @@ export function ConnectedWorkSection() {
   const [hovered, setHovered] = useState<number | null>(null);
   const [focused, setFocused] = useState<number | null>(null);
   const [pinned, setPinned] = useState<number | null>(null);
-  // Mobile-only: which card is closest to the viewport focal point while scrolling
-  const [scrollActive, setScrollActive] = useState<number | null>(null);
 
-  // On mobile (< 768 px) there is no hover, so we drive highlighting from scroll.
-  // We find whichever card button's centre is nearest to 42 % down the viewport.
-  useEffect(() => {
-    const handle = () => {
-      if (window.innerWidth >= 768) { setScrollActive(null); return; }
-      const focal = window.innerHeight * 0.42;
-      let bestIdx: number | null = null;
-      let bestDist = Infinity;
-      cardRefs.current.forEach((card, i) => {
-        if (!card) return;
-        const r = card.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > window.innerHeight) return;
-        const dist = Math.abs(r.top + r.height / 2 - focal);
-        if (dist < bestDist) { bestDist = dist; bestIdx = i; }
-      });
-      setScrollActive(bestDist < window.innerHeight * 0.45 ? bestIdx : null);
-    };
-    window.addEventListener("scroll", handle, { passive: true });
-    handle(); // run immediately on mount
-    return () => window.removeEventListener("scroll", handle);
-  }, []);
-
-  const isMobile = geo?.mode === "mobile";
-  const active = hovered ?? focused ?? pinned ?? (isMobile ? scrollActive : null);
+  const active = hovered ?? focused ?? pinned;
 
   const measure = useCallback(() => {
     if (!canvasRef.current) return;
@@ -492,7 +445,7 @@ export function ConnectedWorkSection() {
       aria-labelledby="connected-work-heading"
       className="flex w-full scroll-mt-24 flex-col items-center bg-background py-20 select-text sm:py-28 lg:py-32"
     >
-      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-14 px-6 sm:px-8 lg:gap-20 lg:px-12">
+      <div className="mx-auto flex w-full max-w-[1400px] flex-col gap-10 px-6 sm:px-8 md:gap-14 lg:gap-20 lg:px-12">
         {/* ── Header ── */}
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col items-start gap-5 lg:col-span-6">
@@ -512,7 +465,9 @@ export function ConnectedWorkSection() {
         </div>
 
         {/* ── Relationship canvas ── */}
-        <div ref={canvasRef} className="relative pl-9 md:pl-0">
+        <ConnectedWorkMobile steps={NODES} />
+
+        <div ref={canvasRef} className="relative hidden md:block">
           {/* Thread (SVG, behind the cards) */}
           {geo && (
             <svg
@@ -521,9 +476,6 @@ export function ConnectedWorkSection() {
               width={geo.w}
               height={geo.h}
             >
-              {geo.ticks.map((d, i) => (
-                <path key={`tick-${i}`} d={d} fill="none" strokeWidth={1} className="stroke-muted-foreground/30" />
-              ))}
               {geo.segments.map((s, i) => {
                 const hl = active !== null && (i === active || i + 1 === active);
                 return (
@@ -581,10 +533,6 @@ export function ConnectedWorkSection() {
                   </g>
                 );
               })}
-              {geo.mode === "mobile" &&
-                geo.anchors.map((p, i) => (
-                  <circle key={`anchor-${i}`} cx={p.x} cy={p.y} r={2.5} className="fill-limestone" />
-                ))}
 
               {/* Traveling data dots, copper pulses flowing along each connection */}
               {!reduce && shown && geo.segments.map((s, i) => (
@@ -609,9 +557,7 @@ export function ConnectedWorkSection() {
                   top: s.mid.y,
                   opacity: hl && shown ? 1 : 0,
                   transform: `${
-                    geo.mode === "mobile"
-                      ? "translateY(-50%) translateX(0.75rem)"
-                      : s.vertical
+                    s.vertical
                         ? "translate(-50%, -50%)"
                         : "translateX(-50%) translateY(calc(-100% - 6px))"
                   } scale(${hl && shown ? 1 : 0.88})`,

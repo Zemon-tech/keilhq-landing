@@ -103,9 +103,7 @@
           "tone": "sand",
           "title": "Encrypted OAuth sync",
           "description": "Official Google and Zoho REST APIs with AES-256-GCM token encryption, with no fragile IMAP credentials.",
-          "visualKey": "trust-permissions",
-          "linkLabel": "MCP & Integrations",
-          "linkHref": "/features/integrations"
+          "visualKey": "trust-permissions"
         }
       ]
     }

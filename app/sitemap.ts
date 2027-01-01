@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next";
 import { getManualFeatures, getManualFeature, FEATURE_FALLBACK_IMAGES } from "@/_lib/features";
 import { USE_CASES } from "@/_lib/use-cases";
-import { CASE_STUDIES } from "@/_lib/case-studies";
 import { getBlogPosts, getChangelogs } from "@/_lib/content";
 import { HOMEPAGE } from "@/_lib/site-content";
 
@@ -47,13 +46,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.85,
       freq: "weekly" as const,
       images: localImages([uc.heroMockup.light, uc.heroMockup.dark]),
-    })),
-    { route: "/case-studies", priority: 0.9, freq: "weekly" },
-    ...CASE_STUDIES.map((cs) => ({
-      route: `/case-studies/${cs.slug}`,
-      priority: 0.8,
-      freq: "monthly" as const,
-      images: localImages([cs.coverImage]),
     })),
     { route: "/about",      priority: 0.8, freq: "monthly" },
     { route: "/manifesto",  priority: 0.7, freq: "monthly" },

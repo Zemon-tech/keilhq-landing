@@ -87,7 +87,7 @@
           "id": "no-broken-handoffs",
           "tone": "slate",
           "title": "No more broken handoffs",
-          "description": "Case studies showed teams losing clients because delivery didn't know what sales promised. In KeilHQ, the deal, the meeting notes, and the project live in the same workspace.",
+          "description": "In KeilHQ, the deal, the meeting notes, and the project live in the same workspace.",
           "visualKey": "crm-trust-handoffs",
           "linkLabel": "Project Management",
           "linkHref": "/features/task-management"

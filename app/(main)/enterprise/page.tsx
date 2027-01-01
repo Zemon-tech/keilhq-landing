@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CASE_STUDIES } from "@/_lib/case-studies";
+import { CustomerLogos } from "@/_components/landing/customer-logos";
 import { FinalCta } from "@/_components/landing/final-cta";
 import { AppWindowShot } from "./app-window-shot";
 
@@ -25,38 +26,6 @@ export const metadata: Metadata = {
     type: "website",
   },
 };
-
-const CUSTOMER_LOGOS = [
-  { name: "Guardex AI", src: "/customers/guardex-ai.png" },
-  { name: "Unmaster", src: "/customers/unmaster.png" },
-  { name: "Visomni AI", src: "/customers/visomni-ai.png" },
-  { name: "Milopure AI", src: "/customers/milopure-ai.png" },
-  { name: "Nuzio AI", src: "/customers/nuzio-ai.png" },
-] as const;
-
-const INSIGHTS = [
-  {
-    title: "How Guardex AI consolidated four trackers into one workspace",
-    category: "Case Study",
-    bgImage: "/backgrounds/06-golden-hour.png",
-    href: "/case-studies/guardex-ai-unified-operations",
-    visual: "line" as const,
-  },
-  {
-    title: "Human-in-the-loop governance for enterprise AI & MCP",
-    category: "Intelligence",
-    bgImage: "/backgrounds/12-amber-rose-classic.png",
-    href: "/use-cases/intelligence",
-    visual: "quadrant" as const,
-  },
-  {
-    title: "Security, RSA & compliance architecture at KeilHQ",
-    category: "Legal & Trust",
-    bgImage: "/backgrounds/01-arctic-aurora.png",
-    href: "/legal",
-    visual: "orbit" as const,
-  },
-] as const;
 
 const WRAP = "site-container";
 const H2 = "type-h2";
@@ -88,7 +57,6 @@ const PILLARS = [
 ] as const;
 
 export default function EnterprisePage() {
-  const stories = CASE_STUDIES.slice(0, 5);
 
   return (
     <main className="flex-1 flex flex-col bg-background text-foreground">
@@ -102,26 +70,8 @@ export default function EnterprisePage() {
             KeilHQ gives organizations the connected context, governance, and
             multi-agent AI to tackle work that once felt out of reach.
           </p>
-          <div className="mt-8 flex justify-center">
-            <a
-              href="mailto:hello@keilhq.in?subject=KeilHQ%20Enterprise%20Inquiry"
-              className={PILL}
-            >
-              Contact sales
-            </a>
-          </div>
 
-          <div className="mt-16 flex flex-wrap items-center justify-center gap-x-14 gap-y-6 opacity-75">
-            {CUSTOMER_LOGOS.map((logo) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                key={logo.name}
-                src={logo.src}
-                alt={logo.name}
-                className="h-10 w-auto object-contain grayscale contrast-125 dark:invert"
-              />
-            ))}
-          </div>
+          <CustomerLogos className="mt-16" />
 
           <div className="mt-16 rounded-[4px] border border-border bg-card overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.18)]">
             <AppWindowShot
@@ -194,14 +144,14 @@ export default function EnterprisePage() {
         </div>
       </section>
 
-      {/* 4. Stories */}
+      {/* 4. Customer cards (not linked: case study pages are hidden) */}
       <section className={`${WRAP} pb-24`}>
-        <h3 className="font-display text-lg font-semibold tracking-tight text-foreground mb-5">Read their stories</h3>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {stories.map((s) => (
-            <Link key={s.slug} href={`/case-studies/${s.slug}`} className="group flex flex-col gap-3">
+        <h3 className="font-display text-lg font-semibold tracking-tight text-foreground mb-5">How they use KeilHQ</h3>
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+          {CASE_STUDIES.map((s) => (
+            <div key={s.slug} className="flex flex-col gap-3">
               <div
-                className="relative aspect-square rounded-[4px] overflow-hidden bg-cover bg-center flex items-center justify-center transition-opacity duration-300 group-hover:opacity-90"
+                className="relative aspect-square rounded-[4px] overflow-hidden bg-cover bg-center flex items-center justify-center"
                 style={{ backgroundImage: `url('${s.coverBg}')` }}
               >
                 <div aria-hidden="true" className="absolute inset-0 bg-black/20" />
@@ -221,7 +171,7 @@ export default function EnterprisePage() {
               <span className="text-[14px] font-medium leading-snug text-foreground line-clamp-3">
                 {s.title}
               </span>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
@@ -270,59 +220,6 @@ export default function EnterprisePage() {
               </svg>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* 6. Insights */}
-      <section className={`${WRAP} pb-28 text-center`}>
-        <h2 className={H2}>Insights for enterprise leaders</h2>
-        <p className={LEAD}>
-          Explore customer stories, AI governance patterns, and rollout guidance
-          for scaling connected workspaces across their organizations.
-        </p>
-        <div className="mt-8 flex justify-center">
-          <Link href="/case-studies" className={PILL}>
-            Explore resources
-          </Link>
-        </div>
-        <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-5 text-left">
-          {INSIGHTS.map((item) => (
-            <Link key={item.title} href={item.href} className="group flex flex-col gap-3">
-              <div
-                className="relative aspect-square rounded-[4px] overflow-hidden bg-cover bg-center p-8 flex items-center justify-center"
-                style={{ backgroundImage: `url('${item.bgImage}')` }}
-              >
-                {item.visual === "line" && (
-                  <div className="w-full h-3/4 rounded-sm bg-white/95 p-5 shadow-lg flex flex-col justify-between">
-                    <span className="text-[13px] font-medium text-neutral-500">Workspace consolidation</span>
-                    <div className="flex items-end gap-2 h-24">
-                      {[35, 48, 60, 74, 92].map((h, i) => (
-                        <div key={i} className="flex-1 rounded-sm bg-copper" style={{ height: `${h}%` }} />
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {item.visual === "quadrant" && (
-                  <div className="w-3/4 aspect-square border border-white/70 grid grid-cols-2 grid-rows-2">
-                    <div className="border-r border-b border-dashed border-white/50" />
-                    <div className="border-b border-dashed border-white/50 bg-white/15 flex items-center justify-center">
-                      <span className="size-2.5 rounded-full bg-white" />
-                    </div>
-                    <div className="border-r border-dashed border-white/50" />
-                    <div />
-                  </div>
-                )}
-                {item.visual === "orbit" && (
-                  <div className="w-3/4 aspect-square rounded-full border border-dashed border-white/70 flex items-center justify-center">
-                    <div className="w-2/3 h-2/3 rounded-full border border-white/70" />
-                  </div>
-                )}
-              </div>
-              <h3 className="font-display text-lg font-semibold tracking-tight leading-snug text-foreground group-hover:text-muted-foreground/80 transition-colors">{item.title}</h3>
-              <span className="text-[13px] text-muted-foreground">{item.category}</span>
-              <span className="text-[13px] font-medium text-foreground">Learn more ›</span>
-            </Link>
-          ))}
         </div>
       </section>
 

@@ -57,8 +57,6 @@
       "variant": "tabbed-stage",
       "title": "Google Drive, Microsoft 365 & Notion, connected in place.",
       "description": "Bring your existing files and knowledge base into Motion without duplicating folders or losing formatting.",
-      "linkLabel": "Explore all integrations",
-      "linkHref": "/features/integrations",
       "tabs": [
         {
           "id": "gdrive",

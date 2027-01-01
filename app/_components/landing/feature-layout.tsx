@@ -3,14 +3,14 @@
 import React, { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
+import { Hero } from "@/_components/landing/hero";
 import * as LucideIcons from "lucide-react";
 import { InteractiveViewShowcase } from "@/_components/landing/interactive-view-showcase";
 import {
   RichFeatureSectionRenderer,
   type RichFeatureSection,
 } from "@/_components/landing/feature-sections";
-import { trackCtaClick } from "@/_lib/analytics";
 
 export interface FeatureSectionItem {
   index?: string;
@@ -52,10 +52,8 @@ interface FeatureLayoutProps {
   subHeroTitle: string;
   subHeroDesc: string;
   subHeroLink?: string;
-  subHeroLinkText?: string;
-  secondaryCtaText?: string;
-  secondaryCtaLink?: string;
-  mockup: ReactNode;
+  lightImage: string;
+  darkImage: string;
   capabilitiesTitle: string;
   capabilitiesDesc: string;
   capabilitiesGrid: Capability[];
@@ -94,12 +92,6 @@ const featuresList = [
     tagline: "Project channels, direct messages, and smart alerts",
   },
   {
-    index: "5.0",
-    name: "Integrations & MCP",
-    slug: "integrations",
-    tagline: "Sync your tools and connect AI assistants via MCP safely",
-  },
-  {
     index: "6.0",
     name: "Org & Permissions",
     slug: "workspace",
@@ -126,10 +118,8 @@ export function FeatureLayout({
   subHeroTitle,
   subHeroDesc,
   subHeroLink,
-  subHeroLinkText,
-  secondaryCtaText,
-  secondaryCtaLink,
-  mockup,
+  lightImage,
+  darkImage,
   capabilitiesTitle,
   capabilitiesDesc,
   capabilitiesGrid,
@@ -151,67 +141,20 @@ export function FeatureLayout({
 
   return (
     <main className="flex-1 flex flex-col items-center">
-        {/* ── SECTION 1: HERO & MOCKUP ── */}
-        <section className="relative z-10 site-container page-hero flex flex-col gap-10 text-left">
-          
-          {/* Eyebrow index tag */}
-          <div className="type-eyebrow font-mono">
-            {eyebrowIndex} &nbsp;{eyebrowText}
-          </div>
+        {/* ── SECTION 1: HERO, same as the homepage ── */}
+        <Hero
+          eyebrow={<>{eyebrowIndex} &nbsp;{eyebrowText}</>}
+          heroTitle={title}
+          heroSubtitle={subHeroTitle}
+          heroLightImage={lightImage}
+          heroDarkImage={darkImage}
+        />
 
-          {/* Heading */}
-          <h1 className="type-h1 max-w-[1100px]">
-            {title}
-          </h1>
-
-          {/* Two column hook copy */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mt-2 pt-2">
-            <div className="lg:col-span-4">
-              <h2 className="type-h3">
-                {subHeroTitle}
-              </h2>
-            </div>
-            <div className="lg:col-span-8 flex flex-col gap-4">
-              <p className="type-lead max-w-[65ch]">
-                {subHeroDesc}
-              </p>
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                {subHeroLink && (
-                  <Link
-                    href={subHeroLink}
-                    onClick={() =>
-                      trackCtaClick({
-                        location: "feature_subhero",
-                        label: subHeroLinkText || "Learn more",
-                        href: subHeroLink,
-                      })
-                    }
-                    className="btn-pill-primary gap-1.5"
-                  >
-                    {subHeroLinkText || "Try Smart Dashboard"} <ArrowRight className="size-3.5" />
-                  </Link>
-                )}
-                {secondaryCtaText && (
-                  <Link
-                    href={secondaryCtaLink || subHeroLink || "#"}
-                    className="btn-pill-secondary gap-1.5"
-                  >
-                    {secondaryCtaText}
-                  </Link>
-                )}
-              </div>
-            </div>
-          </div>
-
-          {/* Massive Mockup area */}
-          <div className="w-full relative surface-frame mt-6">
-            <div className="w-full relative">
-              {mockup}
-              <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
-            </div>
-          </div>
-
-        </section>
+        {subHeroDesc && (
+          <section className="relative z-10 site-container pt-16 sm:pt-20 text-center">
+            <p className="type-lead max-w-[65ch] mx-auto">{subHeroDesc}</p>
+          </section>
+        )}
 
         {/* ── RICH COMPOSABLE FEATURE SECTIONS (if richSections provided) ── */}
         {richSections && richSections.length > 0 ? (
@@ -485,7 +428,7 @@ export function FeatureLayout({
             <div className="flex flex-col gap-2 pt-2">
               <Link
                 href={subHeroLink || "/waitlist"}
-                className="btn-pill-primary gap-1.5 w-fit"
+                className="btn-pill-primary gap-1.5 w-fit max-w-full !whitespace-normal text-center"
               >
                 Start Free with {eyebrowText} &nbsp;→
               </Link>

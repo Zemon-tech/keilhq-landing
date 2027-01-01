@@ -18,7 +18,6 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "Smart Dashboard", href: "/features/smart-dashboard" },
       { label: "AI & Intelligence", href: "/features/ai-intelligence" },
-      { label: "MCP & Integrations", href: "/features/integrations" },
       { label: "Motion", href: "/features/docs-notes" },
       { label: "Project Management", href: "/features/task-management" },
       { label: "Inbox", href: "/features/inbox" },
@@ -40,8 +39,6 @@ const FOOTER_COLUMNS = [
     title: "Resources",
     links: [
       { label: "Use Cases", href: "/use-cases" },
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Academy & Support", href: "/support" },
       { label: "Manifesto", href: "/manifesto" },
       { label: "Brand", href: "/brand" },
     ],

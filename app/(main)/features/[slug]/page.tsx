@@ -1,7 +1,6 @@
 
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { getManualFeature, getManualFeatures, FEATURE_FALLBACK_IMAGES as FALLBACK_IMAGES } from "@/_lib/features";
 import { FeatureLayout } from "@/_components/landing/feature-layout";
 import { WAITLIST_URL } from "@/_lib/site-content";
@@ -37,15 +36,14 @@ const SEO_TITLES: Record<string, string> = {
 /* ── Feature index map (for bottom nav in FeatureLayout) ── */
 const FEATURE_INDEX: Record<string, number> = {
   "smart-dashboard":      0,
-  "ai-intelligence":      1,
-  "integrations":         2,
-  "docs-notes":           3,
-  "task-management":      4,
+  "ai-intelligence":      0,
+  "task-management":      1,
+  "docs-notes":           2,
+  "team-chat":            3,
+  "inbox":                3,
+  "workspace":            4,
   "crm":                  5,
   "finance":              6,
-  "inbox":                7,
-  "team-chat":            7,
-  "workspace":            8,
 };
 
 export async function generateStaticParams() {
@@ -104,27 +102,6 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
 
   const checklistItems = ((feature as any).checklistItems || []).map((item: string) =>
     item.replace(/,\s*$/, "")
-  );
-
-  const mockup = (
-    <>
-      <Image
-        src={lightSrc}
-        alt={(feature as any).eyebrowText || slug}
-        width={1600}
-        height={1000}
-        className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
-        priority
-      />
-      <Image
-        src={darkSrc}
-        alt={(feature as any).eyebrowText || slug}
-        width={1600}
-        height={1000}
-        className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
-        priority
-      />
-    </>
   );
 
   return (
@@ -191,10 +168,9 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
                 { "@type": "ListItem", position: 2, name: "Project Management", url: "https://keilhq.in/features/task-management" },
                 { "@type": "ListItem", position: 3, name: "Motion", url: "https://keilhq.in/features/docs-notes" },
                 { "@type": "ListItem", position: 4, name: "Chats & Notifications", url: "https://keilhq.in/features/team-chat" },
-                { "@type": "ListItem", position: 5, name: "Integrations & MCP Connectors", url: "https://keilhq.in/features/integrations" },
-                { "@type": "ListItem", position: 6, name: "Organisations, Permissions & Settings", url: "https://keilhq.in/features/workspace" },
-                { "@type": "ListItem", position: 7, name: "CRM & CRM Agent", url: "https://keilhq.in/features/crm" },
-                { "@type": "ListItem", position: 8, name: "Finance", url: "https://keilhq.in/features/finance" },
+                { "@type": "ListItem", position: 5, name: "Organisations, Permissions & Settings", url: "https://keilhq.in/features/workspace" },
+                { "@type": "ListItem", position: 6, name: "CRM & CRM Agent", url: "https://keilhq.in/features/crm" },
+                { "@type": "ListItem", position: 7, name: "Finance", url: "https://keilhq.in/features/finance" },
               ],
             },
           }),
@@ -207,10 +183,8 @@ export default async function FeaturePage({ params }: { params: Promise<{ slug: 
         subHeroTitle={(feature as any).subHeroTitle || ""}
         subHeroDesc={(feature as any).subHeroDesc || ""}
         subHeroLink={WAITLIST_URL}
-        subHeroLinkText={(feature as any).subHeroLinkText || undefined}
-        secondaryCtaText={(feature as any).secondaryCtaText || undefined}
-        secondaryCtaLink={(feature as any).secondaryCtaLink || undefined}
-        mockup={mockup}
+        lightImage={lightSrc}
+        darkImage={darkSrc}
         capabilitiesTitle={(feature as any).capabilitiesTitle || ""}
         capabilitiesDesc={(feature as any).capabilitiesDesc || ""}
         capabilitiesGrid={capabilitiesGrid}

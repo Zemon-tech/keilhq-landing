@@ -117,7 +117,7 @@ export function FinalCta({
         {/* Scroll-driven vertical rectangular gradient strips framing the center CTA */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 flex items-end w-full gap-1 sm:gap-1.5"
+          className="pointer-events-none absolute inset-0 flex items-end w-full gap-1 sm:gap-1.5 [--bar-scale:0.5] sm:[--bar-scale:1]"
         >
           {STRIP_CONFIG.map((strip, idx) => (
             <div
@@ -127,7 +127,7 @@ export function FinalCta({
               }}
               className="flex-1 rounded-t-sm will-change-transform"
               style={{
-                height: `${strip.height}%`,
+                height: `calc(${strip.height}% * var(--bar-scale))`,
                 background: `linear-gradient(to top, color-mix(in srgb, var(--color-marigold) ${Math.round(
                   strip.opacity * 100
                 )}%, transparent) 0%, color-mix(in srgb, var(--color-clay) ${Math.round(

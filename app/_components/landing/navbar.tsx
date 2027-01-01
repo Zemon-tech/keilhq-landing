@@ -54,15 +54,6 @@ const RESOURCES_COLUMNS: readonly ResourceColumn[] = [
     title: "Build",
     items: [
       { label: "Use Cases", href: "/use-cases" },
-      { label: "SDK + MCP", href: "/features/integrations" },
-    ],
-  },
-  {
-    id: "learn",
-    title: "Learn",
-    items: [
-      { label: "Case Studies", href: "/case-studies" },
-      { label: "Academy", href: "/support" },
     ],
   },
   {
@@ -498,7 +489,7 @@ export function Navbar() {
 
               {activeMenu === "resources" ? (
                 <div className="p-7">
-                  <div className="grid grid-cols-4 gap-8 text-left">
+                  <div className="grid grid-cols-3 gap-8 text-left">
                     {RESOURCES_COLUMNS.map((col) => (
                       <div key={col.id} className="flex flex-col">
                         <span className="text-[12px] font-medium text-muted-foreground mb-3">

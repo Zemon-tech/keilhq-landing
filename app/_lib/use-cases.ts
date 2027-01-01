@@ -557,7 +557,7 @@ export const USE_CASES: UseCaseData[] = [
       "See pull requests, issues, and coding-agent progress in your KeilHQ project so your team knows what moved and what shipped.",
     summary: "Follow GitHub changes and coding-agent progress from your project.",
     audience: "Developers and engineering leads who use GitHub and AI coding agents.",
-    feature: { label: "GitHub & agent integrations", href: "/features/integrations" },
+    feature: { label: "Project Management", href: "/features/task-management" },
     heroMockup: {
       light: `${T}/tasks-activity-light.png`,
       dark: `${T}/tasks-activity-dark.png`,

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Hero } from "@/_components/landing/hero";
 import { IntegrationCloud } from "@/_components/landing/integration-cloud";
 import { ConnectedWorkSection } from "@/_components/landing/connected-work";
@@ -41,41 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ─── Mockup image wrapper, consistent shadow + rounding ─────────────────────
-const MockupImage = ({ lightSrc, darkSrc, alt }: { lightSrc: string; darkSrc: string; alt: string }) => (
-  <>
-    {lightSrc === darkSrc ? (
-      <Image
-        src={lightSrc}
-        alt={alt}
-        width={1200}
-        height={800}
-        className="w-full h-auto object-cover object-top"
-        priority
-      />
-    ) : (
-      <>
-        <Image
-          src={lightSrc}
-          alt={alt}
-          width={1200}
-          height={800}
-          className="w-full h-auto object-cover object-top dark:hidden"
-          priority
-        />
-        <Image
-          src={darkSrc}
-          alt={alt}
-          width={1200}
-          height={800}
-          className="w-full h-auto object-cover object-top hidden dark:block"
-          priority
-        />
-      </>
-    )}
-  </>
-);
-
 export default function Home() {
   const homepageData = HOMEPAGE;
 
@@ -86,13 +50,9 @@ export default function Home() {
     badgeText: section.badgeText || undefined,
     title: section.title,
     description: section.description,
-    visualComponent: (
-      <MockupImage
-        lightSrc={section.lightImage || "/mockups/home-dash-light.png"}
-        darkSrc={section.darkImage || "/mockups/home-dash-dark.png"}
-        alt={section.alt || section.title}
-      />
-    ),
+    lightImage: section.lightImage || "/mockups/home-dash-light.png",
+    darkImage: section.darkImage || "/mockups/home-dash-dark.png",
+    alt: section.alt || section.title,
   }));
 
   /* ── WebPage + Speakable JSON-LD ─────────────────────────────────────────
@@ -133,10 +93,6 @@ export default function Home() {
       <Hero
         heroTitle={homepageData?.heroTitle || undefined}
         heroSubtitle={homepageData?.heroSubtitle || undefined}
-        heroCtaLabel={homepageData?.heroCtaLabel || undefined}
-        heroCtaLink={homepageData?.heroCtaLink || undefined}
-        heroSecondaryCtaLabel={homepageData?.heroSecondaryCtaLabel || undefined}
-        heroSecondaryCtaLink={homepageData?.heroSecondaryCtaLink || undefined}
         announcementEnabled={homepageData?.announcementEnabled || undefined}
         announcementText={homepageData?.announcementText || undefined}
         announcementLink={homepageData?.announcementLink || undefined}

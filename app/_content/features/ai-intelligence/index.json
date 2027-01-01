@@ -78,9 +78,7 @@
           "tone": "sand",
           "title": "Connected via MCP",
           "description": "Extend intelligence to external tools and AI IDEs using the KeilHQ MCP server and org connectors.",
-          "visualKey": "trust-control",
-          "linkLabel": "MCP & Integrations",
-          "linkHref": "/features/integrations"
+          "visualKey": "trust-control"
         }
       ]
     }

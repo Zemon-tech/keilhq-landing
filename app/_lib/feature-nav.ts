@@ -35,13 +35,6 @@ export const featureNavColumns: FeatureCategoryColumn[] = [
         href: "/features/ai-intelligence",
         iconName: "Sparkles",
       },
-      {
-        id: "integrations",
-        title: "MCP & Integrations",
-        desc: "Google, Microsoft, GitHub, Notion, KeilHQ MCP & connectors",
-        href: "/features/integrations",
-        iconName: "Plug",
-      },
     ],
   },
   {

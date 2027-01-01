@@ -94,7 +94,7 @@
           "id": "no-broken-handoffs",
           "tone": "slate",
           "title": "No more broken handoffs",
-          "description": "Teams in our case studies used to lose days translating sales notes or meeting calls into tasks. In KeilHQ, client context, specs, and deliverables stay connected in one place.",
+          "description": "In KeilHQ, client context, specs, and deliverables stay connected in one place.",
           "visualKey": "pm-no-broken-handoffs",
           "linkLabel": "Motion & Meeting Recorder",
           "linkHref": "/features/docs-notes"

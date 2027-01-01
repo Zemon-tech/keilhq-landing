@@ -6,7 +6,6 @@ import taskManagement from "../_content/features/task-management/index.json";
 import docsNotes from "../_content/features/docs-notes/index.json";
 import inbox from "../_content/features/inbox/index.json";
 import teamChat from "../_content/features/team-chat/index.json";
-import integrations from "../_content/features/integrations/index.json";
 import workspace from "../_content/features/workspace/index.json";
 import crm from "../_content/features/crm/index.json";
 import finance from "../_content/features/finance/index.json";
@@ -18,7 +17,7 @@ const featuresMap: Record<string, any> = {
   "docs-notes": docsNotes,
   inbox,
   "team-chat": teamChat,
-  integrations,
+  // integrations is hidden for now (/features/integrations returns 404).
   workspace,
   crm,
   finance,

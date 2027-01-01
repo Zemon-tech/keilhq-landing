@@ -81,15 +81,6 @@ export function JsonLd() {
       "KeilHQ brings docs, projects, CRM, chat, meetings and finance into one connected workspace, with AI that works across your team's work.",
     publisher: { "@id": `${BASE_URL}/#organization` },
     inLanguage: "en-US",
-    // Sitelinks searchbox, renders a search input under the brand listing
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${BASE_URL}/support?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
     // Speakable on site level, points AI Overviews / voice search to hero content
     speakable: {
       "@type": "SpeakableSpecification",
