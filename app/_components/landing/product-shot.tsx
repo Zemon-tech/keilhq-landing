@@ -1,5 +1,5 @@
 import React from "react";
-import Image from "next/image";
+import { ScreenshotImage } from "./screenshot-image";
 import { cn } from "@/_lib/utils";
 
 /** A hero screenshot. From `sm` up the whole image always shows. On phones:
@@ -45,7 +45,7 @@ export function ProductShot({
         )}
       >
         {shots.map(({ src, theme }) => (
-          <Image
+          <ScreenshotImage
             key={theme}
             src={src}
             alt={alt}

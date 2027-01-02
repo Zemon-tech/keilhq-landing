@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { APP_LOGIN_URL, APP_URL } from "@/_lib/site-content";
 import { trackStartFreeClick } from "@/_lib/analytics";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -271,6 +272,11 @@ export function Navbar() {
   const siteName = siteSettings?.siteName || "KeilHQ";
   const logo = siteSettings?.logo || "/keilhq.svg";
   const isMenuOpen = activeMenu !== null;
+  // The /download hero is light, so the resting header is clear with dark ink.
+  const pathname = usePathname();
+  const mobileHomeCta = pathname === "/" || pathname === "/home";
+  const isOverLightHero =
+    usePathname() === "/download" && !isScrolled && !isMenuOpen && !isMobileMenuOpen;
 
   const mobileCategoryTitle =
     mobileActiveCategory === "features" ? "Features" : "Resources";
@@ -278,7 +284,11 @@ export function Navbar() {
   return (
     <>
       <header
-        className="fixed top-0 left-0 right-0 z-[70] bg-background border-b border-transparent transition-colors duration-150"
+        className={`fixed top-0 left-0 right-0 z-[70] border-b border-transparent transition-colors duration-150 ${
+          isOverLightHero
+            ? "bg-transparent [--foreground:#0b0c0e] [--muted:rgb(11_12_14/0.08)] [&_img]:brightness-0"
+            : "bg-background"
+        }`}
         onMouseLeave={handleMouseLeaveMenu}
       >
         <div className="relative max-w-[1400px] mx-auto px-6 sm:px-8 lg:px-12">
@@ -414,14 +424,14 @@ export function Navbar() {
 
             <div className="flex items-center gap-2">
               <a
-                href={cta.href}
+                href={mobileHomeCta ? APP_URL : cta.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
                   trackStartFreeClick({
                     location: "navbar_mobile",
-                    label: cta.label,
-                    href: cta.href,
+                    label: mobileHomeCta ? "Open KeilHQ" : cta.label,
+                    href: mobileHomeCta ? APP_URL : cta.href,
                   })
                 }
                 className={`inline-flex items-center justify-center px-3.5 py-1.5 rounded-full text-xs font-medium transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] motion-reduce:transition-none ${
@@ -430,7 +440,7 @@ export function Navbar() {
                     : "bg-muted hover:bg-muted/80 text-foreground"
                 }`}
               >
-                {cta.label}
+                {mobileHomeCta ? "Open KeilHQ" : cta.label}
               </a>
 
               <button
@@ -442,7 +452,7 @@ export function Navbar() {
                     setIsMobileMenuOpen(true);
                   }
                 }}
-                className="p-1.5 text-foreground hover:text-muted-foreground transition-colors cursor-pointer rounded-md active:scale-[0.95]"
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-md text-foreground transition-colors hover:text-muted-foreground focus-visible:outline-2 focus-visible:outline-offset-2 motion-safe:active:scale-95"
                 aria-label={isMobileMenuOpen ? "Close Navigation Menu" : "Open Navigation Menu"}
                 aria-expanded={isMobileMenuOpen}
               >

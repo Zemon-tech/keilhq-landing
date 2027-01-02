@@ -1,3 +1,4 @@
+import { ArrowText } from "@/_components/landing/arrow-text";
 import { Terminal } from "lucide-react";
 
 export function IntKeilMcpVisual() {
@@ -9,9 +10,7 @@ export function IntKeilMcpVisual() {
         </span>
         <span className="text-[10px] text-copper">Antigravity · Kiro</span>
       </div>
-      <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px] text-foreground/90">
-        Read task → Log progress → Mark Done
-      </div>
+      <div className="rounded-md bg-card/70 px-2.5 py-1.5 text-[10.5px] text-foreground/90"><ArrowText text={"\n        Read task → Log progress → Mark Done\n      "} /></div>
     </div>
   );
 }

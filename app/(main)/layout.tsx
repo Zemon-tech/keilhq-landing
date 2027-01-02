@@ -141,8 +141,13 @@ export default function RootLayout({
           >
             <SmoothScrolling>
               <div className="flex flex-col min-h-screen bg-background text-foreground select-text selection:bg-primary/10">
+                <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-background focus:px-4 focus:py-3 focus:text-foreground focus:outline-2">
+                  Skip to content
+                </a>
                 <Navbar />
-                {children}
+                <div id="main-content" tabIndex={-1} className="flex flex-1 flex-col scroll-mt-20">
+                  {children}
+                </div>
                 <Footer />
               </div>
             </SmoothScrolling>

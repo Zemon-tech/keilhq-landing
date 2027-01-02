@@ -22,13 +22,16 @@ const THEME_OPTIONS = [
 ];
 
 export function ToggleTheme() {
-	const { theme, setTheme } = useTheme();
+	const { theme, setTheme, forcedTheme } = useTheme();
 
 	const [isMounted, setIsMounted] = React.useState(false);
 
 	React.useEffect(() => {
 		setIsMounted(true);
 	}, []);
+
+	// A page with a fixed theme has nothing to toggle.
+	if (forcedTheme) return null;
 
 	if (!isMounted) {
 		return <div className="flex h-8 w-24" />;

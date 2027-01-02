@@ -8,8 +8,9 @@ const nextConfig: NextConfig = {
       { source: "/blog", destination: "/now", permanent: true },
       { source: "/blog/:slug", destination: "/now/:slug", permanent: true },
       { source: "/changelog", destination: "/now", permanent: true },
-      { source: "/faq", destination: "/support", permanent: true },
-      { source: "/demo", destination: "/support", permanent: true },
+      { source: "/faq", destination: "/pricing#faq", permanent: true },
+      { source: "/demo", destination: "/enterprise", permanent: true },
+      { source: "/case-studies/:path*", destination: "/use-cases", permanent: false },
     ];
   },
 
@@ -35,16 +36,6 @@ const nextConfig: NextConfig = {
           {
             key: "Permissions-Policy",
             value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-          },
-        ],
-      },
-      {
-        // Long-term caching for hashed Next.js static chunks, immutable
-        source: "/_next/static/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
           },
         ],
       },

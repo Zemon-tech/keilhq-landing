@@ -1,3 +1,4 @@
+import { ArrowText } from "@/_components/landing/arrow-text";
 import { Check, ShieldCheck } from "lucide-react";
 
 export function StayInControlVisual() {
@@ -12,7 +13,7 @@ export function StayInControlVisual() {
 
       <div className="rounded-sm border border-border bg-card/50 p-3 flex flex-col gap-2 text-[11.5px]">
         <div className="flex items-center justify-between">
-          <span className="text-foreground font-medium">Move Q4 Spec Review → Thu 10:00 AM</span>
+          <span className="text-foreground font-medium"><ArrowText text={"Move Q4 Spec Review → Thu 10:00 AM"} /></span>
           <span className="text-[10.5px] text-muted-foreground">Calendar</span>
         </div>
         <div className="flex items-center justify-between">

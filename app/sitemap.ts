@@ -38,6 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: { route: string; priority: number; freq: "always" | "hourly" | "daily" | "weekly" | "monthly" | "yearly" | "never"; images?: string[] }[] = [
     { route: "",            priority: 1.0, freq: "daily",   images: homeImages },
     { route: "/pricing",    priority: 0.9, freq: "weekly" },
+    { route: "/download",   priority: 0.9, freq: "weekly" },
     { route: "/enterprise", priority: 0.9, freq: "monthly", images: localImages(["/brand/keilhq-enterprise.png"]) },
     { route: "/features",   priority: 0.9, freq: "weekly" },   // features index, key landing page
     { route: "/use-cases",  priority: 0.9, freq: "weekly" },
@@ -51,6 +52,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { route: "/manifesto",  priority: 0.7, freq: "monthly" },
     { route: "/now",        priority: 0.8, freq: "daily" },
     { route: "/brand",      priority: 0.6, freq: "monthly",  images: brandImages },
+    { route: "/support",    priority: 0.6, freq: "monthly" },
     { route: "/legal",      priority: 0.5, freq: "monthly" },
     { route: "/privacy",    priority: 0.4, freq: "yearly" },
     { route: "/terms",      priority: 0.4, freq: "yearly" },

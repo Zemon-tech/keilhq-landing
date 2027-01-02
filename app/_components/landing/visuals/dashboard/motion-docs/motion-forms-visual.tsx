@@ -1,3 +1,4 @@
+import { ArrowText } from "@/_components/landing/arrow-text";
 export function MotionFormsVisual() {
   return (
     <div className="w-full rounded-sm border border-border bg-background p-3 flex flex-col gap-2 text-left">
@@ -13,9 +14,7 @@ export function MotionFormsVisual() {
           Upload brand guidelines (PDF)
         </div>
       </div>
-      <div className="text-[10px] text-muted-foreground">
-        Submissions route straight to project folder →
-      </div>
+      <div className="text-[10px] text-muted-foreground"><ArrowText text={"\n        Submissions route straight to project folder →\n      "} /></div>
     </div>
   );
 }

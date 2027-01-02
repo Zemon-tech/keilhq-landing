@@ -1,8 +1,12 @@
+import { ArrowRight } from "lucide-react";
 import React, { ReactNode } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { Check } from "lucide-react";
 import { APP_LOGIN_URL } from "@/_lib/site-content";
+import screenshotPairs from "@/_lib/feature-screenshot-pairs.json";
+import { STAGE_COLORS } from "./screenshot-stage";
+import { ShowcaseRow } from "./showcase-row";
+import { StagedProductShot } from "./staged-product-shot";
 import { Hero } from "@/_components/landing/hero";
 import { Bell, Brain, FileSearch, Mail, MessageSquare, Mic, Sparkles } from "lucide-react";
 
@@ -13,7 +17,6 @@ function getFeatureIcon(name?: string) {
 }
 import { InteractiveViewShowcase } from "@/_components/landing/interactive-view-showcase";
 import {
-  RichFeatureSectionRenderer,
   type RichFeatureSection,
 } from "@/_components/landing/feature-sections";
 
@@ -144,10 +147,13 @@ export function FeatureLayout({
     nextFeatures.push(featuresList[idx]);
   }
 
+  const folder = lightImage.split("/")[2] ?? "";
+  const pairs = (screenshotPairs as Record<string, string[][]>)[folder] ?? [];
   return (
     <main className="flex-1 flex flex-col items-center">
         {/* ── SECTION 1: HERO, same as the homepage ── */}
         <Hero
+          stageColor={STAGE_COLORS[Math.max(0, Math.floor(Number(eyebrowIndex)) - 1 || 0) % STAGE_COLORS.length]}
           eyebrow={<>{eyebrowIndex} &nbsp;{eyebrowText}</>}
           heroTitle={title}
           heroSubtitle={subHeroTitle}
@@ -163,9 +169,36 @@ export function FeatureLayout({
 
         {/* ── RICH COMPOSABLE FEATURE SECTIONS (if richSections provided) ── */}
         {richSections && richSections.length > 0 ? (
-          richSections.map((richSec, idx) => (
-            <RichFeatureSectionRenderer key={idx} section={richSec} />
-          ))
+          <div className="flex w-full flex-col gap-24 py-16 sm:gap-36 sm:py-24">
+            {richSections.map((richSec, index) => {
+              const heading = richSec.variant === "segmented" ? richSec.headline : richSec.title;
+              const [lightSrc, darkSrc] = pairs[index % pairs.length] ?? [lightImage, darkImage];
+              const items = richSec.variant === "segmented" || richSec.variant === "tabbed-stage" ? richSec.tabs : richSec.cards;
+              return (
+                <ShowcaseRow
+                  key={index}
+                  title={heading}
+                  description={"description" in richSec ? richSec.description : undefined}
+                  reverse={index % 2 === 1}
+                  visual={
+                    <StagedProductShot showcase lightSrc={lightSrc} darkSrc={darkSrc}
+                      alt={`${eyebrowText} product preview`} color={STAGE_COLORS[index % STAGE_COLORS.length]} />
+                  }
+                >
+                  <div className="mt-6 space-y-4">
+                    {items.map(item => (
+                      <div key={item.id}>
+                        <h3 className="font-medium">{"title" in item ? item.title : item.footerTitle}</h3>
+                        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                          {"description" in item ? item.description : item.footerDescription}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </ShowcaseRow>
+              );
+            })}
+          </div>
         ) : sections && sections.length > 0 ? (
           sections.map((sec, secIdx) => (
             <section
@@ -189,28 +222,8 @@ export function FeatureLayout({
                   {/* 2-Column Row: Left reduced image, Right subtext & tags */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
                     {/* Left Column: Reduced Size Image */}
-                    <div className="lg:col-span-7 relative w-full surface-frame">
-                      <div className="w-full relative">
-                        {sec.lightImage && (
-                          <Image
-                            src={sec.lightImage}
-                            alt={sec.title}
-                            width={1600}
-                            height={1000}
-                            className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
-                          />
-                        )}
-                        {sec.darkImage && (
-                          <Image
-                            src={sec.darkImage}
-                            alt={sec.title}
-                            width={1600}
-                            height={1000}
-                            className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
-                          />
-                        )}
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
-                      </div>
+                    <div className="lg:col-span-7 relative w-full">
+                      <StagedProductShot lightSrc={sec.lightImage || sec.darkImage || ""} darkSrc={sec.darkImage || sec.lightImage || ""} alt={sec.title} />
                     </div>
 
                     {/* Right Column: Subtext Description & Tags */}
@@ -267,28 +280,8 @@ export function FeatureLayout({
                     </div>
 
                     {/* Right Column: Reduced Size Image */}
-                    <div className="lg:col-span-7 relative w-full surface-frame">
-                      <div className="w-full relative">
-                        {sec.lightImage && (
-                          <Image
-                            src={sec.lightImage}
-                            alt={sec.title}
-                            width={1600}
-                            height={1000}
-                            className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
-                          />
-                        )}
-                        {sec.darkImage && (
-                          <Image
-                            src={sec.darkImage}
-                            alt={sec.title}
-                            width={1600}
-                            height={1000}
-                            className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
-                          />
-                        )}
-                        <div className="absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
-                      </div>
+                    <div className="lg:col-span-7 relative w-full">
+                      <StagedProductShot lightSrc={sec.lightImage || sec.darkImage || ""} darkSrc={sec.darkImage || sec.lightImage || ""} alt={sec.title} />
                     </div>
                   </div>
                 </div>
@@ -331,27 +324,7 @@ export function FeatureLayout({
                   ) : (
                     (sec.lightImage || sec.darkImage) && (
                       <div className="w-full relative surface-frame mt-4">
-                        <div className="w-full relative">
-                          {sec.lightImage && (
-                            <Image
-                              src={sec.lightImage}
-                              alt={sec.title}
-                              width={1600}
-                              height={1000}
-                              className="w-full h-auto object-cover object-top dark:hidden rounded-sm"
-                            />
-                          )}
-                          {sec.darkImage && (
-                            <Image
-                              src={sec.darkImage}
-                              alt={sec.title}
-                              width={1600}
-                              height={1000}
-                              className="w-full h-auto object-cover object-top hidden dark:block rounded-sm"
-                            />
-                          )}
-                          <div className="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-background/80 via-background/20 to-transparent pointer-events-none" />
-                        </div>
+                        <StagedProductShot lightSrc={sec.lightImage || sec.darkImage || ""} darkSrc={sec.darkImage || sec.lightImage || ""} alt={sec.title} />
                       </div>
                     )
                   )}
@@ -435,7 +408,7 @@ export function FeatureLayout({
                 href={subHeroLink || APP_LOGIN_URL}
                 className="btn-pill-primary gap-1.5 w-fit max-w-full !whitespace-normal text-center"
               >
-                Start Free with {eyebrowText} &nbsp;→
+                Start Free with {eyebrowText} &nbsp;<ArrowRight className="inline size-3.5" aria-hidden="true" />
               </Link>
               <span className="text-[12px] text-muted-foreground italic">
                 Free forever for small teams. No credit card required.
@@ -474,7 +447,7 @@ export function FeatureLayout({
                   href={`/features/${f.slug}`}
                   className="text-[12px] font-semibold text-muted-foreground hover:text-foreground transition-colors mt-2"
                 >
-                  Learn more &nbsp;→
+                  Learn more &nbsp;<ArrowRight className="inline size-3.5" aria-hidden="true" />
                 </Link>
               </div>
             ))}

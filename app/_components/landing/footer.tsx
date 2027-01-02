@@ -28,6 +28,7 @@ const FOOTER_COLUMNS = [
   {
     title: "Product",
     links: [
+      { label: "Download", href: "/download" },
       { label: "Pricing", href: "/pricing" },
       { label: "Now", href: "/now" },
       { label: "Changelog", href: "/now?tab=changelog" },
@@ -47,7 +48,7 @@ const FOOTER_COLUMNS = [
     title: "Company",
     links: [
       { label: "About us", href: "/about" },
-      { label: "Support", href: "mailto:hello@keilhq.in?subject=Support%20request" },
+      { label: "Support", href: "/support" },
       { label: "Legal", href: "/legal" },
       { label: "Privacy Policy", href: "/privacy" },
       { label: "Terms of Service", href: "/terms" },

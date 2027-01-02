@@ -1,3 +1,4 @@
+import { ArrowText } from "@/_components/landing/arrow-text";
 import type { Metadata } from "next";
 
 
@@ -372,9 +373,7 @@ export default function AboutPage() {
             <a
               href="mailto:hello@keilhq.in"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:opacity-75 transition-opacity underline underline-offset-4 w-fit"
-            >
-              hello@keilhq.in →
-            </a>
+            ><ArrowText text={"\n              hello@keilhq.in →\n            "} /></a>
           </div>
         </section>
 

@@ -93,7 +93,7 @@ export function PricingClient() {
             {/* Toggle: right = annual (ON) */}
             <button
               onClick={() => setBillingCycle(isAnnual ? "monthly" : "annual")}
-              className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-border/80 bg-muted transition-colors duration-200 focus:outline-hidden"
+              className="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border border-border/80 bg-muted transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 before:absolute before:-inset-y-2.5 before:inset-x-0 before:content-['']"
               role="switch"
               aria-checked={isAnnual}
               aria-label="Toggle billing cycle"
@@ -330,7 +330,7 @@ export function PricingClient() {
       <PricingComparison />
 
       {/* ── 7. COMMON QUESTIONS (FAQ), Seamless without top separator ── */}
-      <section className="w-full py-24">
+      <section id="faq" className="w-full scroll-mt-20 py-24">
         <div className="max-w-[1400px] mx-auto w-full px-6 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start text-left">
 
           <div className="lg:col-span-5 flex flex-col gap-4">
