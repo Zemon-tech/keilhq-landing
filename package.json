@@ -5,11 +5,12 @@
   "scripts": {
     "dev": "next dev --webpack",
     "content:generate": "node app/_lib/build/generate-content.ts",
-    "build": "node app/_lib/build/generate-content.ts && next build --webpack",
+    "build": "opennextjs-cloudflare build",
+    "build:next": "npm run content:generate && next build --webpack",
     "start": "next start",
     "lint": "eslint",
-    "preview": "node app/_lib/build/generate-content.ts && opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "node app/_lib/build/generate-content.ts && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "preview": "npm run build && opennextjs-cloudflare preview",
+    "deploy": "npm run build && opennextjs-cloudflare deploy",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
